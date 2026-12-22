@@ -670,12 +670,15 @@ function body(p,n){
  X.translate(sway,hy);X.rotate(sway*.008-up*.1+Math.sin(t*.6+p.i)*.13*G.fd);
  const w=F.w,c=F.c;
  // Bastien : boucles blondes sur les côtés et l'arrière
- if(p.i==0)for(const [a,b,r] of [[-46,-22,14],[-50,-6,12],[-42,-38,14],[-32,-46,9],[-15,-56,8],[0,-58,9],[15,-56,8],[32,-46,9],[42,-38,14],[46,-22,14],[50,-6,12],[-49,9,9],[49,9,9]])ci(a,b,r,rnd(a+b)>.5?'#c59545':'#ad7d36');
+ if(p.i==0){for(const [a,b,r] of [[-49,-14,13],[-53,-32,14],[-48,-52,15],[-34,-68,16],[-13,-77,17],[13,-77,17],[34,-68,16],[48,-52,15],[53,-32,14],[49,-14,13],[-50,3,9],[50,3,9]])ci(a,b,r,rnd(a+b)>.5?'#b98a3e':'#a37431');el(0,-36,41,28,sk)}
  el(-w,4,8,13,sk);el(w,4,8,13,sk);
  X.fillStyle=sk;X.beginPath();X.moveTo(-w,-14);X.bezierCurveTo(-w,-66,w,-66,w,-14);X.bezierCurveTo(w+1,c*.55,w*.56,c,0,c);X.bezierCurveTo(-w*.56,c,-w-1,c*.55,-w,-14);X.fill();
  {const g=X.createLinearGradient(-w,0,w,0);g.addColorStop(0,'rgba(255,79,139,.3)');g.addColorStop(.25,'rgba(255,220,170,.12)');g.addColorStop(.6,'rgba(30,10,60,0)');g.addColorStop(1,'rgba(40,30,110,.42)');X.fillStyle=g;X.fill();X.strokeStyle='rgba(84,200,255,.35)';X.lineWidth=2.5;X.beginPath();X.moveTo(w-1,-10);X.bezierCurveTo(w,c*.55,w*.56,c-2,6,c-1);X.stroke();el(0,c-2,w*.5,5,'rgba(60,20,50,.18)')}
  X.globalAlpha=.12+G.fd*.42;el(-w*.6,F.n+3,11,7,'#e8433a');el(w*.6,F.n+3,11,7,'#e8433a');X.globalAlpha=1;
- if(p.i==0){for(const [a,b,r] of [[-9,-51,7],[2,-53,7],[-42,-24,8],[42,-24,8],[-4,-45,6]])ci(a,b,r,'#c59545');line('rgba(255,255,255,.45)',4,14,-42,25,-37)}
+ if(p.i==0){ // cheveux en arrière, golfes marqués et pointe au milieu
+  X.fillStyle='#b98a3e';X.beginPath();X.moveTo(-49,0);X.bezierCurveTo(-62,-50,-40,-84,0,-84);X.bezierCurveTo(40,-84,62,-50,49,0);X.quadraticCurveTo(43,-8,42,-24);X.quadraticCurveTo(41,-52,28,-62);X.quadraticCurveTo(15,-62,9,-44);X.quadraticCurveTo(0,-35,-9,-44);X.quadraticCurveTo(-15,-62,-28,-62);X.quadraticCurveTo(-41,-52,-42,-24);X.quadraticCurveTo(-43,-8,-49,0);X.fill();
+  for(const [a,b,c1,d,e,g] of [[0,-42,-3,-62,2,-82],[-7,-46,-13,-64,-12,-80],[7,-46,13,-64,14,-80],[-27,-63,-32,-70,-26,-78],[27,-63,32,-70,28,-78],[-42,-40,-51,-52,-44,-66],[42,-40,51,-52,44,-66],[-45,-18,-55,-28,-53,-42],[45,-18,55,-28,53,-42]]){X.strokeStyle=a%2?'#d9ad5e':'#8f6428';X.lineWidth=3;X.lineCap='round';X.beginPath();X.moveTo(a,b);X.quadraticCurveTo(c1,d,e,g);X.stroke()}
+  for(const [a,b,r] of [[-20,-80,7],[-3,-85,7],[15,-82,7],[-40,-66,7],[38,-68,7],[-53,-44,7],[54,-42,7],[-52,-16,6],[52,-18,6]]){X.strokeStyle='#d9ad5e';X.lineWidth=2.6;X.beginPath();X.arc(a,b,r,.6,5);X.stroke()}}
  if(p.i==1){X.fillStyle='#1d1a20';X.beginPath();X.moveTo(-47,-4);X.bezierCurveTo(-52,-72,52,-72,47,-4);X.lineTo(42,-10);X.lineTo(40,-31);X.quadraticCurveTo(0,-41,-40,-31);X.lineTo(-42,-10);X.closePath();X.fill()}
  if(p.i==2){X.fillStyle='#5b3825';X.beginPath();X.moveTo(3,-60);X.bezierCurveTo(-34,-68,-56,-40,-52,14);X.quadraticCurveTo(-52,48,-43,64);X.quadraticCurveTo(-38,24,-36,2);X.quadraticCurveTo(-28,-28,3,-46);X.quadraticCurveTo(30,-28,36,2);X.quadraticCurveTo(38,24,43,64);X.quadraticCurveTo(52,48,52,14);X.bezierCurveTo(56,-40,34,-68,3,-60);X.fill();line('#7a4e35',3,-24,-46,-43,-14);line('#7a4e35',3,26,-46,44,-14)}
  // yeux (un mytho regarde ailleurs, cligne et transpire)
