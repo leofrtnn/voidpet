@@ -684,7 +684,7 @@ function body(p,n){
  // yeux (un mytho regarde ailleurs, cligne et transpire)
  if((p.bl-=1/60)<-.12)p.bl=R(1.5,5);const shut=p.bl<0||p.joy>.4||up>.6,lx=du?(du.a==p.i?4:-4):bikeX<900&&p.i&&!sp&&!du?cl(bikeX/200,-1,1)*5:bubble&&!sp?(SL[bubble.i]-SL[p.i])*3:0,dz=cl(G.fd*1.05-.15)*(1+.25*Math.sin(t*.7)),ex=p.i==2?16:18,br=['#6b4a20','#1d1a20','#4a2c1d'][p.i];
  for(const e of [-ex,ex]){if(shut){X.strokeStyle='#241820';X.lineWidth=4;X.lineCap='round';X.beginPath();X.arc(e,0,7,Math.PI*1.12,Math.PI*1.88);X.stroke()}
-  else{el(e,-4,9,10,'#fff');ci(e+lx,-3,4.8,p.i==0?'#2f6fa8':'#241820');ci(e+lx,-3,2.4,'#160f16');ci(e+lx+1.6,-5,1.4,'#fff');X.fillStyle=hex(sk,'#5a3a3a',.12);X.fillRect(e-10,-15,20,3+dz*9)}
+  else{el(e,-4,9,10,'#fff');ci(e+lx,-3,4.8,p.i==0?'#7a4a22':'#241820');ci(e+lx,-3,2.4,'#160f16');ci(e+lx+1.6,-5,1.4,'#fff');X.fillStyle=hex(sk,'#5a3a3a',.12);X.fillRect(e-10,-15,20,3+dz*9)}
   const by=-21-(p.joy||sp?4:0);line(br,p.i==1?6:4.5,e-9,by,e+9,by)}
  // bouche, moustache, bouc, nez
  const my=p.i==2?50:34,mo=p.joy>.1?13:sp?3+Math.abs(Math.sin(time*13)*Math.sin(time*5.3))*11:0,hc=['#7d5726','#1d1a20'][p.i];
