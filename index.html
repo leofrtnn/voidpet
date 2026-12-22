@@ -485,8 +485,13 @@ function culDraw(m,fs){X.fillStyle='#070a1e70';X.fillRect(0,0,W,H);const h=Math.
  const w=Math.min(W-60,360);txt('Souffle',cx,y+26,fs*.55);rr(cx-w/2-3,y+33,w+6,18,9,'#0b1230');rr(cx-w/2,y+36,Math.max(6,w*cl(m.heat)),12,6,m.heat>.72?'#ff5a4e':'#5fe08a')}
 function culBet(){G.mode='bet';G.conv=null;const b=G.eur>=10?10:0,me=ME===B||ME===I;say(me?(ME===B?I:B):who(P),me?"À trois. Un… deux…":"Les paris sont ouverts. Vous misez sur qui ?",99);
  ask(me?['TROIS !']:[`${b?'10 € sur':'Je soutiens'} William`,`${b?'10 € sur':'Je soutiens'} Bastien`],i=>{bubble=null;startGame('culsec',b);G.mg.side=me?ME:i?B:I})}
-function vomStep(dt){if(!(G.vom>0))return;G.vom-=dt;if(G.vom>3.1||G.vom<.5)return;const s=st(I),h=s<0?{x:W*.5,y:H*.9}:head(s),d=s<0?0:-1;if(Math.random()<dt*7)hiss(.25,.22,700);
- for(let i=0;i<5;i++)parts.push({x:h.x+d*14*S+R(-6,6),y:h.y+34*S,vx:s<0?R(-190,190):R(-210,-70)*S*1.4,vy:s<0?R(-620,-300):R(-90,60),l:R(.6,1.1),r:R(3,8)*Math.max(.7,S),c:pick(['#9fbf3a','#c7cf4a','#7d9b2c','#c98a2e','#ff5fa2'])})}
+// Bastien, lui, s'aide de deux doigts
+const VOMB=[[B,"J'AI TROP BU. PROCÉDONS AVEC LOGIQUE."],[I,"Il fait quoi, avec ses doigts ?"],[B,"CHI ÇA CHORT, ÇA REFAIT DE LA PLACHE.",6,B],[P,"Deux doigts. Jusqu'au coude."],[P,"Attends, je te tiens les cheveux."],[B,"DOUCEMENT ! J'EN AI BESOIN !"],[LE,"TWEEET ! On recule ! Et après, c'est de l'EAU, Bastien.",4],[B,"… ANTON ! UNE BIÈRE !"],[I,"C'est logique, remarque. Il a refait de la place.",1]];
+const doigtsT=()=>G.vq===B&&G.vom>3.1?cl((5.6-G.vom)*2.2)*cl((G.vom-3.1)*8):0;
+function doigts(my,p){const k=doigtsT();if(!k)return;const w=Math.sin(time*16)*2.5*k,y=my+mix(120,16,k)+w;el(0,my+3,14,14,'#5c1820');X.lineCap='round';line(hex(p.sh,'#ffffff',.07),25,74,my+150,20,y+34);line(p.sk,17,20,y+34,12,y+20);el(10,y+16,17,15,p.sk);for(const e of [-6,4]){line(hex(p.sk,'#5a3a3a',.28),11,e+3,y+12,e,y-13);line(p.sk,8.5,e+3,y+12,e,y-13)}for(const e of [15,22])ci(e,y+10,6.5,hex(p.sk,'#5a3a3a',.14))}
+function doigtsMoi(){if(ME!==B)return;const k=doigtsT();if(!k)return;const u=Math.max(1.5,S*2),x=W*.46,y=H-mix(-150,W<H?125:70,k)*u*.9+Math.sin(time*16)*4,sk=LOOK[B].sk;X.lineCap='round';line(hex(LOOK[B].sh,'#ffffff',.07),46*u,x+50*u,H+160*u,x+14*u,y+60*u);el(x+4*u,y+20*u,34*u,32*u,sk);for(const e of [-13,9]){line(hex(sk,'#5a3a3a',.28),21*u,x+e*u,y+8*u,x+(e-3)*u,y-52*u);line(sk,17*u,x+e*u,y+8*u,x+(e-3)*u,y-52*u);el(x+(e-3)*u,y-56*u,5*u,6*u,'#f8dcc8')}for(const e of [24,34])ci(x+e*u,y+8*u,10*u,hex(sk,'#5a3a3a',.14))}
+function vomStep(dt){if(!(G.vom>0))return;G.vom-=dt;if(G.vom>3.1||G.vom<.5)return;const s=st(G.vq),h=s<0?{x:W*.5,y:H*.9}:head(s),d=s<0?0:SL[s]||1;if(Math.random()<dt*7)hiss(.25,.22,700);
+ for(let i=0;i<5;i++)parts.push({x:h.x+d*14*S+R(-6,6),y:h.y+34*S,vx:s<0?R(-190,190):d*R(70,210)*S*1.4,vy:s<0?R(-620,-300):R(-90,60),l:R(.6,1.1),r:R(3,8)*Math.max(.7,S),c:pick(['#9fbf3a','#c7cf4a','#7d9b2c','#c98a2e','#ff5fa2'])})}
 
 /* ---------- Les clés de Bastien : William tient à lui, mais plutôt mourir que de le dire ---------- */
 const SOUP=[[I,"T'es rentré comment, samedi ?"],[B,"BIEN."],[I,"J'ai pas dit « bien ». J'ai dit « comment »."],[B,"… OH, REGARDE, UN CHAT."],[I,"Je t'ai à l'œil, Bastien.",1]];
@@ -869,7 +874,7 @@ let catX=9999,catP=0,taxi=9999;
 function fresh(){
  G={t:0,amb:45,iv:0,lvl:.96,beer:BEERS[0],mode:'serve',mt:1.2,pull:0,hold:0,lock:0,clinked:[0,0,0],toasted:true,order:[],
   pints:0,rounds:1,sips:0,clinks:0,nose:0,mmh:0,waters:0,conv:null,gap:3,decks:(ROLE[ME]||TALK).map(d=>{frais(d);const w=new Map(d.map((c,i)=>[c,Math.random()+(i<3?.3:0)-(VU.has(cle(c))?2:0)]));return[...d].sort((a,b)=>w.get(a)-w.get(b))}),cw:0,cn:0,cs:0,slow:9,drank:false,gt:0,wa:0,first:true,shake:0,
-  pts:0,combo:0,ct:0,best:1,fev:0,eur:60,debt:0,aff:[0,0,0],f:{},foll:[],fw:0,qui:quis(),jam:jams(),van:VANNES.map(frais),vote:null,votes:0,unan:0,shot:0,snap:0,img:'',pend:0,fd:0,rain:0,catn:0,tx:12,pau:shuf([...PAULS]),bik:frais(BIKE),turn:0,bar:frais(BAR),bvu:[],hk:0,hkn:0,bnu:0,gid:0,gx:0,gk:0,sou:0,cle:0,scn:null,clef:0,paf:0,coq:0,mere:0,cul:0,trp:0,vomi:0,vom:0,vomt:Math.random()<.25?R(.87,.9):9,gums:0,pev:0,pw:P,leook:0,lk:0,gom:{},vl:VANNES_LEO.map(frais),tel:shuf([...LEOS]),duo:null,mg:null,games:shuf([...GAMES]),gn:0,won:0,paulok:0};
+  pts:0,combo:0,ct:0,best:1,fev:0,eur:60,debt:0,aff:[0,0,0],f:{},foll:[],fw:0,qui:quis(),jam:jams(),van:VANNES.map(frais),vote:null,votes:0,unan:0,shot:0,snap:0,img:'',pend:0,fd:0,rain:0,catn:0,tx:12,pau:shuf([...PAULS]),bik:frais(BIKE),turn:0,bar:frais(BAR),bvu:[],hk:0,hkn:0,bnu:0,gid:0,gx:0,gk:0,sou:0,cle:0,scn:null,clef:0,paf:0,coq:0,mere:0,cul:0,trp:0,vomi:0,vom:0,vq:I,...(q=>({vomq:q<.25?I:B,vomt:q<.75?R(.87,.9):9}))(Math.random()),gums:0,pev:0,pw:P,leook:0,lk:0,gom:{},vl:VANNES_LEO.map(frais),tel:shuf([...LEOS]),duo:null,mg:null,games:shuf([...GAMES]),gn:0,won:0,paulok:0};
  for(const p of pals)Object.assign(p,LOOK[who(p.i)],{ch:who(p.i),level:.96,done:false,sip:0,next:R(3,6),point:0});floats=[];bikeX=catX=taxi=9999;
 }
 fresh();
@@ -935,8 +940,8 @@ function talk(dt){
   if(!G.pend&&!G.cul&&G.t>END*.68){G.cul=1;G.pend='culsec';G.conv={c:{l:CUL_IN},k:0};return}
   if(!G.pend&&!G.trp&&G.t>END*.8){G.trp=1;G.pend='trip';G.conv={c:{l:TRIP_IN},k:0};return}
   if(!G.pend&&G.trp&&!G.bnu&&G.t>END*.87){G.bnu=1;G.conv={c:BAR_NU,k:0};return}
-  if(!G.pend&&!G.vomi&&G.t>END*G.vomt){G.vomi=1;G.conv={c:{l:VOM},k:0};return}
-  if(!G.pend&&!G.cle&&G.bnu&&G.t>END*.91){G.cle=1;G.scn={c:{l:CLE1},k:0};return}
+  if(!G.pend&&!G.vomi&&G.t>END*G.vomt){G.vomi=G.vomq===B?2:1;G.conv={c:{l:G.vomq===B?VOMB:VOM},k:0};return}
+  if(!G.pend&&!G.cle&&G.bnu&&G.t>END*.91){G.cle=1;G.scn={c:{l:G.vomi>1?CLE1.flatMap((x,i)=>i===2?[[B,"J'AI VOMI, DONC JE SUIS À JEUN. LOGIQUE."],[I,"Ça marche pas du tout comme ça."]]:[x]):CLE1},k:0};return}
   if(G.pend==='trip'){G.pend=0;return startGame('trip',0)}
   if(G.pend==='culsec'){G.pend=0;G.gn++;return culBet()}
   if(G.pend){const k=G.pend;G.pend=0;G.gn++;return startGame(k,0)}
@@ -955,7 +960,7 @@ function talk(dt){
   const d=G.decks[ph].length?G.decks[ph]:G.decks.find(x=>x.length);if(d)G.conv={c:vu(d.pop()),k:0};return}
  if(c.j)return jamais(c);
  if(c.k<c.c.l.length&&c.c.l[c.k][2]===8&&ME===I&&!c.ok){G.mode='bet';say(I,'…',99);ask(['Lui en coller une','Lui dire que tu tiens à lui'],i=>{c.ok=1;G.mode='talk';bubble=null;if(i)floats.push({x:W/2,y:H*.25,l:2,t:'Impossible. Tu lui en colles une.'})});return}
- if(c.k<c.c.l.length){const [w,t,p,g]=c.c.l[c.k++];say(w,t);bubble.p=p;if(p===4)sifflet();if(p===6)G.vom=4;if(p===7)hurle();if(p===5)gommette(g);if(p===9)G.clef=1;if(p===8){G.paf=2.1;bubble.d=2.4}
+ if(c.k<c.c.l.length){const [w,t,p,g]=c.c.l[c.k++];say(w,t);bubble.p=p;if(p===4)sifflet();if(p===6){G.vq=g===B?B:I;G.vom=g===B?5.6:4;if(g===B)bubble.d=2.5}if(p===7)hurle();if(p===5)gommette(g);if(p===9)G.clef=1;if(p===8){G.paf=2.1;bubble.d=2.4}
   if(p===2)duo(I,P);if(p===3)duo(P,B);if(p===1)setTimeout(()=>{if(play)for(const q of pals)if(q.i!==st(w))q.joy=.9},1100);return}
  if(c===G.scn){G.conv=G.scn=null;if(G.cle===1){G.cle=3;G.gn++;return startGame('clefs',0)}G.cle=2;G.gap=1.5;return}
  if(!c.c.q){G.conv=null;G.gap=R(.8,1.6);return}
@@ -1150,7 +1155,7 @@ function over(k){
  if(k==='fin'&&(G.f.gabpepsi||G.f.gabpass))d+=G.f.gabpass?' Prochain rendez-vous : le nouvel an de Gabin, avec la passoire.':' Prochain rendez-vous : le nouvel an de Gabin, avec onze packs de Pepsi.';
  if(k==='fin')d+=' Les motos dorment sur place, tout le monde rentre en bus de nuit.';
  let best=0;try{best=+localStorage.terrasse2||0;localStorage.terrasse2=Math.max(best,G.pts|0)}catch(e){}
- const rows=[['Heure de départ',clockS()],['Pintes finies',G.pints],['Trinquages réussis',G.clinks],['Votes unanimes',G.unan+' sur '+G.votes],['Défis gagnés',G.won+' sur '+G.gn],...(ME===P?[]:[['Paul écouté',G.paulok+' fois']]),...(ME===LE?[]:[['Léo sans téléphone',G.leook+' fois']]),['Bière par le nez',G.nose],...(G.gums?[['Gummies attrapés',G.gums]]:[]),...(G.vomi?[['Estomac de William','perdu']]:[]),...(G.cle>1?[['Clés de Bastien','confisquées']]:[]),...(G.coq?[['Œil de Bastien','au beurre noir']]:[]),["Verres d'eau",G.waters],['Meilleur multiplicateur','x'+G.best],['En poche',G.eur+' €'],['Dette à '+NAMES[ME===I?P:I],G.debt+' €'],['Tu jouais',NAMES[ME]],['Pote de la soirée',nm(bf)],['Légende',G.pts|0]];
+ const rows=[['Heure de départ',clockS()],['Pintes finies',G.pints],['Trinquages réussis',G.clinks],['Votes unanimes',G.unan+' sur '+G.votes],['Défis gagnés',G.won+' sur '+G.gn],...(ME===P?[]:[['Paul écouté',G.paulok+' fois']]),...(ME===LE?[]:[['Léo sans téléphone',G.leook+' fois']]),['Bière par le nez',G.nose],...(G.gums?[['Gummies attrapés',G.gums]]:[]),...(G.vomi?[G.vomi>1?['Estomac de Bastien','vidé à la main']:['Estomac de William','perdu']]:[]),...(G.cle>1?[['Clés de Bastien','confisquées']]:[]),...(G.coq?[['Œil de Bastien','au beurre noir']]:[]),["Verres d'eau",G.waters],['Meilleur multiplicateur','x'+G.best],['En poche',G.eur+' €'],['Dette à '+NAMES[ME===I?P:I],G.debt+' €'],['Tu jouais',NAMES[ME]],['Pote de la soirée',nm(bf)],['Légende',G.pts|0]];
  $('tk').innerHTML=`<h2>${t}</h2><p>${d}</p>${G.img?`<img alt="La photo de la soirée" src="${G.img}">`:''}<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><p>${G.pts>best?'Ton nouveau record.':'Record à battre : '+best+'.'}</p><button class="go" id="re">Remettre ça</button><button class="alt" id="ch">Changer de perso</button>`;
  $('re').onclick=begin;$('ch').onclick=()=>{$('end').hidden=true;$('start').hidden=false;setMe(ME);size();$('start').scrollTop=0};setTimeout(()=>{$('end').hidden=false;$('re').focus({preventScroll:true})},700);
 }
@@ -1246,7 +1251,7 @@ const FACE=[{w:46,c:58,n:21},{w:46,c:57,n:13},{w:39,c:80,n:29},{w:45,c:61,n:19}]
 function body(p,n){
  const h=seat(p.i),sp=bubble&&bubble.i===p.i||G.mg&&G.mg.k==='kara'&&G.mg.wait<=0,t=time*(1+p.i*.13)+p.i*2,F=FACE[p.ch];X.save();X.translate(h.x,h.y);X.scale(h.s,h.s);tw(p);const nude=trip()==='nu',T=nude?9:p.ch;
  if(SL[p.i]){line('#5a3420',10,-66,40,-74,330);line('#5a3420',10,66,40,74,330);rr(-84,60,168,22,8,'#7c4a2b');const J=nude?p.sk:p.ch==1?'#4a5276':'#5c73b0';rr(-82,16,164,72,24,J);line(J,54,-SL[p.i]*-34,78,-SL[p.i]*-52,250);line(hex(J,'#0b0d18',.25),54,-SL[p.i]*30,78,-SL[p.i]*20,240);el(SL[p.i]*50,285,40,15,'#0b0d18');el(-SL[p.i]*18,276,40,15,'#0b0d18')}
- if(G.vom>0&&p.ch==1)p.sip=0;const du=G.duo&&(G.duo.a==p.i||G.duo.b==p.i)?G.duo:0,lean=G.vom>0&&p.ch==1?-24*cl(G.vom):du?Math.sin(cl(du.t/1.5)*Math.PI)*((du.a==p.i)?9:-9):0;
+ if(G.vom>0&&p.ch==G.vq)p.sip=0;const du=G.duo&&(G.duo.a==p.i||G.duo.b==p.i)?G.duo:0,lean=G.vom>0&&p.ch==G.vq?24*SL[p.i]*cl(G.vom)*(doigtsT()?.2:1):du?Math.sin(cl(du.t/1.5)*Math.PI)*((du.a==p.i)?9:-9):0;
  const up=p.sip>0?Math.sin(cl((1.6-p.sip)/1.6)*Math.PI):0,sway=lean+Math.sin(t*.9)*(2+G.fd*15)+(p.joy?Math.sin(time*18)*3*p.joy:0),hy=-217-(p.ch==2?10:0)+Math.sin(t*1.4)*2-(p.joy?Math.abs(Math.sin(time*11))*7*p.joy:0),sk=p.sk;
  line('#7c4a2b',9,-80,20,-80,-118);line('#7c4a2b',9,80,20,80,-118);
  // Paul : cheveux jusqu'au cou, derrière
@@ -1318,7 +1323,7 @@ function body(p,n){
  if(p.ch==1){X.fillStyle=hc;X.beginPath();X.moveTo(0,my-10);X.quadraticCurveTo(15,my-14,24,my-1);X.quadraticCurveTo(12,my-2,0,my-5);X.quadraticCurveTo(-12,my-2,-24,my-1);X.quadraticCurveTo(-15,my-14,0,my-10);X.fill()}
  if(p.ch==3){X.fillStyle=hc;X.beginPath();X.moveTo(0,my-11);X.quadraticCurveTo(11,my-12,18,my-3);X.quadraticCurveTo(9,my-4,0,my-5);X.quadraticCurveTo(-9,my-4,-18,my-3);X.quadraticCurveTo(-11,my-12,0,my-11);X.fill()}
  X.strokeStyle=hex(sk,'#5a2a2a',.42);X.lineWidth=3.6;X.lineCap='round';X.beginPath();X.moveTo(1,-4);X.quadraticCurveTo(4+F.n*.35,F.n-3,2,F.n);X.quadraticCurveTo(-4,F.n+2,-6,F.n-3);X.stroke();
- if(p.ch==1&&G.vom>0){X.globalAlpha=.42*cl(G.vom);X.fillStyle='#7fae2a';X.beginPath();X.ellipse(0,2,w-1,c-2,0,0,7);X.fill();X.globalAlpha=1;if(G.vom<3.1&&G.vom>.5)el(0,my+2,13,15,'#5c1820')}
+ if(p.ch==G.vq&&G.vom>0){X.globalAlpha=.42*cl(G.vom);X.fillStyle='#7fae2a';X.beginPath();X.ellipse(0,2,w-1,c-2,0,0,7);X.fill();X.globalAlpha=1;if(G.vom<3.1&&G.vom>.5)el(0,my+2,13,15,'#5c1820');if(p.ch===B)doigts(my,p)}
  if(G.gom[p.ch])star([-28,-14,-6,-14][p.ch],p.ch?-32:17,8,G.gom[p.ch]);
  const fd=G.fd;if(p.ch==1&&fd>.38)accW();if(p.ch==0&&fd>.52)accB();if(p.ch==2&&fd>.66)accP();if(p.ch==3&&fd>.6)accL();
  if(fd>.45)for(let i=0;i<3;i++){const k=(time*.35+i/3+p.i*.2)%1;X.globalAlpha=(1-k)*.7*fd;X.strokeStyle='#ffe9ad';X.lineWidth=2;X.beginPath();X.arc((i-1)*42+Math.sin(time*2+i)*8,-88-k*42,3+k*7,0,7);X.stroke()}X.globalAlpha=1;
@@ -1466,7 +1471,7 @@ function frame(ts){
  if(dr||G.shake){X.translate(W/2,H/2);X.rotate(Math.sin(time*.8)*.035*dr);const z=1+.07*dr+(calm?0:G.shake*.015);X.scale(z,z);X.translate(-W/2+Math.sin(time*1.1)*16*dr+(calm?0:Math.sin(time*50)*6*G.shake),-H/2+Math.cos(time*.9)*9*dr)}
  back(n,dt);guest();tripBack();for(const p of pals)body(p,n);table(n);for(const p of pals)arms(p,n);cat();if(!trip())shade();bokeh();if(G.snap){G.snap=0;try{const q=document.createElement('canvas'),z=size.d,sw=Math.min(W,720*S);q.width=480;q.height=320;q.getContext('2d').drawImage(cv,(cx-sw/2)*z,(tY-350*S)*z,sw*z,sw*z*2/3,0,0,480,320);G.img=q.toDataURL('image/jpeg',.82)}catch(e){}}X.restore();
  if(dr>.35){X.save();X.setTransform(1,0,0,1,0,0);X.globalAlpha=(dr-.35)*.55;X.drawImage(cv,Math.sin(time*1.3)*34*dr*size.d,Math.cos(time)*8*size.d);X.restore()}
- if(play||G.t>0)mine();if(play)pafDraw();
+ if(play||G.t>0)mine();if(play){pafDraw();doigtsMoi()}
  parts=parts.filter(p=>(p.l-=dt)>0);for(const p of parts){p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;X.globalAlpha=cl(p.l*3);ci(p.x,p.y,p.r,p.c)}X.globalAlpha=1;
  store(n);drawGame();tripFront();
  floats=floats.filter(f=>(f.l-=dt)>0);for(const f of floats){f.y-=dt*38;X.globalAlpha=cl(f.l*2);const s=cl(W*.045,18,28);X.font=`${s}px Shrikhand,serif`;const w=X.measureText(f.t).width/2;txt(f.t,cl(f.x,w+8,Math.max(w+8,W-w-8)),f.y,s,f.bad?'#ff7a6e':'#ffdf6b')}X.globalAlpha=1;
