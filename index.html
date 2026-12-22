@@ -781,6 +781,63 @@ PLUS[P]=[[
   q:[B,"VAS-Y, TOUTE LA RUE ÉCOUTE !"],a:[["JE VOUS AIME !",10,B,"LA VOISINE A RÉPONDU ! ELLE A DIT « MOI AUSSI, PAUL » !"],["Je vous aime, pardon.",10,I,"Il s'excuse d'aimer. On le garde. On le garde à vie."],["C'était le cône.",9,LE,"Merci, Gérard. Nous aussi."]]}
 ]];
 PLUS.forEach((d,m)=>d.forEach((l,i)=>(ROLE[m]||TALK)[i].push(...l)));
+/* ---------- Anecdotes : des histoires plus longues, racontées à plusieurs ---------- */
+const ANEC=[
+ [[I,"Le soir des gummies, je vais vous dire ce que j'ai vu."],[B,"LE CARRELAGE."],[I,"Avant le carrelage."],[P,"Raconte."],[I,"Un tunnel. Une lumière. Une voix qui disait : « William… »"],[P,"C'était moi. J'avais ouvert le frigo."],[I,"… Elle m'a dit de revenir."],[P,"Je t'ai dit de te pousser. Tu bloquais la porte.",1]],
+ [[P,"Une fois, vous m'avez oublié sur une aire d'autoroute."],[B,"ON EST REVENUS !"],[P,"Deux heures après. J'avais sympathisé avec le distributeur."],[I,"On s'en est rendu compte au péage."],[P,"Comment ?"],[I,"Il y avait trop de place pour les jambes."],[P,"… Et vous avez fait demi-tour pour moi ?"],[B,"T'AVAIS LE CHARGEUR, PAUL.",1]],
+ [[B,"LE REPAS OÙ J'AI ANNONCÉ, POUR MA COUSINE. JE VOUS RACONTE."],[LE,"Tout le monde se tait. Même le chat."],[B,"JE ME LÈVE. JE TAPE SUR MON VERRE. JE DIS : « JE SUIS AMOUREUX. »"],[P,"Et ils ont dit quoi ?"],[B,"« ENFIN ! COMMENT ELLE S'APPELLE ? »"],[I,"Et ?"],[B,"ELLE A LEVÉ LA MAIN. ELLE ÉTAIT EN FACE. ELLE ME PASSAIT LE SEL."],[LE,"… On va prendre une petite récré.",1]],
+ [[LE,"Mon premier jour d'anim. Vingt-huit enfants. Je fais l'appel."],[P,"Ça commence bien."],[LE,"J'arrive à vingt-neuf."],[B,"IL Y EN AVAIT UN DE TROP ?!"],[LE,"Je recompte. Vingt-neuf. Je panique. J'appelle la directrice."],[I,"Et alors ?"],[LE,"C'était moi. Je m'étais mis en rang.",1]],
+ [[I,"Mon premier investissement, j'avais huit ans."],[B,"T'AVAIS DÉJÀ DE L'ARGENT ?"],[I,"Des billes. J'ai prêté dix billes à un CM2. À vingt pour cent."],[P,"Il t'a rendu douze billes ?"],[I,"Il m'a mis dans une poubelle."],[LE,"C'est là que t'as arrêté d'y croire ?"],[I,"Non. J'ai réinvesti. Dans la poubelle.",1]],
+ [[P,"À une soirée, j'ai parlé une heure avec une fille. Une heure entière."],[B,"PAUL ! C'EST ÉNORME !"],[P,"Elle riait. Elle hochait la tête."],[I,"Et après ?"],[P,"Elle a enlevé son écouteur, et elle a dit : « Pardon, tu me parlais ? »"],[LE,"… Tu lui as répondu quoi ?"],[P,"« Non. » Et je lui ai souhaité une bonne soirée.",1]],
+ [[B,"LA PREMIÈRE FOIS QUE J'AI REMARQUÉ, POUR MES CHEVEUX…"],[I,"Il en parle. Personne bouge."],[B,"J'ÉTAIS CHEZ LE COIFFEUR. IL ME MONTRE LA NUQUE AVEC LE MIROIR."],[P,"Classique."],[B,"JE DIS : « C'EST TRÈS BIEN. » IL DIT : « ÇA, C'EST LE DEVANT. »"],[LE,"Oh non."],[B,"DONC C'EST LE MIROIR QUI AVAIT UN PROBLÈME. LOGIQUEMENT.",3]],
+ [[LE,"Une fois, j'ai laissé Claude écrire le mot aux parents."],[I,"Bonne idée. Et ?"],[LE,"J'avais écrit : « Votre fils a mordu, fais-le moins grave. »"],[P,"Et il a mis quoi ?"],[LE,"« Votre fils a exploré un camarade. »"],[B,"C'EST SUBLIME."],[LE,"Le père l'a encadré.",1]],
+ [[I,"Le jour où j'ai passé mon oral de structures."],[P,"Celui avec la maquette ?"],[I,"Le prof pose un kilo sur mon pont. Il tient."],[B,"BRAVO !"],[I,"Deux kilos. Il tient. Toute la salle se lève."],[LE,"Et après ?"],[I,"J'ai posé mon Pepsi dessus. Pour fêter ça.",1]],
+ [[P,"Avec William, on a fait trois cents bornes pour voir une moto."],[I,"Elle était belle."],[P,"On est restés quarante minutes. Sans parler."],[B,"ET VOUS L'AVEZ ACHETÉE ?"],[I,"Le propriétaire est sorti."],[P,"C'était pas à vendre. C'était garé."],[I,"On a dit « bonne route ». Il a eu très peur.",2]],
+ [[B,"À DIX ANS, J'AI FAIT UN EXPOSÉ. SUR LE SILENCE."],[LE,"T'as eu combien ?"],[B,"JE SAIS PAS. LA CLASSE D'À CÔTÉ M'A APPLAUDI."],[P,"À travers le mur ?"],[B,"DEUX MURS."],[I,"Et ta mère, elle en a pensé quoi ?"],[B,"« C'ÉTAIT… VIVANT. » J'Y PENSE ENCORE. TOUS LES JOURS.",1]],
+ [[LE,"Sortie au zoo, avec les petits."],[I,"Je suis pas venu, je le jure."],[LE,"On sait, William. Les animaux allaient bien."],[P,"Il s'est passé quoi ?"],[LE,"Un petit demande au soigneur : « Il est où, l'animateur le plus paresseux ? »"],[B,"IL VOULAIT DIRE L'ANIMAL !"],[LE,"C'est ce que j'ai dit. Il m'a regardé. Il a dit « non ».",1]],
+ [[P,"Le jour où Mathilde Panot m'a presque répondu."],[I,"Presque ?"],[P,"J'ai écrit : « Bravo pour votre discours. » J'ai attendu quatre mois."],[B,"ET ELLE A RÉPONDU ?!"],[P,"Il y a eu les trois petits points. Pendant deux secondes."],[LE,"Et puis ?"],[P,"Et puis plus rien. J'ai imprimé les trois petits points.",1]],
+ [[I,"L'enterrement du chien de Gabin."],[P,"Tu y étais ?"],[I,"Je tenais la laisse. C'était symbolique."],[B,"C'ÉTAIT DU CULOT !"],[I,"Gabin m'a pris dans ses bras. Il m'a dit un truc à l'oreille."],[LE,"« Je te pardonne » ?"],[I,"« Dégage de mon jardin. » Mais avec beaucoup d'émotion.",1]],
+ [[B,"MA MÈRE M'A APPRIS À NAGER."],[P,"C'est un beau souvenir."],[B,"ELLE EST RESTÉE AU BORD. ELLE A DIT : « NON NON, NOIE-TOI SI TU PRÉFÈRES. »"],[I,"Aïe."],[B,"J'AI FAIT LA LONGUEUR EN DOUZE SECONDES."],[LE,"C'est un record ?"],[B,"DÉPARTEMENTAL. ELLE A DIT : « TU ÉCLABOUSSES. »",1]],
+ [[LE,"La fois où j'ai voulu coder un réveil."],[P,"C'est utile, ça."],[LE,"J'ai codé toute la nuit avec Claude. Il était parfait. Il faisait le coq."],[B,"ET ALORS ?"],[LE,"Je l'ai fini à sept heures. Il a sonné. J'avais pas dormi."],[I,"Donc il marche."],[LE,"C'est le seul réveil au monde qui empêche de dormir.",1]]
+];
+BAR.push(
+ {g:DE,l:[[DE,"En quatre-vingt-deux, j'ai mis un coup de boule à un flipper."],[P,"Pourquoi ?"],[DE,"Il m'avait mal regardé."],[I,"Et qui a gagné ?"],[DE,"Extra-balle.",1]]},
+ {g:NA,l:[[NA,"Une fois, je me suis réveillée mariée à Biarritz."],[B,"AVEC QUI ?"],[NA,"Avec Biarritz. J'ai jamais su le reste.",1]]},
+ {g:MO,l:[[MO,"Kiki a disparu trois jours, l'an dernier."],[P,"… William, t'étais où, l'an dernier ?"],[I,"J'ai un alibi. J'étais dans les pommes."],[MO,"Il était chez Gilbert. Il préfère sa télé.",1]]},
+ {g:RO,l:[[RO,"J'ai traversé la France à pied, en soixante et un."],[LE,"Pour la guerre ?"],[RO,"Pour une fille. À Brest."],[P,"Et elle vous attendait ?"],[RO,"Elle avait déménagé à côté de chez moi.",1]]},
+ {g:JA,l:[[JA,"J'ai fait la première partie d'une star, une fois."],[I,"Laquelle ?"],[JA,"Je sais pas. Ils m'ont sorti avant la deuxième.",1]]}
+);
+VANNES[0].push(
+ [[P,"J'ai une nouvelle résolution : dire non."],[I,"Tu me prêtes dix euros ?"],[P,"Oui.",1]],
+ [[B,"QUI VEUT ENTENDRE MA VOIX DE BIBLIOTHÈQUE ?"],[LE,"Personne."],[B,"C'ÉTAIT ELLE.",1]],
+ [[I,"J'ai mis un Pepsi au congélateur. J'ai oublié."],[P,"Il a explosé ?"],[I,"Je préfère dire qu'il s'est libéré.",2]],
+ [[LE,"Un parent m'a demandé mes diplômes."],[P,"T'as montré quoi ?"],[LE,"Le sifflet.",1]],
+ [[P,"Mon ombre est partie avant moi, ce matin."],[I,"C'est le soleil, Paul."],[P,"Elle avait l'air pressée.",1]],
+ [[B,"J'AI RANGÉ MES CHAUSSETTES PAR ORDRE LOGIQUE."],[I,"C'est quoi, l'ordre logique ?"],[B,"GAUCHE, DROITE. GAUCHE, DROITE.",1]],
+ [[I,"On m'a proposé un crédit à zéro pour cent."],[LE,"T'as dit quoi ?"],[I,"Que moi aussi, j'étais à zéro pour cent.",1]],
+ [[P,"J'ai fait tomber mon téléphone."],[B,"IL EST CASSÉ ?"],[P,"Non. Il avait l'air soulagé.",1]]);
+VANNES[1].push(
+ [[B,"MA COUSINE ET MOI, ON S'EST DISPUTÉS."],[P,"Et vous avez réglé ça comment ?"],[B,"ON A DEMANDÉ À MAMIE. ELLE A DIT : « LAISSEZ CETTE PAUVRE ENFANT. » ON SAIT PAS DE QUI ELLE PARLAIT.",1]],
+ [[I,"J'ai croisé un labrador, tout à l'heure."],[P,"Et ?"],[I,"Il a changé de trottoir.",1]],
+ [[P,"J'ai participé à un sondage. Ils m'ont mis dans la marge d'erreur.",1]],
+ [[LE,"Un petit m'a offert un caillou."],[I,"C'est mignon."],[LE,"Il m'a dit : « C'est pour ton loyer. »",1]],
+ [[B,"MA MÈRE M'A LAISSÉ UN VOCAL DE QUATRE MINUTES."],[LE,"Elle dit quoi ?"],[B,"RIEN. ELLE RESPIRE. DÉÇUE.",1]],
+ [[I,"Paul, si je gagne au loto, je t'achète un pays."],[P,"Lequel ?"],[I,"Un petit. Pour que tu sois à l'aise.",2]],
+ [[P,"Un Panot de signalisation m'a suivi."],[B,"IL ÉTAIT FIXE, PAUL."],[P,"C'est moi qui reculais, alors.",3]],
+ [[I,"Le banquier m'a offert un stylo."],[P,"C'est gentil."],[I,"Il était attaché.",1]],
+ [[B,"LE VENDEUR M'A PROPOSÉ UN PEIGNE."],[I,"T'as acheté ?"],[B,"J'AI PRIS LE GRAND. PAR PROVOCATION.",1]]);
+VANNES[2].push(
+ [[P,"Je suis passé devant un miroir. J'ai dit pardon."],[I,"Et lui ?"],[P,"Il l'a dit en même temps. On s'entend bien.",2]],
+ [[B,"J'AI DEUX OMBRES."],[LE,"Il y a deux lampadaires."],[B,"AH. J'AI EU PEUR D'AVOIR UN COUSIN DE PLUS.",1]],
+ [[I,"Anton ressemble à un taux directeur."],[P,"Pourquoi ?"],[I,"Il est carré, et il monte jamais mon Pepsi.",1]],
+ [[LE,"Qui a mis mon sifflet dans la bière ?"],[B,"POUR VOIR S'IL FAIT DES BULLES."],[LE,"… Et ?"],[B,"IL EN FAIT.",3]],
+ [[P,"J'ai oublié mon prénom deux secondes."],[I,"Et ?"],[P,"Personne a rien vu.",1]],
+ [[I,"Les étoiles, c'est gratuit."],[P,"C'est beau, ce que tu dis."],[I,"Ça va pas durer.",2]],
+ [[B,"J'AI PERDU MA PASSOIRE."],[P,"Sur ta tête."],[B,"ALORS QUI A PERDU LA SIENNE ?",1]],
+ [[LE,"Je vous ai comptés les yeux fermés."],[P,"On est combien ?"],[LE,"Onze. Et je vous aime tous les onze.",1]]);
+VANNES_LEO[0].push([[LE,"Aujourd'hui, un gosse a négocié son goûter."],[I,"Il a eu quoi ?"],[LE,"Le mien. Et ma montre.",1]]);
+VANNES_LEO[1].push([[LE,"J'ai montré notre jeu à Claude."],[B,"ET ALORS ?"],[LE,"Il m'a demandé si on avait besoin d'aide. Pas pour le code.",1]]);
+VANNES_LEO[2].push([[LE,"Si je m'endors, réveillez-moi pour le goûter."],[P,"Quel goûter ?"],[LE,"Il y a toujours un goûter quelque part, Paul.",1]]);
 // mémoire : ce qui n'a pas encore été entendu passe en premier, d'une soirée à l'autre
 let VU=new Set();try{VU=new Set(JSON.parse(localStorage.terrasseVu||'[]'))}catch(e){}
 const cle=c=>{const s=JSON.stringify(c.l||c);let h=7;for(let i=0;i<s.length;i++)h=h*31+s.charCodeAt(i)|0;return h};
@@ -869,12 +926,12 @@ function music(){
 let W,H,S,tY,cx,G,time=0,play=false,held=false,parts=[],floats=[],bubble=null,bikeX=9999;
 const LOOK=[{sk:'#f2c4a0',sh:'#27365c',v:.95},{sk:'#d3996c',sh:'#34374a',v:1.05},{sk:'#efc3a2',sh:'#30262a',v:.9},{sk:'#efbfa0',sh:'#4b362c',v:.95}];
 const pals=LOOK.slice(0,3).map((l,i)=>({...l,i,ch:who(i),level:.96,sip:0,next:R(3,6),arm:0,joy:0,bl:R(1,4),done:false,toast:0}));
-const END=490,GAMES=['pong','moto','bras','darts','kara','stack','peri','pepsi','chut','code','panot'];
+const END=530,GAMES=['pong','moto','bras','darts','kara','stack','peri','pepsi','chut','code','panot'];
 let catX=9999,catP=0,taxi=9999;
 function fresh(){
  G={t:0,amb:45,iv:0,lvl:.96,beer:BEERS[0],mode:'serve',mt:1.2,pull:0,hold:0,lock:0,clinked:[0,0,0],toasted:true,order:[],
   pints:0,rounds:1,sips:0,clinks:0,nose:0,mmh:0,waters:0,conv:null,gap:3,decks:(ROLE[ME]||TALK).map(d=>{frais(d);const w=new Map(d.map((c,i)=>[c,Math.random()+(i<3?.3:0)-(VU.has(cle(c))?2:0)]));return[...d].sort((a,b)=>w.get(a)-w.get(b))}),cw:0,cn:0,cs:0,slow:9,drank:false,gt:0,wa:0,first:true,shake:0,
-  pts:0,combo:0,ct:0,best:1,fev:0,eur:60,debt:0,aff:[0,0,0],f:{},foll:[],fw:0,qui:quis(),jam:jams(),van:VANNES.map(frais),vote:null,votes:0,unan:0,shot:0,snap:0,img:'',pend:0,fd:0,rain:0,catn:0,tx:12,pau:shuf([...PAULS]),bik:frais(BIKE),turn:0,bar:frais(BAR),bvu:[],hk:0,hkn:0,bnu:0,gid:0,gx:0,gk:0,sou:0,cle:0,scn:null,clef:0,paf:0,coq:0,mere:0,cul:0,trp:0,vomi:0,vom:0,vq:I,...(q=>({vomq:q<.25?I:B,vomt:q<.75?R(.87,.9):9}))(Math.random()),gums:0,pev:0,pw:P,leook:0,lk:0,gom:{},vl:VANNES_LEO.map(frais),tel:shuf([...LEOS]),duo:null,mg:null,games:shuf([...GAMES]),gn:0,won:0,paulok:0};
+  pts:0,combo:0,ct:0,best:1,fev:0,eur:60,debt:0,aff:[0,0,0],f:{},foll:[],fw:0,qui:quis(),jam:jams(),van:VANNES.map(frais),vote:null,votes:0,unan:0,shot:0,snap:0,img:'',pend:0,fd:0,rain:0,catn:0,tx:12,pau:shuf([...PAULS]),bik:frais(BIKE),ane:frais(ANEC),anv:0,turn:0,bar:frais(BAR),bvu:[],hk:0,hkn:0,bnu:0,gid:0,gx:0,gk:0,sou:0,cle:0,scn:null,clef:0,paf:0,coq:0,mere:0,cul:0,trp:0,vomi:0,vom:0,vq:I,...(q=>({vomq:q<.25?I:B,vomt:q<.75?R(.87,.9):9}))(Math.random()),gums:0,pev:0,pw:P,leook:0,lk:0,gom:{},vl:VANNES_LEO.map(frais),tel:shuf([...LEOS]),duo:null,mg:null,games:shuf([...GAMES]),gn:0,won:0,paulok:0};
  for(const p of pals)Object.assign(p,LOOK[who(p.i)],{ch:who(p.i),level:.96,done:false,sip:0,next:R(3,6),point:0});floats=[];bikeX=catX=taxi=9999;
 }
 fresh();
@@ -908,7 +965,7 @@ function doClink(i){
 function endToast(){G.mode='talk';G.toasted=true;const m=G.clinked.indexOf(0);good(-4);miss();bubble=null;sayS(m,"Et moi ? Sept ans de malheur, hein.")}
 const duo=(a,b)=>{a=st(a);b=st(b);if(a<0||b<0){clink();pals[Math.max(a,b)].joy=.7;return}G.duo={a,b,t:1.5,k:0}};
 /* ---------- Soirée qui avance : votes, jamais, défis ---------- */
-const CYCLE=['conv','game','leo','bar','game','vanne','conv','game','paul','bar','game','jamais','bike','game','leo','conv','game','qui','bar','game','vanne','conv','game','jamais','bar','game','leo','paul','game','conv','vanne','game','qui','bar','game'];
+const CYCLE=['conv','game','leo','bar','game','anec','vanne','conv','game','paul','bar','game','jamais','bike','game','leo','conv','game','qui','bar','game','anec','vanne','game','jamais','bar','game','leo','paul','game','conv','vanne','game','qui','bar','game'];
 const PITCH={
  pong:[P,"Euh… un bière-pong ? Trois gobelets sur cinq balles.","Bien joué. J'ai fait exprès. Non. Pas du tout.","J'ai gagné ? Quelqu'un a filmé ?"],
  moto:[I,"La borne d'arcade est libre. Course de motos. Toi, Paul et moi.","Tu nous as mis un tour. Paul, on en parle à personne.","Voilà. Ça, au moins, ça s'effondre pas."],
@@ -956,6 +1013,7 @@ function talk(dt){
   if(k==='paul'&&ME!==P&&G.pau.length){G.pw=P;if(G.f.paul)return hearPaul();G.pev=3.6;say(P,pick(["euh… moi j'ai un truc…","les gars, je…","du coup moi, hier…"]),4,1);return}
   if(k==='bike'&&G.bik.length){bikeX=-W/2/S-250;hiss(3,.12,140);G.conv={c:{l:vu(G.bik.pop())},k:0};return}
   if(k==='bar'){const c=G.trp&&!G.mg&&!G.bnu?(G.bnu=1,BAR_NU):pilier();if(c){G.conv={c,k:0};return}}
+  if(k==='anec'&&G.ane.length){G.anv++;G.conv={c:{l:vu(G.ane.pop())},k:0};return}
   if(k==='vanne'&&G.van[ph].length){G.conv={c:{l:vu(G.van[ph].pop())},k:0};return}
   const d=G.decks[ph].length?G.decks[ph]:G.decks.find(x=>x.length);if(d)G.conv={c:vu(d.pop()),k:0};return}
  if(c.j)return jamais(c);
