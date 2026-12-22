@@ -103,7 +103,7 @@ const NAMES=['Bastien','William','Paul'],B=0,I=1,P=2,SL=[1,-1,0]; // SL : place 
 const TALK=[[
  {l:[[I,"Anton, est-ce que t'as des glaçons avec du Pepsi, s'te plaît ?"],[B,"ON EST DANS UN BAR, WILLIAM."],[I,"Justement. Ils ont des glaçons.",1]],
   q:[I,"Léo, tu me laisses commander mon Pepsi ?"],a:[["Anton ! Un Pepsi pour William !",9,I,"C'est le plus beau jour de ma semaine.",'pepsi'],["Non, ce soir c'est bière.",3,I,"D'accord. Mais dans ma tête, elle est au cola.",'biere'],["Moitié-moitié ?",8,P,"Il a vraiment réfléchi à la question. Regardez-le.",'pepsi']]},
- {l:[[B,"POURQUOI T'AS ACHETÉ UNE PASSOIRE ?!"],[P,"Pour les pâtes."],[B,"ON A DÉJÀ UNE PASSOIRE."],[P,"Elle avait des trous.",1]],
+ {l:[[B,"POURQUOI T'AS ACHETÉ UNE PASSOIRE DE GOYIM ?!"],[P,"Pour les pâtes."],[B,"ON A DÉJÀ UNE PASSOIRE."],[P,"Elle avait des trous.",1]],
   q:[B,"LÉO. IL FAUT COMBIEN DE PASSOIRES, DANS UNE VIE ?"],a:[["Une par tête. Pour la porter.",10,B,"… Continue. Ça m'intéresse. LOGIQUEMENT, ça m'intéresse."],["Moins fort, Bastien.",7,B,"JE PARLE NORMALEMENT.",'doux'],["PLUS FORT, J'ENTENDS RIEN !",9,B,"AH ! ENFIN QUELQU'UN QUI COMMUNIQUE !",'fort']]},
  {l:[[I,"Paul fait plein de jeux de mots."],[P,"Pas tant que ça non plus."],[I,"T'en as fait neuf sur Mathilde Panot depuis l'apéro."],[P,"C'est toi qui es tombé dans le Panot.",2]],
   q:[P,"J'arrête ou je continue ?"],a:[["Continue. Prends la parole, Paul !",10,P,"Vraiment ? Je peux finir mes phr… mes phrases ? Entières ?",'paul'],["Une dernière et au lit.",7,P,"Panot-ramique. Voilà. Bonne nuit."],["Arrête.",-3,P,"D'accord. Je pose le Panot « stop »."]]},
@@ -120,16 +120,18 @@ const TALK=[[
  {l:[[B,"Procédons avec logique. On est quatre. Il y a une cacahuète."],[P,"Je la veux pas."],[B,"Donc on est trois."],[I,"Je l'ai mangée."],[B,"Donc il n'y a plus de problème. C'est beau, la logique.",1]],
   q:[B,"Quelqu'un conteste le raisonnement ?"],a:[["Oui : t'as jamais commandé de cacahuètes.",9,B,"… Alors d'où venaient-elles. D'OÙ VENAIENT-ELLES."],["C'est implacable.",7,B,"Merci. Ma mère aurait dit « si tu le dis »."],["Moi je conteste tout.",5,P,"Même le bol ? Pauvre bol."]]}
 ],[
+ {l:[[P,"Pour le nouvel an chez Gabin, William, tu fais comment ?"],[I,"Comment ça ?"],[B,"T'AS TUÉ SON CHIEN."],[I,"C'était un accident. Et ça fait un moment."],[P,"Il a gardé la gamelle, William.",1]],
+  q:[I,"Léo, je lui dis quoi, à Gabin, en arrivant ?"],a:[["« Bonne année. » Et tu baisses les yeux.",9,I,"Sobre. Digne. Lâche. J'adore.",'chien'],["Offre-lui un poisson rouge.",10,B,"PAS À WILLIAM ! IL VA LE TUER DANS LA VOITURE !",'poisson'],["Rien. Tu restes chez toi.",6,I,"Et je rate le Pepsi de Gabin ? Non. Il faut affronter."]]},
  {l:[[P,"Vous venez au nouvel an de Gabin ?"],[B,"ÉVIDEMMENT."],[I,"Il y aura du Pepsi ?"],[P,"William, c'est la seule question que t'as posée depuis novembre.",1]],
   q:[P,"Léo, on ramène quoi chez Gabin ?"],a:[["Onze packs de Pepsi et des glaçons.",10,I,"Je retire ce que j'ai dit. Je recrois en l'avenir.",'gabpepsi'],["La passoire. En cadeau.",10,B,"AVEC UN NŒUD ! IL VA PLEURER !",'gabpass'],["Notre présence.",7,B,"Donc rien. LOGIQUE. Et élégant."]]},
- {l:[[I,"On parle plus jamais du soir du bonbon."],[B,"LE SOIR OÙ T'ES TOMBÉ DANS LES POMMES ?"],[I,"J'ai fermé les yeux longtemps."],[P,"Par terre. Dans la cuisine. Avec un glaçon dans la main.",1]],
-  q:[I,"Franchement, c'était élégant, comme chute ?"],a:[["Dix sur dix à la réception.",10,I,"J'ai tenu le verre droit. Pas une goutte. Le Pepsi d'abord."],["On a cru que tu faisais une sieste.",8,P,"Moi je lui ai mis une couverture. Et un Panot « ne pas déranger »."],["Plus de bonbons pour toi.",7,I,"J'y crois plus, de toute façon, aux bonbons."]]},
+ {l:[[I,"On parle plus jamais du soir des gummies."],[B,"LE SOIR OÙ T'ES TOMBÉ DANS LES POMMES ?"],[I,"J'ai fermé les yeux longtemps."],[P,"Par terre. Dans la cuisine. Avec un glaçon dans la main.",1]],
+  q:[I,"Franchement, c'était élégant, comme chute ?"],a:[["Dix sur dix à la réception.",10,I,"J'ai tenu le verre droit. Pas une goutte. Le Pepsi d'abord."],["On a cru que tu faisais une sieste.",8,P,"Moi je lui ai mis une couverture. Et un Panot « ne pas déranger »."],["Plus de gummies pour toi.",7,I,"J'y crois plus, de toute façon, aux gummies."]]},
  {l:[[P,"Tu perds un peu tes cheveux, Bastien."],[B,"C'EST FAUX."],[I,"Il y en a un dans ta bière."],[B,"C'EST CELUI DE PAUL."],[P,"Il est bouclé.",1]],
   q:[B,"LÉO. DIS-LEUR QUE C'EST LA LUMIÈRE."],a:[["C'est la lumière. Elle se reflète.",10,B,"VOILÀ. Attends. Elle se reflète SUR QUOI ?"],["Ton front prend juste de l'avance.",9,B,"IL EST AMBITIEUX. C'EST TOUT."],["C'est la calvitie.",4,B,"Je ne connais pas ce mot. Il n'existe pas. ANTON, UNE BIÈRE !"]]},
  {l:[[B,"QUI CHOISIT LA MUSIQUE ?"],[P,"Moi j'aimerais bien un…"],[I,"Léo choisit."],[P,"Oui. Voilà. Léo.",1]],
   q:[I,"Alors, DJ Léo, on met quoi ?"],a:[["De la techno !",9,B,"OUAIS ! LÀ JE PEUX PARLER NORMALEMENT !",'techno'],["Un slow.",9,P,"William… tu danses ?",'slow'],["On garde le jazz.",6,I,"Classique. Une des dernières choses auxquelles je crois."]]},
- {l:[[P,"Bastien, ça fait combien de temps, avec ta copine ?"],[B,"Un an."],[I,"Et vous vous connaissez depuis… ?"],[B,"… On peut parler de motos ?",1]],
-  q:[I,"Léo, un commentaire sur le dossier ?"],a:[["Un an ! Santé à l'amour, sans question.",9,B,"T'es un frère. Enfin… un pote. Un pote !"],["Je demande à voir l'organigramme.",10,I,"Je l'ai fait en cours. Il y a une boucle."],["Et logiquement, Bastien, ça donne quoi ?",10,B,"La logique a ses limites. Elles sont là. Pile là."]]},
+ {l:[[P,"Bastien, ça fait combien de temps, avec ta copine ?"],[B,"Un an."],[I,"Et vous vous connaissez depuis… ?"],[B,"LA NAISSANCE. C'EST MA COUSINE. VOILÀ.",1]],
+  q:[I,"Léo, un commentaire sur le dossier ?"],a:[["Un an avec ta cousine ! Santé !",9,B,"MERCI. T'es un frère. Pas un cousin, un frère. Je précise."],["Je demande à voir l'organigramme.",10,I,"Je l'ai fait en cours. C'est pas un arbre généalogique, c'est un rond-point."],["Et logiquement, ta cousine, ça donne quoi ?",10,B,"LOGIQUEMENT, je connaissais déjà mes beaux-parents. GAIN DE TEMPS."]]},
  {l:[[I,"L'immobilier, c'est fini. J'y crois plus."],[P,"T'avais un appart ?"],[I,"Non. Mais j'y croyais."],[B,"Tu loues une chambre chez tes parents."],[I,"Et même ça, je sens que le marché se retourne.",1]],
   q:[I,"On vivra où, à trente ans ?"],a:[["Ici. Cette table. J'ai déjà mes habitudes.",9,P,"Je prends la chaise côté fenêtre. Y a pas de fenêtre. C'est pas grave."],["Dans le gymnase du périscolaire.",10,B,"Tapis de sol, ballons, goûter. Logiquement, c'est parfait."],["Tu devrais acheter.",-4,I,"Acheter QUOI, Léo ? AVEC QUOI ?"]]},
  {l:[[P,"Vendredi, on roule jusqu'à la mer avec William."],[I,"On se parle pas de la journée."],[P,"C'est notre meilleur sujet.",2],[B,"Et moi ?"],[P,"Toi tu suis en Clio.",1]],
@@ -152,7 +154,7 @@ const TALK=[[
  {l:[[B,"Tous les hommes sont mortels."],[P,"Oh non."],[B,"Paul est un homme."],[P,"OH NON."],[B,"Donc… Paul… Paul, viens là, PLEURE PAS.",3]],
   q:[P,"Léo, dis-lui d'arrêter la logique."],a:[["Paul est un cône. Il est éternel.",10,P,"Merci. Merci, Léo. Je le savais, au fond."],["Bastien, au coin. Cinq minutes.",10,B,"C'est moi qui suis au coin ? C'est ILLOGIQUE !"],["Il a pas tort.",-4,P,"J'ai vingt ans. J'ai même pas fini ma bière."]]},
  {l:[[B,"Elle m'a répondu. Ma mère."],[I,"Elle dit quoi ?"],[B,"« 👍 »"],[P,"C'est fini. On te gardera ta chaise.",1]],
-  q:[B,"JE DORS OÙ, LES GARS ?"],a:[["Chez ta copine ?",10,B,"Ma mère y est déjà passée ce matin. Elles s'entendent TRÈS bien."],["Au périscolaire, je t'ouvre un lit de sieste.",10,B,"Avec la couverture à dinosaures ?"],["Sous la moto de William.",9,I,"C'est le seul toit auquel je crois."]]},
+  q:[B,"JE DORS OÙ, LES GARS ?"],a:[["Chez ta copine ?",10,B,"CHEZ MA COUSINE ? Ma mère y est déjà. C'EST SA NIÈCE."],["Au périscolaire, je t'ouvre un lit de sieste.",10,B,"Avec la couverture à dinosaures ?"],["Sous la moto de William.",9,I,"C'est le seul toit auquel je crois."]]},
  {l:[[B,"Si je perds tous mes cheveux, vous restez mes potes ?"],[I,"Moins de prise au vent. Tu gagnes deux kilomètres-heure."],[P,"Je te donne les miens. J'en ai trop."],[B,"Paul. PAUL. Viens là.",3]],
   q:[B,"Et toi Léo, tu me donnes quoi ?"],a:[["Des gommettes. Pour les trous.",10,B,"Des étoiles ? Je veux les étoiles."],["Un bonnet. En mouton.",9,B,"Assorti. T'as pensé à tout."],["Un rasoir.",5,I,"Moi j'y croyais, à ces cheveux. Encore un truc."]]},
  {l:[[P,"On a vingt ans, les gars."],[I,"Le plus bel âge."],[B,"Statistiquement, c'est faux."],[P,"Chuuut. Regarde. Les lumières. Elles sont deux fois plus nombreuses que tout à l'heure.",1]],
@@ -160,6 +162,8 @@ const TALK=[[
 ]];
 /* Échanges éclair entre potes, sans question */
 const VANNES=[[
+ [[P,"Gabin a mis une photo de son chien."],[I,"… C'est une ancienne ?"],[B,"FORCÉMENT, WILLIAM. TU L'AS TUÉ.",1]],
+ [[I,"J'aime bien les animaux."],[P,"Dit l'homme qui a tué le chien de Gabin."],[I,"J'ai dit que je les aimais. Pas que j'étais doué.",1]],
  [[I,"Anton ! Des glaçons, s'te plaît !"],[P,"Il te reste du Pepsi ?"],[I,"Il me reste toujours du Pepsi. C'est l'amour, ça.",2]],
  [[P,"Je prends un Panot chocolat."],[B,"IL EST VINGT-DEUX HEURES."],[P,"Alors un Panot raisin."]],
  [[B,"JE PARLE PAS FORT."],[P,"Le serveur d'en face t'a répondu.",1]],
@@ -172,9 +176,11 @@ const VANNES=[[
  [[P,"Ton col, c'est du mouton ?"],[B,"Oui."],[P,"Il a froid, du coup ?"],[B,"… Pourquoi tu me fais ça.",3]],
  [[I,"J'ai tout mis dans une valeur sûre."],[P,"Laquelle ?"],[I,"Un antivol.",2]]
 ],[
- [[P,"William, tu veux un bonbon ?"],[I,"… Non."],[B,"IL A PEUR ! IL A PEUR DU BONBON !",1]],
+ [[P,"William, tu veux un gummy ?"],[I,"… Non."],[B,"IL A PEUR ! IL VA ENCORE S'ÉVANOUIR !",1]],
  [[I,"Paul, encore un et tu sors."],[P,"Un Panot de sortie, alors."],[I,"Dehors."],[P,"On y est déjà.",2]],
- [[P,"Gabin a demandé si tu venais avec ta copine, Bastien."],[B,"OUI."],[I,"Il a demandé si elle connaissait du monde."],[B,"… Toute ma famille.",1]],
+ [[P,"Gabin a demandé si tu venais avec ta copine, Bastien."],[B,"OUI."],[I,"Avec ta copine ou avec ta cousine ?"],[B,"C'EST UNE SEULE PLACE, WILLIAM.",1]],
+ [[I,"Bastien, à Noël, tu présentes ta copine à ta mamie ?"],[B,"C'EST AUSSI LA SIENNE."],[P,"Une mamie pour deux. C'est économique.",3]],
+ [[P,"Tu l'appelles comment, ton oncle ?"],[B,"BEAU-PAPA."],[I,"Et lui ?"],[B,"« Mon neveu. » C'EST TENDU.",1]],
  [[B,"LÉO, POSE CE TÉLÉPHONE."],[P,"Il répare un bug."],[B,"LE BUG, C'EST QU'IL BOIT PAS !",1]],
  [[I,"C'est quoi ce bruit ?"],[P,"Bastien qui chuchote.",3]],
  [[P,"J'ai rêvé d'elle, encore."],[I,"Elle dit quoi, dans le rêve ?"],[P,"« T'es qui ? »",1]],
@@ -199,6 +205,8 @@ const VANNES=[[
 ]];
 /* Qui de nous… : [qui demande, question, cible, réaction de la cible] */
 const QUI=[
+ [P,"est interdit de garder un animal ?",I,"Un chien. UN SEUL chien. Et c'est écrit sur mon front."],
+ [I,"sort avec sa cousine ?",B,"MOI. ET ALORS ? ELLE EST TRÈS SYMPA. DEMANDE À MA MÈRE."],
  [B,"PARLE TROP FORT ?",B,"MOI ?! … Moi ? … MOI ?!"],
  [P,"demanderait du Pepsi à son propre mariage ?",I,"Dans des coupes. Avec des glaçons. Je vois pas le problème."],
  [B,"A FAIT TRENTE JEUX DE MOTS SUR LA MÊME PERSONNE ?",P,"Pas tant que ça non plus. Panot-ramiquement parlant."],
@@ -209,14 +217,15 @@ const QUI=[
  [B,"va refuser de payer, par philosophie ?",I,"Je refuse pas de payer. Je refuse le CONCEPT."],
  [P,"va recevoir un message de sa mère dans les cinq minutes ?",B,"« Tu rentres tard. » C'est une question ? C'EST UNE QUESTION OU PAS ?"],
  [B,"va dire oui à tout, avec le sourire ?",P,"Oui. Ah. Mince."],
- [P,"a déjà fait la liste des invités de son mariage ?",B,"Elle est faite. Elle est courte. Bizarrement courte."],
+ [P,"a déjà fait la liste des invités de son mariage ?",B,"Elle est courte. Avec ma cousine, on a les mêmes invités. LES MÊMES."],
  [I,"va expliquer une blague jusqu'à ce qu'elle meure ?",B,"Elle n'est pas morte. Logiquement, elle est en trois parties."],
  [B,"va pleurer devant une vitrine d'agence immobilière ?",I,"« Studio lumineux. » Il est même pas lumineux. RIEN n'est lumineux."],
  [I,"va rentrer avec un objet de chantier ?",P,"Je peux pas promettre que non."]
 ];
 /* Je n'ai jamais… : [qui, phrase, ceux qui boivent, qui réagit, réaction] */
 const JAMAIS=[
- [B,"PERDU CONNAISSANCE À CAUSE D'UN BONBON.",[I],I,"C'était un GRAND bonbon."],
+ [B,"TUÉ LE CHIEN D'UN POTE.",[I],I,"… Je bois à sa mémoire. C'était un bon chien."],
+ [B,"M'ÊTRE ÉVANOUI SOUS GUMMIES.",[I],I,"J'en avais pris UN. Bon, deux. Bon, le sachet."],
  [P,"codé un truc avec Claude au lieu d'écouter mes potes.",[],B,"LÉO. BOIS. ON T'A VU."],
  [I,"commandé un Pepsi dans un endroit où c'était interdit.",[I],I,"À la piscine. Au cinéma. Chez le notaire."],
  [P,"été dans le déni de ma calvitie.",[],B,"JE BOIS PAS. POURQUOI VOUS ME REGARDEZ TOUS ?"],
@@ -227,10 +236,12 @@ const JAMAIS=[
  [B,"utilisé la logique pour gagner une dispute.",[B],B,"J'ai gagné la dispute. J'ai perdu la soirée."],
  [P,"été compté absent alors que j'étais là.",[P],P,"Trois fois cette semaine. Dont une chez moi."],
  [I,"fait croire que je comprenais un cours.",[I,P],I,"Trois ans que je hoche la tête. J'ai la nuque en béton armé."],
- [P,"caché un truc à une réunion de famille.",[B],B,"… C'est très ciblé, comme question. C'est TRÈS ciblé."],
+ [P,"embrassé quelqu'un de ma famille au nouvel an.",[B],B,"SUR LA BOUCHE, OUI. C'EST MA COUSINE, ON SORT ENSEMBLE, ON PASSE À AUTRE CHOSE."],
  [B,"dit « je rentre tôt ce soir ».",[B,I,P],P,"C'est ce que j'ai dit. Hier. Je suis pas encore rentré."]
 ];
-const FOLLOW={ // ce que tes réponses déclenchent plus tard
+const FOLLOW={
+ chien:[[I,"Je répète : « Bonne année, Gabin. »"],[P,"Pas mal. Et s'il te parle du chien ?"],[I,"« Quel chien ? »"],[B,"C'EST PIRE !",1]],
+ poisson:[[I,"J'ai trouvé un nom pour le poisson de Gabin."],[P,"Vas-y."],[I,"Pepsi."],[B,"IL TIENDRA PAS JUSQU'À MINUIT.",1]], // ce que tes réponses déclenchent plus tard
  pepsi:[[I,"Ce Pepsi, Léo… il a changé ma soirée."],[B,"T'ES LE SEUL À JEUN !"],[I,"Je vois tout. Je vois même ton front.",1]],
  biere:[[I,"Anton… psst… un petit Pepsi. Léo regarde pas."],[P,"Il regarde."],[I,"Alors un grand.",2]],
  doux:[[B,"Vous avez vu ? Je parle doucement, maintenant."],[P,"C'est beau."],[B,"J'AI MÊME FAIT UN EFFORT !",3]],
@@ -332,13 +343,13 @@ const PITCH={
  darts:[B,"Fléchettes. J'ai calculé la trajectoire idéale.","Mes calculs étaient bons. C'est le vent. On est à l'abri, je sais.","La logique bat le talent. Toujours."],
  kara:[P,"C'est l'heure du karaoké. J'ai mis notre chanson. « Frère Jacques ».","T'as une voix… d'animateur. C'est un compliment.","C'est pas grave. Moi j'ai entendu la mer."],
  stack:[I,"On construit une tour de pintes. Le seul immobilier auquel je crois.","Sept étages ! Sans crédit ! Sans notaire !","Elle s'est effondrée. Comme tout. Je le savais."],
- pepsi:[I,"Léo, urgence. Rattrape mes glaçons et mon Pepsi. PAS les bonbons.","Glacé. Parfait. Je t'aime.","J'ai vu un bonbon… je me sens partir… bonne nuit."],
+ pepsi:[I,"Léo, urgence. Rattrape mes glaçons et mon Pepsi. PAS les gummies.","Glacé. Parfait. Je t'aime.","J'ai pris un gummy… je me sens partir… bonne nuit."],
  chut:[P,"Bastien parle fort, la voisine est à la fenêtre. Léo, gère le volume.","Elle a refermé. Elle a même souri. Je crois que c'était pour moi.","Elle a jeté un seau. Un vrai seau."],
  code:[B,"LÉO, T'ES ENCORE SUR TON TÉLÉPHONE ?","C'EST QUOI, ÇA ? UN JEU ? SUR NOUS ?! … Montre.","CONFISQUÉ ! ON EST ENTRE KIFFEURS, LÀ !"],
  panot:[P,"Concours de jeux de mots. Un seul thème. Vous savez lequel.","T'as le niveau. On va fonder un Panot-théon.","T'es tombé dans le Panot. C'est le but, remarque."],
  peri:[P,"Léo… montre-nous comment tu gères les petits. Fais comme si on était les petits.","Il est fort. J'ai eu envie de demander pardon.","On t'a débordé. T'auras un mot dans le carnet."]
 };
-const BETISE=[["mange la bougie","monte sur la chaise","débat avec un pigeon","appelle sa mère","lèche le menu"],["vend les chaises","boude le capitalisme","démonte la table","insulte une banque","pleure une agence"],["s'endort","disparaît","parle au cône","suit une moto","sourit à un mur"]];
+const BETISE=[["mange la bougie","monte sur la chaise","débat avec un pigeon","appelle sa cousine","lèche le menu"],["vend les chaises","boude le capitalisme","démonte la table","insulte une banque","pleure une agence"],["s'endort","disparaît","parle au cône","suit une moto","sourit à un mur"]];
 const NOTES=[[0,1,'Frè'],[1,1,'re'],[2,1,'Jac'],[0,1,'ques'],[0,1,'Frè'],[1,1,'re'],[2,1,'Jac'],[0,1,'ques'],[2,1,'Dor'],[3,1,'mez'],[4,2,'vous'],[2,1,'Dor'],[3,1,'mez'],[4,2,'vous'],[4,1,'Son'],[4,1,'nez'],[2,1,'mâ'],[0,1,'tines'],[4,1,'Son'],[4,1,'nez'],[2,1,'mâ'],[0,1,'tines'],[0,1,'Ding'],[-1,1,'dang'],[0,2,'dong'],[0,1,'Ding'],[-1,1,'dang'],[0,2,'dong']];
 const SCALE={'-1':55,0:60,1:62,2:64,3:65,4:67};
 const spk=()=>G.conv&&(G.conv.j?G.conv.j[0]:G.conv.c.q[0]);
@@ -600,7 +611,9 @@ function back(n,dt){
  if(bikeX<hw+400){bikeX+=dt*430;bike(bikeX,70,1.25,'#ffbf2e',1,1)}
  weather(hw);
  for(const w of walkers){w.x+=w.v*dt;if(Math.abs(w.x)>hw+80){w.x=-Math.sign(w.v)*(hw+60)}const s=Math.sin(w.x*.12)*13;X.save();X.translate(w.x,20);X.scale(w.h,w.h);X.strokeStyle='#0d1024';X.lineWidth=10;X.lineCap='round';X.beginPath();X.moveTo(0,-52);X.lineTo(s,0);X.moveTo(0,-52);X.lineTo(-s,0);X.stroke();rr(-15,-112,30,66,12,w.c);ci(0,-126,13,hex('#d9a07c','#7c6258',n));X.restore()}
- if(play&&['pay','order','serve'].includes(G.mode)){const x=122;line('#12141f',15,x-10,-20,x-12,60);line('#12141f',15,x+10,-20,x+12,60);rr(x-31,-128,62,116,16,'#f3efe6');rr(x-24,-74,48,78,6,'#8b2428');poly('#12141f',x-9,-122,x+9,-122,x,-114);rr(x-8,-146,16,24,6,'#d9a583');ci(x,-164,23,'#e2b08d');X.fillStyle='#3a241c';X.beginPath();X.arc(x,-169,24,Math.PI,0);X.fill();ci(x-8,-163,2.6,'#1c1420');ci(x+8,-163,2.6,'#1c1420');X.strokeStyle='#7d2b2f';X.lineWidth=2.5;X.beginPath();X.arc(x,-156,7,.3,2.8);X.stroke();line('#f3efe6',14,x+26,-112,x+48,-140);el(x+52,-152,44,8,'#aab2c6');for(const q of [-22,0,22])pint(x+52+q,-154,38,.96,'#f9b61d')}
+ if(play&&['pay','order','serve'].includes(G.mode)){const x=122;line('#12141f',15,x-10,-20,x-12,60);line('#12141f',15,x+10,-20,x+12,60);rr(x-31,-128,62,116,16,'#f3efe6');rr(x-24,-74,48,78,6,'#8b2428');poly('#12141f',x-9,-122,x+9,-122,x,-114);rr(x-9,-146,18,26,6,'#d9a583');rr(x-24,-190,48,34,12,'#c99a3f');ci(x-24,-164,5,'#e6b592');ci(x+24,-164,5,'#e6b592');X.fillStyle='#efc3a0';X.beginPath();X.moveTo(x-22,-184);X.lineTo(x+22,-184);X.lineTo(x+22,-151);X.lineTo(x+13,-140);X.lineTo(x-13,-140);X.lineTo(x-22,-151);X.closePath();X.fill();
+  X.fillStyle='#e3b750';for(const e of [-1,1]){X.beginPath();X.moveTo(x,-191);X.quadraticCurveTo(x+e*20,-199,x+e*27,-182);X.quadraticCurveTo(x+e*28,-172,x+e*23,-167);X.quadraticCurveTo(x+e*20,-180,x,-187);X.fill()}line('#a87a2c',1.6,x,-191,x,-187);
+  for(const e of [-8,8]){el(x+e,-167,3.6,4,'#fff');ci(x+e,-166.5,2.2,'#2f5f8f');line('#a87a2c',2.4,x+e-5,-174,x+e+5,-174)}line('#c98f70',2,x,-165,x+2,-158,x-1,-157);X.strokeStyle='#7d2b2f';X.lineWidth=2.5;X.beginPath();X.arc(x,-154,7,.35,2.8);X.stroke();line('#f3efe6',14,x+26,-112,x+48,-140);el(x+52,-152,44,8,'#aab2c6');for(const q of [-22,0,22])pint(x+52+q,-154,38,.96,'#f9b61d')}
  // réverbère
  for(const lx of [-345,345]){X.fillStyle='#14252c';X.fillRect(lx-4,-255,8,285);X.fillRect(lx-13,-262,26,6);poly(n>.3?'#ffe9ad':'#e8dcc0',lx-11,-262,lx-15,-298,lx+15,-298,lx+11,-262);poly('#14252c',lx-19,-298,lx,-314,lx+19,-298);
   if(n>.3){const q=X.createRadialGradient(lx,-280,5,lx,-280,190);q.addColorStop(0,`rgba(255,214,130,${.5*n})`);q.addColorStop(1,'rgba(255,214,130,0)');X.fillStyle=q;X.fillRect(lx-190,-470,380,380)}}
@@ -708,8 +721,8 @@ function drawNew(m,fs){
 }
 function drawV6(m,fs){
  if(m.k==='pepsi'){X.fillStyle='#070a1eb8';X.fillRect(0,0,W,H);const u=Math.min(30,W*.07);
-  for(const o of m.it){X.save();X.translate(o.x,o.y);X.rotate(o.a+m.t*2);if(o.k===0){rr(-u*.8,-u*.8,u*1.6,u*1.6,u*.35,'#bfe9ffdd');rr(-u*.5,-u*.5,u*.5,u*.35,3,'#fff')}else if(o.k===1){rr(-u*.7,-u*1.2,u*1.4,u*2.4,u*.25,'#1648b0');el(0,0,u*.62,u*.62,'#f4f6ff');X.fillStyle='#d8343f';X.beginPath();X.arc(0,0,u*.62,Math.PI,0);X.fill();X.fillStyle='#1648b0';X.fillRect(-u*.62,-u*.1,u*1.24,u*.2);rr(-u*.6,-u*1.3,u*1.2,u*.25,3,'#c5ccdc')}else{poly('#ff5fa2',-u*1.5,-u*.6,-u*.6,0,-u*1.5,u*.6);poly('#ff5fa2',u*1.5,-u*.6,u*.6,0,u*1.5,u*.6);ci(0,0,u*.85,'#ff8cc0');ci(-u*.25,-u*.25,u*.2,'#fff')}X.restore()}
-  const gw=Math.min(62,W*.13);pint(m.gx,H*.9,gw*3,.15+m.ok/15*.8,'#4a1d12');txt(`${m.ok} sur 15, bonbons ${m.bad} sur 3`,W/2,H-20,fs*.8)}
+  for(const o of m.it){X.save();X.translate(o.x,o.y);X.rotate(o.a+m.t*2);if(o.k===0){rr(-u*.8,-u*.8,u*1.6,u*1.6,u*.35,'#bfe9ffdd');rr(-u*.5,-u*.5,u*.5,u*.35,3,'#fff')}else if(o.k===1){rr(-u*.7,-u*1.2,u*1.4,u*2.4,u*.25,'#1648b0');el(0,0,u*.62,u*.62,'#f4f6ff');X.fillStyle='#d8343f';X.beginPath();X.arc(0,0,u*.62,Math.PI,0);X.fill();X.fillStyle='#1648b0';X.fillRect(-u*.62,-u*.1,u*1.24,u*.2);rr(-u*.6,-u*1.3,u*1.2,u*.25,3,'#c5ccdc')}else{const c=['#ff5fa2','#5fe08a','#ffb52e'][(o.x|0)%3];for(const e of [-1,1]){ci(e*u*.42,-u*1.15,u*.26,c);ci(e*u*.72,-u*.1,u*.28,c);ci(e*u*.45,u*.95,u*.34,c)}ci(0,-u*.75,u*.58,c);el(0,u*.25,u*.72,u*.85,c);el(-u*.25,-u*.95,u*.14,u*.2,'#ffffffaa');ci(-u*.2,-u*.75,u*.08,'#0007');ci(u*.2,-u*.75,u*.08,'#0007')}X.restore()}
+  const gw=Math.min(62,W*.13);pint(m.gx,H*.9,gw*3,.15+m.ok/15*.8,'#4a1d12');txt(`${m.ok} sur 15, gummies ${m.bad} sur 3`,W/2,H-20,fs*.8)}
  if(m.k==='chut'){X.fillStyle='#070a1e66';X.fillRect(0,0,W,H);const q=head(B);X.lineWidth=5;for(let i=0;i<4;i++){const k=(time*1.5+i/4)%1;X.strokeStyle=`rgba(255,191,46,${(1-k)*m.v})`;X.beginPath();X.arc(q.x,q.y+34*S,60*S+k*230*S*m.v,2.3,4);X.stroke()}
   txt(m.v>.72?'ON EST DES KIFFEURS !!!':m.v>.45?'JE PARLE NORMALEMENT !':m.v>.28?'Je disais donc…':'… (il boude)',W/2,tY-318*S>150?tY-318*S:150,cl(16+m.v*24,16,W*.075),m.v>.72?'#ff7a6e':'#ffdf6b');
   const w=Math.min(W-40,520),x=(W-w)/2,y=H*.74;rr(x-6,y-6,w+12,42,16,'#10143a');rr(x,y,w*.28,30,8,'#54a0ff66');rr(x+w*.28,y,w*.44,30,0,'#2fae6d');rr(x+w*.72,y,w*.28,30,8,'#d8343f');rr(x+w*m.v-5,y-12,10,54,5,'#fff1d6');txt(`La voisine tient encore ${Math.max(0,5-m.out).toFixed(1)} s`,W/2,y+70,fs*.75);txt(Math.ceil(16-m.t)+' s',W/2,y-26,fs)}
@@ -762,7 +775,7 @@ function drawGame(){const m=G.mg;if(!m)return;const top=Math.max(120,H*.17),fs=c
   X.strokeStyle='#fff1d6';X.lineWidth=5;X.beginPath();X.arc(hx,hy,r*.95,0,7);X.stroke();if(!m.end&&m.wait<=0){X.strokeStyle=Math.abs(m.ring)<.17?'#7dff9a':'#ffbf2e';X.lineWidth=7;X.beginPath();X.arc(hx,hy,Math.max(4,r*(.95+m.ring*1.9)),0,7);X.stroke()}
   if(m.fl>0){X.globalAlpha=m.fl*.5;ci(hx,hy,r*1.2,m.last>0?'#7dff9a':'#e2483d');X.globalAlpha=1}
   const bw=Math.min(340,W*.7);rr(cx-bw/2,H-44,bw,16,8,'#0008');rr(m.a>0?cx:cx+m.a*bw/2,H-44,Math.max(2,Math.abs(m.a)*bw/2),16,6,m.a>0?'#ffbf2e':'#54a0ff')}
- if(m.wait>0){const [a,b]={pong:['Bière-pong','Tire la balle vers toi, vise, lâche'],moto:['Moto Legend 3000','Touche à gauche ou à droite pour changer de voie'],bras:['Bras de fer','Tape quand l’anneau touche le cercle'],darts:['Fléchettes','Tape pour lancer quand la cible passe au centre'],kara:['Karaoké','Tape la bonne colonne quand la syllabe arrive en bas'],stack:['Tour de pintes','Tape pour poser le verre, vise sept étages'],peri:['Mode périscolaire','Touche celui qui fait une bêtise, et seulement lui'],pepsi:['Le Pepsi de William','Glisse pour rattraper glaçons et Pepsi, évite les bonbons'],chut:['Bastien parle fort','Tape pour baisser le volume, garde-le dans le vert'],code:['Attendez, je code un truc','Maintiens pour coder, lâche dès qu’ils regardent'],panot:['Jeux de mots Panot','Trouve la bonne chute, quatre sur cinq'],photo:['Photo de groupe','Déclenche quand les trois rient en même temps']}[m.k];X.fillStyle='#0a0f2ab0';X.fillRect(0,H*.36,W,H*.22);txt(a,W/2,H*.46,fs*1.5,'#ffbf2e');txt(b,W/2,H*.53,cl(W*.042,15,20),'#fff1d6','"Nunito Sans",sans-serif')}
+ if(m.wait>0){const [a,b]={pong:['Bière-pong','Tire la balle vers toi, vise, lâche'],moto:['Moto Legend 3000','Touche à gauche ou à droite pour changer de voie'],bras:['Bras de fer','Tape quand l’anneau touche le cercle'],darts:['Fléchettes','Tape pour lancer quand la cible passe au centre'],kara:['Karaoké','Tape la bonne colonne quand la syllabe arrive en bas'],stack:['Tour de pintes','Tape pour poser le verre, vise sept étages'],peri:['Mode périscolaire','Touche celui qui fait une bêtise, et seulement lui'],pepsi:['Le Pepsi de William','Glisse pour rattraper glaçons et Pepsi, évite les gummies'],chut:['Bastien parle fort','Tape pour baisser le volume, garde-le dans le vert'],code:['Attendez, je code un truc','Maintiens pour coder, lâche dès qu’ils regardent'],panot:['Jeux de mots Panot','Trouve la bonne chute, quatre sur cinq'],photo:['Photo de groupe','Déclenche quand les trois rient en même temps']}[m.k];X.fillStyle='#0a0f2ab0';X.fillRect(0,H*.36,W,H*.22);txt(a,W/2,H*.46,fs*1.5,'#ffbf2e');txt(b,W/2,H*.53,cl(W*.042,15,20),'#fff1d6','"Nunito Sans",sans-serif')}
  if(m.end){X.fillStyle='#0a0f2ab0';X.fillRect(0,H*.38,W,H*.18);txt(m.win?'Gagné !':'Perdu !',W/2,H*.455,fs*1.5,m.win?'#ffbf2e':'#ff7a6e');txt(m.txt,W/2,H*.525,fs*.8)}
 }
 function table(n){
