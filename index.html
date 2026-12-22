@@ -58,7 +58,7 @@ kbd{font:inherit;opacity:.65;font-size:13px;display:block}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="La terrasse, avec Momo, Inès et Nico de l'autre côté de la table"></canvas>
+<canvas id="c" aria-label="La terrasse, avec Bastien, William et Paul de l'autre côté de la table"></canvas>
 <div id="hud" hidden>
  <div id="clock">19h30</div>
  <div class="g"><span>Ambiance <em id="al"></em></span><i><b id="ab"></b></i></div>
@@ -76,7 +76,7 @@ kbd{font:inherit;opacity:.65;font-size:13px;display:block}
 </div>
 <div id="start" class="ov"><div>
  <h1>La Terrasse</h1>
- <p>19h30, il fait encore bon. Momo, Inès et Nico t'ont gardé une chaise. On ferme à 2h.</p>
+ <p>Salut Léo ! 19h30, il fait encore bon. Bastien, William et Paul t'ont gardé une chaise. On ferme à 2h.</p>
  <ul>
   <li><b>Maintiens pour boire</b> (écran ou espace). Relâche dans la zone claire de la jauge : belle gorgée. Trop tard : tu t'étouffes.</li>
   <li><b>Trinque avec chacun</b> en touchant les trois potes (ou 1, 2, 3), avant de boire.</li>
@@ -92,26 +92,26 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const mix=(a,b,t)=>a+(b-a)*t,shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const hex=(a,b,t)=>'rgb('+[1,3,5].map(i=>Math.round(mix(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),t)))+')';
-const NAMES=['Momo','Inès','Nico'],M=0,I=1,N=2;
+const NAMES=['Bastien','William','Paul'],M=0,I=1,N=2;
 
 /* ---------- Conversations : l = répliques [qui, texte, chute?], q = question, a = [réponse, ambiance, qui, réaction] ---------- */
 const TALK=[[
  {l:[[M,"Bon, faut que je vous raconte mon entretien d'embauche."],[M,"Le mec me demande mon plus gros défaut. Je dis : l'honnêteté."],[M,"Il me fait : « je ne crois pas que ce soit un défaut. »"],[M,"Et moi : « je m'en fous de ce que vous croyez. »",1]],
   q:[M,"Vous pensez qu'ils vont rappeler ?"],a:[["Ils ont déjà rappelé. La police.",8,I,"Voilà. C'est exactement ça."],["Franchement, moi je t'embauche.",6,M,"Je commence lundi. Enfin, mardi."],["Tu devrais refaire ton CV.",-3,M,"On est en terrasse là, pas à France Travail."]]},
- {l:[[I,"Je me suis inscrite à la salle."],[N,"Encore ?"],[I,"Trente-neuf euros par mois depuis janvier. J'y suis allée une fois."],[I,"Pour demander comment on résilie.",1]],
+ {l:[[I,"J'ai repris un abonnement à la salle."],[N,"Encore ?"],[I,"Trente-neuf euros par mois depuis janvier. J'y suis allée une fois."],[I,"Pour demander comment on résilie.",1]],
   q:[I,"Vous faites du sport, vous ?"],a:[["Je lève le coude, série de douze.",8,M,"Et la forme est impeccable, regardez-moi ça."],["Je cours. Après le bus.",6,N,"C'est du fractionné, ça compte."],["Cinq fois par semaine, à six heures.",-3,I,"Ah oui. Et sinon, t'as des amis ?"]]},
  {l:[[N,"J'ai adopté une plante. Elle s'appelle Jean-Pierre."],[I,"Elle va bien, Jean-Pierre ?"],[N,"Je l'arrose tous les jours, je lui parle, je lui mets du jazz."],[N,"Ma sœur est passée hier. C'est du plastique.",1]],
-  q:[N,"Je fais quoi maintenant, je lui dis ?"],a:[["Il sait, Nico. Il a toujours su.",8,N,"C'est pour ça qu'il était distant."],["Continue le jazz, il progresse.",7,M,"À Jean-Pierre !"],["Jette-la.",-5,N,"Pardon ? C'est de Jean-Pierre qu'on parle."]]},
+  q:[N,"Je fais quoi maintenant, je lui dis ?"],a:[["Il sait, Paul. Il a toujours su.",8,N,"C'est pour ça qu'il était distant."],["Continue le jazz, il progresse.",7,M,"À Jean-Pierre !"],["Jette-la.",-5,N,"Pardon ? C'est de Jean-Pierre qu'on parle."]]},
  {l:[[I,"Mon proprio a encore augmenté le loyer."],[M,"T'as pas dix-huit mètres carrés ?"],[I,"Dix-sept. Il compte le placard."],[I,"Dans l'annonce il a mis « cuisine ouverte ». C'est un micro-ondes sur le frigo.",1]],
-  q:[I,"Sérieux, on se prend pas une grande coloc à quatre ?"],a:[["Oui, mais Momo fait la vaisselle.",7,M,"Je la fais. Je la fais tremper, c'est une étape."],["Avec une tireuse dans le salon.",9,N,"Je vote. Où est-ce que je signe ?"],["Je préfère vivre seul·e.",-2,I,"Noté. On t'enverra des photos du salon."]]},
+  q:[I,"Sérieux, on se prend pas une grande coloc à quatre ?"],a:[["Oui, mais Bastien fait la vaisselle.",7,M,"Je la fais. Je la fais tremper, c'est une étape."],["Avec une tireuse dans le salon.",9,N,"Je vote. Où est-ce que je signe ?"],["Je préfère vivre en solo.",-2,I,"Noté. On t'enverra des photos du salon."]]},
  {l:[[N,"Question sérieuse. Pain au chocolat ou chocolatine ?"],[I,"Oh non. Pas dès la première heure."],[M,"J'ai un cousin à Toulouse. Un mot de travers et il pleure."]],
-  q:[N,"Alors ? Pèse tes mots."],a:[["Pain au chocolat. Assumé.",5,M,"Je le répéterai pas à mon cousin. Pour ta sécurité."],["Chocolatine, évidemment.",5,I,"Quelqu'un vérifie son passeport ?"],["Croissant.",8,N,"Lâche. Mais élégant."]]},
- {l:[[M,"Je me suis mis au levain. Il faut le nourrir matin et soir."],[I,"T'oublies de te nourrir toi-même, Momo."],[M,"Justement, je l'ai emmené en vacances. Dans son bocal."],[M,"À l'aéroport, le gars me demande si c'est vivant. J'ai dit « oui, c'est mon fils ».",1]],
+  q:[N,"Alors, Léo ? Pèse tes mots."],a:[["Pain au chocolat. Assumé.",5,M,"Je le répéterai pas à mon cousin. Pour ta sécurité."],["Chocolatine, évidemment.",5,I,"Quelqu'un vérifie son passeport ?"],["Croissant.",8,N,"Lâche. Mais élégant."]]},
+ {l:[[M,"Je me suis mis au levain. Il faut le nourrir matin et soir."],[I,"T'oublies de te nourrir toi-même, Bastien."],[M,"Justement, je l'ai emmené en vacances. Dans son bocal."],[M,"À l'aéroport, le gars me demande si c'est vivant. J'ai dit « oui, c'est mon fils ».",1]],
   q:[M,"Vous voulez voir une photo ?"],a:[["Il a tes yeux.",9,M,"Merci. Personne le dit jamais."],["Il fait ses nuits ?",7,N,"Il fait surtout ses bulles."],["Non merci.",-4,M,"Il s'appelle Kévin, au cas où ça t'intéresse."]]}
 ],[
- {l:[[I,"J'ai recroisé mon ex."],[M,"Lequel ? Celui au monocycle ?"],[I,"Celui au monocycle."],[N,"Il allait comment ?"],[I,"Moyen. C'était en descente.",1]],
-  q:[I,"Il m'a renvoyé un message. Je réponds ?"],a:[["Réponds « qui est-ce ? ».",8,I,"Envoyé. Je me sens grandie."],["Donne ton téléphone à Momo.",9,M,"Confisqué. Il est sous mes fesses."],["Laisse-lui une chance.",-4,N,"On parle du type qui jongle aux enterrements."]]},
- {l:[[N,"Vous saviez que les pieuvres ont trois cœurs ?"],[M,"Et zéro pote pour boire un coup."],[N,"Huit bras, Momo. Huit pintes."],[I,"Elle paye jamais sa tournée : elle dit qu'elle a les mains prises.",1]],
+ {l:[[I,"J'ai recroisé mon ex."],[M,"L'ex au monocycle ?"],[I,"L'ex au monocycle."],[N,"Et ça allait ?"],[I,"Moyen. C'était en descente.",1]],
+  q:[I,"J'ai reçu un message, du coup. Je réponds ?"],a:[["Réponds « qui est-ce ? ».",8,I,"Envoyé. Ça fait un bien fou."],["Donne ton téléphone à Bastien.",9,M,"Confisqué. Il est sous mes fesses."],["Donne une deuxième chance.",-4,N,"On parle de quelqu'un qui jongle aux enterrements."]]},
+ {l:[[N,"Vous saviez que les pieuvres ont trois cœurs ?"],[M,"Et zéro pote pour boire un coup."],[N,"Huit bras, Bastien. Huit pintes."],[I,"Elle paye jamais sa tournée : elle dit qu'elle a les mains prises.",1]],
   q:[N,"Vous seriez quel animal, vous ?"],a:[["Un chat : je dors et on me nourrit.",6,I,"Donc aucun changement."],["Un flamant rose, je tiens sur une patte.",8,M,"Pour l'instant. Reparlons-en à minuit."],["Un comptable.",7,N,"Espèce protégée, respect."]]},
  {l:[[M,"J'ai une idée de business. Écoutez bien."],[M,"Un bar. Mais dans un bus."],[I,"Et qui conduit ?"],[M,"… C'est là que le projet s'essouffle.",1]],
   q:[M,"Vous investissez combien ?"],a:[["Deux euros et un bouton.",8,M,"Bienvenue au conseil d'administration."],["Tout. Je mets tout.",7,I,"Il reste dix balles et une carte de fidélité kebab."],["C'est légalement impossible.",-3,M,"C'est ce qu'on disait de l'avion."]]},
@@ -122,15 +122,15 @@ const TALK=[[
  {l:[[M,"Hier j'ai appelé ma patronne « maman »."],[I,"En privé ?"],[M,"En visio. Quarante personnes."],[M,"Le pire, c'est qu'elle a répondu « oui mon chéri ».",1]],
   q:[M,"Je démissionne ou je l'invite à Noël ?"],a:[["Noël. Avec Kévin le levain.",9,M,"Une vraie famille, enfin."],["Demande de l'argent de poche.",9,I,"C'est une augmentation, mais avec de l'amour."],["Démissionne.",2,N,"Et change de pays, par prudence."]]}
 ],[
- {l:[[N,"Non mais les gars. Les gars. Le temps."],[I,"Oui, Nico ?"],[N,"Si ça se trouve, hier, c'était demain. Mais avant."],[M,"Attends. Attends, attends. Il a raison.",1]],
+ {l:[[N,"Non mais les gars. Les gars. Le temps."],[I,"Oui, Paul ?"],[N,"Si ça se trouve, hier, c'était demain. Mais avant."],[M,"Attends. Attends, attends. Il a raison.",1]],
   q:[N,"Vous comprenez ou je refais avec les cacahuètes ?"],a:[["Refais avec les cacahuètes.",9,N,"Donc là, la cacahuète, c'est mardi."],["J'ai tout compris et ça me fait peur.",7,I,"Commandez-lui de l'eau, par pitié."],["Tu devrais écrire un livre.",6,N,"Le titre c'est « Avant demain ». Deux pages."]]},
- {l:[[M,"Je vous aime, vous savez."],[I,"Ça y est, c'est l'heure."],[M,"Non mais vraiment. Vous êtes ma famille."],[M,"Toi aussi, monsieur.",0],[N,"Momo, c'est un parasol.",1]],
-  q:[M,"Vous m'aimez, vous ?"],a:[["Je t'aime, Momo. Viens là.",10,M,"JE PLEURE. C'est les cacahuètes. JE PLEURE."],["Après le parasol, oui.",9,M,"C'est honnête. Il est solide, lui."],["Bof.",-6,I,"Ouh. À une heure pareille, c'est un crime."]]},
+ {l:[[M,"Je vous aime, vous savez."],[I,"Ça y est, c'est l'heure."],[M,"Non mais vraiment. Vous êtes ma famille."],[M,"Toi aussi, monsieur.",0],[N,"Bastien, c'est un parasol.",1]],
+  q:[M,"Vous m'aimez, vous ?"],a:[["Je t'aime, Bastien. Viens là.",10,M,"JE PLEURE. C'est les cacahuètes. JE PLEURE."],["Après le parasol, oui.",9,M,"C'est honnête. Il est solide, lui."],["Bof.",-6,I,"Ouh. À une heure pareille, c'est un crime."]]},
  {l:[[I,"J'ai une théorie. Tous les kebabs sont reliés."],[N,"Par en dessous ?"],[I,"Même sauce. Même salade. Même monsieur."],[I,"Je lui ai dit « à demain » à Lille. Le lendemain, à Marseille, il m'a dit « comme d'hab ? »",1]],
-  q:[I,"On va vérifier après ?"],a:[["Salade tomate oignons, chef.",9,M,"Les plus belles paroles de la langue française."],["Pour la science.",8,N,"Je prends des notes. Et des frites."],["Je vais rentrer me coucher.",-4,I,"On t'a perdu. Paix à ton âme."]]},
+  q:[I,"On va vérifier après ?"],a:[["Salade tomate oignons, chef.",9,M,"Les plus belles paroles de la langue française."],["Pour la science.",8,N,"Je prends des notes. Et des frites."],["Je vais rentrer me coucher.",-4,I,"C'est fini. Paix à ton âme, Léo."]]},
  {l:[[M,"On devrait monter un groupe."],[N,"On sait jouer de rien."],[M,"C'est punk."],[I,"Le nom : « La Quatrième Chaise ».",0],[N,"On est quatre, y a quatre chaises.",0],[I,"C'est pour ça que c'est profond.",1]],
-  q:[M,"Tu fais quoi, dans le groupe ?"],a:[["Chant. Surtout des cris.",8,I,"T'as le poste, l'audition c'était à l'instant."],["Je tiens la bière du batteur.",9,N,"Le rôle le plus important. Et le plus risqué."],["Manager. Je prends vingt pour cent.",7,M,"Vingt pour cent de rien, c'est bon pour nous."]]},
- {l:[[N,"Le chat là-bas nous regarde depuis une heure."],[I,"C'est un sac, Nico."],[N,"Il a bougé."],[M,"Tous les sacs bougent, si tu y crois assez.",1]],
+  q:[M,"Et toi Léo, tu fais quoi dans le groupe ?"],a:[["Chant. Surtout des cris.",8,I,"T'as le poste, l'audition c'était à l'instant."],["Je tiens la bière du batteur.",9,N,"Le rôle le plus important. Et le plus risqué."],["Manager. Je prends vingt pour cent.",7,M,"Vingt pour cent de rien, c'est bon pour nous."]]},
+ {l:[[N,"Le chat là-bas nous regarde depuis une heure."],[I,"C'est un sac, Paul."],[N,"Il a bougé."],[M,"Tous les sacs bougent, si tu y crois assez.",1]],
   q:[N,"Je vais lui parler ?"],a:[["Vas-y, demande-lui une clope.",8,N,"Il fume pas. Respect."],["Laisse, il a passé une sale journée.",9,M,"On est tous un peu ce sac."],["C'est vraiment un sac.",3,N,"C'est ce qu'il veut que tu croies."]]},
  {l:[[I,"Vous vous souvenez comment on s'est rencontrés ?"],[M,"Dans la file des toilettes de ce bar."],[N,"Une heure d'attente. On avait fait un tournoi de pierre-feuille-ciseaux."],[I,"C'était même pas la file des toilettes. C'était le vestiaire.",1]],
   q:[I,"On se refera ça dans dix ans ?"],a:[["Même table, même heure.",10,I,"C'est noté. J'ai écrit sur le sous-bock."],["Oui, mais avec des coussins.",8,N,"Mon dos vient de dire merci."],["On verra.",-3,M,"« On verra ». Ça casse le violon, ça."]]}
@@ -138,7 +138,7 @@ const TALK=[[
 const MMH=["C'est beau ce que tu dis. Avec la bouche pleine.","« Mmh mmh. » Voilà quelqu'un qui écoute.","Je prends ça pour un oui.","Philosophe, va."];
 const VIDE=["… D'accord. Super échange.","Allô ? La Terre ?","Le silence. Magnifique."];
 const RIRE=["PAR LE NEZ ! Ça sort par le nez !","J'en ai plein la chemise !","Une serviette ! Vite !"];
-const LENT=["T'attends qu'elle fasse des petits ?","Elle va s'évaporer, ta bière.","On t'attend, hein. Tranquille. Prends ta retraite.","C'est une dégustation ou quoi ?"];
+const LENT=["Léo, t'attends qu'elle fasse des petits ?","Elle va s'évaporer, ta bière.","On t'attend, hein. Tranquille. Prends ta retraite.","C'est une dégustation ou quoi ?"];
 const BEERS=[{n:'Blonde',p:7,d:14,c:'#f9b61d',t:'Blonde, la valeur sûre (7 €)'},{n:'Blanche',p:7,d:11,c:'#f4d873',t:'Blanche, légère (7 €)'},{n:'IPA',p:8,d:19,c:'#d97a1a',t:'IPA, ça cogne (8 €)',k:1.6},{n:'Sans alcool',p:6,d:.5,c:'#eeb84a',t:'Sans alcool, ni vu ni connu (6 €)'}];
 
 /* ---------- Son ---------- */
@@ -218,7 +218,7 @@ function finish(who){ // qui a vidé son verre
 function order(){G.mode='order';say(I,"On remet ça ? Tu prends quoi ?",99);
  ask(BEERS.map(b=>b.t),i=>{G.beer=BEERS[i];bubble=null;G.mode='serve';G.mt=1.6;G.wa=1;note('Quatre, et c’est parti')})}
 function serve(){G.lvl=.96;G.order=[];G.toasted=false;if(!G.first)G.rounds++;for(const p of pals){p.level=.96;p.done=false;p.next=R(3,6)}
- toast(G.first?M:pick([0,1,2]),G.first?"Ah, te voilà ! Santé ! Et dans les yeux !":pick(["Santé !","À nous !","Tchin ! Et on se regarde !","À Jean-Pierre !"]));G.first=false}
+ toast(G.first?M:pick([0,1,2]),G.first?"Ah, Léo ! Enfin ! Santé ! Et dans les yeux !":pick(["Santé !","À nous !","Tchin ! Et on se regarde !","À Jean-Pierre !"]));G.first=false}
 function gulpEnd(){
  const h=G.hold;G.hold=0;if(h<.25)return;G.sips++;const [a,b]=zone();
  if(h>=a&&h<=b){good(4*(G.beer.k||1));note(pick(['Belle gorgée','Aaaah.','Ça fait du bien','Dans le mille']));tone(330,.5,.06,'sine',0,170)}
@@ -270,10 +270,10 @@ function step(dt){
 function over(k){
  play=false;held=false;unask();bubble=null;$('bub').hidden=$('hud').hidden=$('bar').hidden=true;$('note').style.opacity=0;
  let t,d;const {amb,iv}=G;
- if(k==='coma'){t='Sieste sur la table';d="Ta joue a trouvé un sous-bock confortable. Momo porte ton sac, Inès commande un taxi, Nico te borde avec sa veste. Demain : de l'eau, et des excuses."}
+ if(k==='coma'){t='Sieste sur la table';d="Ta joue a trouvé un sous-bock confortable. Bastien porte ton sac, William commande un taxi, Paul te borde avec sa veste. Demain : de l'eau, et des excuses."}
  else if(k==='flop'){t='Soirée écourtée';d="« Bon, moi demain je bosse. » Demain, c'est férié. Personne n'a relevé."}
- else if(G.nose>=4){t='Le nez en feu';d='On retiendra surtout que tu as repeint la chemise de Nico. Quatre fois. Il la garde en souvenir.'}
- else if(iv<20&&amb>=50){t='Capitaine de soirée';d="Frais comme la carafe, et tout le monde est rentré entier. Momo t'a dit « je t'aime » onze fois. Tu t'en souviendras, lui non."}
+ else if(G.nose>=4){t='Le nez en feu';d='On retiendra surtout que tu as repeint la chemise de Paul. Quatre fois. Il la garde en souvenir.'}
+ else if(iv<20&&amb>=50){t='Capitaine de soirée';d="Œil vif, chemise propre, et tout le monde est rentré entier. Bastien t'a dit « je t'aime » onze fois. Tu t'en souviendras, lui non."}
  else if(amb>=75){t='Soirée de légende';d="Le serveur a empilé les chaises autour de vous. Personne n'a bougé. Rendez-vous dans dix ans, même table."}
  else if(iv>=70){t='Ça tangue sévère';d="Tu as salué un horodateur. Il était très sympa. Les potes te ramènent à pied, en chantant faux."}
  else if(G.paid>=80){t='Mécène du bistrot';d="Le patron connaît ton prénom, ta banque aussi."}
@@ -366,14 +366,12 @@ function body(p,n){
  rr(-17+sway*.5,-178,34,44,12,hex(sk,'#5a3a3a',.18));
  X.translate(sway,hy);X.rotate(sway*.008-up*.1);
  // cheveux arrière
- if(p.i==1)for(let i=0;i<17;i++){const a=Math.PI*(.86+i*.08);ci(Math.cos(a)*50,Math.sin(a)*47-4,24,'#2a1a20')}
- if(p.i==1){ci(-50,28,23,'#2a1a20');ci(50,28,23,'#2a1a20')}
  el(-46,4,9,13,sk);el(46,4,9,13,sk);
  X.fillStyle=sk;X.beginPath();X.moveTo(-46,-14);X.bezierCurveTo(-46,-66,46,-66,46,-14);X.bezierCurveTo(47,30,26,57,0,57);X.bezierCurveTo(-26,57,-47,30,-46,-14);X.fill();
  X.globalAlpha=.16+cl(G.iv/110)*.5;el(-27,19,12,8,'#e8433a');el(27,19,12,8,'#e8433a');X.globalAlpha=1;
  if(p.i==0){X.fillStyle='#3a241c';X.beginPath();X.moveTo(-47,-4);X.quadraticCurveTo(-32,14,-18,18);X.quadraticCurveTo(0,10,18,18);X.quadraticCurveTo(32,14,47,-4);X.bezierCurveTo(50,48,28,78,0,78);X.bezierCurveTo(-28,78,-50,48,-47,-4);X.fill();
   rr(-58,-38,116,15,8,'#d8b75c');X.fillStyle='#e8c76c';X.beginPath();X.moveTo(-44,-34);X.quadraticCurveTo(-42,-74,0,-74);X.quadraticCurveTo(42,-74,44,-34);X.fill()}
- if(p.i==1){for(const [a,b,r] of [[-30,-44,19],[-8,-52,20],[16,-50,20],[36,-38,16],[-42,-26,14]])ci(a,b,r,'#38232a');X.strokeStyle='#ffc83d';X.lineWidth=4;for(const e of [-47,47]){X.beginPath();X.arc(e,26,9,0,7);X.stroke()}}
+ if(p.i==1){for(const [a,b,r] of [[-30,-42,17],[-10,-50,18],[13,-50,18],[33,-40,16],[-44,-24,10],[45,-24,10]])ci(a,b,r,'#38232a');}
  if(p.i==2){X.fillStyle='#b5652c';X.beginPath();X.moveTo(-49,-8);X.quadraticCurveTo(-56,-62,-10,-66);X.quadraticCurveTo(38,-80,49,-42);X.quadraticCurveTo(52,-20,47,-8);X.quadraticCurveTo(40,-34,10,-36);X.quadraticCurveTo(-30,-32,-49,-8);X.fill()}
  // yeux
  if((p.bl-=1/60)<-.12)p.bl=R(1.5,5);const shut=p.bl<0||p.joy>.4||up>.6,lx=bubble&&!sp?(bubble.i-p.i)*3:0,dz=cl((G.iv-35)/90);
