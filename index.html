@@ -688,7 +688,7 @@ function body(p,n){
   const by=-21-(p.joy||sp?4:0);line(br,p.i==1?6:4.5,e-9,by,e+9,by)}
  // bouche, moustache, bouc, nez
  const my=p.i==2?50:34,mo=p.joy>.1?13:sp?3+Math.abs(Math.sin(time*13)*Math.sin(time*5.3))*11:0,hc=['#7d5726','#1d1a20'][p.i];
- if(p.i<2){X.fillStyle=hc;X.beginPath();X.moveTo(-15,my+9);X.quadraticCurveTo(0,my+17,15,my+9);X.quadraticCurveTo(16,c+7,0,c+9);X.quadraticCurveTo(-16,c+7,-15,my+9);X.fill();line(hc,6,-19,my-6,-18,my+8,-12,my+16);line(hc,6,19,my-6,18,my+8,12,my+16)}
+ if(p.i<2){X.fillStyle=hc;X.beginPath();X.moveTo(-15,my+9);X.quadraticCurveTo(0,my+17,15,my+9);X.quadraticCurveTo(16,c+7,0,c+9);X.quadraticCurveTo(-16,c+7,-15,my+9);X.fill();if(p.i==1){line(hc,6,-19,my-6,-18,my+8,-12,my+16);line(hc,6,19,my-6,18,my+8,12,my+16)}}
  if(up<.45){
   if(mo){X.fillStyle='#5c1820';X.beginPath();X.ellipse(0,my,(p.joy>.1?15:10)+(p.i==2?6:0),mo*.75,0,0,7);X.fill();if(mo>7||p.i==2){X.fillStyle='#fff';X.fillRect(-(p.i==2?12:7),my-mo*.6,p.i==2?24:14,4)}}
   else if(p.i==2&&!G.pev){X.fillStyle='#fff';X.strokeStyle='#7d2b2f';X.lineWidth=3;X.beginPath();X.moveTo(-23,my-7);X.quadraticCurveTo(0,my-1,23,my-7);X.quadraticCurveTo(14,my+14,0,my+14);X.quadraticCurveTo(-14,my+14,-23,my-7);X.fill();X.stroke()}
