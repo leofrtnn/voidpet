@@ -102,7 +102,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const mix=(a,b,t)=>a+(b-a)*t,shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const hex=(a,b,t)=>'rgb('+[1,3,5].map(i=>Math.round(mix(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),t)))+')';
-const NAMES=['Bastien','William','Paul','Léo'],B=0,I=1,P=2,LE=3,SL=[1,-1,0]; // SL : place à table (William à gauche, Paul au milieu, Bastien à droite)
+const NAMES=['Bastien','William','Paul','Léo'],B=0,I=1,P=2,LE=3,SL=[1,-1,0,,-.5,-.5,-.5,-.5,-.5]; // SL : place à table (William à gauche, Paul au milieu, Bastien à droite)
 
 /* ---------- Conversations : l = répliques [qui, texte, effet], q = question, a = [réponse, ambiance, qui, réaction]
    effet : 1 = chute de blague, 2 = William et Paul trinquent, 3 = Paul et Bastien trinquent ---------- */
@@ -488,6 +488,87 @@ function culBet(){G.mode='bet';G.conv=null;const b=G.eur>=10?10:0,me=ME===B||ME=
 function vomStep(dt){if(!(G.vom>0))return;G.vom-=dt;if(G.vom>3.1||G.vom<.5)return;const s=st(I),h=s<0?{x:W*.5,y:H*.9}:head(s),d=s<0?0:-1;if(Math.random()<dt*7)hiss(.25,.22,700);
  for(let i=0;i<5;i++)parts.push({x:h.x+d*14*S+R(-6,6),y:h.y+34*S,vx:s<0?R(-190,190):R(-210,-70)*S*1.4,vy:s<0?R(-620,-300):R(-90,60),l:R(.6,1.1),r:R(3,8)*Math.max(.7,S),c:pick(['#9fbf3a','#c7cf4a','#7d9b2c','#c98a2e','#ff5fa2'])})}
 
+/* ---------- Les piliers du bar : ils s'incrustent, ils disent n'importe quoi, la table répond ---------- */
+const DE=4,NA=5,DI=6,RO=7,JM=8;NAMES.push('Dédé, 67 ans','Nadine, 58 ans','Didier, 46 ans','Roger, 79 ans','Jean-Mi, 52 ans');
+const BAR=[
+ {g:DE,l:[[DE,"Vous avez quel âge, les jeunes ?"],[P,"Vingt ans."],[DE,"À vingt ans, moi, j'avais une maison, trois gosses et un ulcère."],[I,"Elle coûtait combien, la maison ?"],[DE,"Deux mois de salaire.",1]],
+  q:[DE,"Vous attendez quoi pour acheter ?"],a:[["Que vous nous laissiez la vôtre.",10,DE,"… Il a du cran, le petit. Anton, mets-lui un verre !"],["Un miracle.",8,DE,"Faut se lever à quatre heures. Comme moi. Je fais rien, mais je suis levé."],["On va traverser la rue.",9,DE,"Moi, je l'ai traversée une fois. J'ai trouvé ce bar."]]},
+ {g:DE,l:[[DE,"Et toi, mon grand, tu viens d'où ?"],[I,"D'ici."],[DE,"Non mais, VRAIMENT d'où ?"],[I,"Ah, pardon. De la chaise de gauche.",1]],
+  q:[DE,"Je demande, c'est tout. On peut plus rien dire ?"],a:[["Si. Mais maintenant, on vous répond.",10,DE,"… Ah. C'est nouveau, ça."],["Et vous, vous venez d'où ?",10,DE,"Du comptoir. Depuis quatre-vingt-sept."],["D'une école d'ingé.",8,DE,"Ingénieur ?! Faut qu'il regarde ma chaudière."]]},
+ {g:DE,l:[[DE,"De mon temps, on buvait au volant et personne en mourait."],[B,"LOGIQUEMENT, CEUX QUI EN SONT MORTS SONT PAS LÀ POUR LE DIRE."],[DE,"… C'est vrai que Robert vient plus.",1]]},
+ {g:DE,l:[[DE,"Les jeunes, vous êtes toujours sur vos téléphones."],[LE,"Attendez, je termine."],[DE,"Moi, à ton âge, je regardais les gens dans les yeux !"],[P,"Et maintenant ?"],[DE,"Maintenant, je regarde le tiercé.",1]]},
+ {g:NA,l:[[NA,"Oh, les beaux cheveux. C'est des vrais ?"],[P,"Oui, madame."],[NA,"Appelle-moi Nadine. J'ai divorcé trois fois."],[B,"DE QUI ?"],[NA,"Du même.",1]],
+  q:[NA,"Et vous, les garçons, vous êtes mariés ?"],a:[["Y en a un qui sort avec sa cousine.",10,NA,"Moi aussi, en quatre-vingt-quatre. Enfin, mon cousin. Très bon danseur."],["À la bière.",8,NA,"C'est la seule qui revient toujours, mon lapin."],["On est trop jeunes.",7,NA,"À vingt ans, j'en étais à mon deuxième avocat."]]},
+ {g:NA,l:[[NA,"Vous savez que les pigeons, c'est des caméras ?"],[P,"Et le chat ?"],[NA,"Le chat, il est avec nous."],[I,"Je la crois plus que ma banque.",1]]},
+ {g:NA,l:[[NA,"Mon horoscope dit : « Méfiez-vous d'un chauve. »"],[B,"POURQUOI VOUS ME REGARDEZ ?"],[NA,"Pour rien, mon lapin. Pour rien.",1]]},
+ {g:DI,l:[[DI,"Les gars. Vous connaissez la liberté financière ?"],[I,"On est sortis ensemble. Elle m'a quitté."],[DI,"J'ai trois business. J'habite dans ma voiture, mais PAR CHOIX.",1]],
+  q:[DI,"Mille euros ce soir, un million demain. Qui en est ?"],a:[["On a douze euros et un antivol.",10,DI,"Je prends l'antivol."],["C'est une pyramide ?",10,DI,"C'est un TRIANGLE. En volume."],["Envoyez le lien.",4,DI,"Voilà. … Vous auriez un partage de connexion ?"]]},
+ {g:DI,l:[[DI,"Moi, les femmes, j'ai tout compris."],[LE,"Vous êtes marié ?"],[DI,"Séparé."],[P,"Elle aussi, elle avait tout compris.",1]]},
+ {g:DI,l:[[DI,"Je me lève à cinq heures, douche froide, podcast."],[B,"ET APRÈS ?"],[DI,"Après, je me recouche. Je suis épuisé.",1]]},
+ {g:RO,l:[[RO,"Vous avez fait votre service, vous ?"],[LE,"Le périscolaire, ça compte ?"],[RO,"Vous avez eu des pertes ?"],[LE,"Un doudou. En octobre.",1]],
+  q:[RO,"Et vous étiez armés ?"],a:[["De gommettes.",10,RO,"Les vertes ? … Mon Dieu."],["D'un sifflet.",9,RO,"Nous aussi. C'était terrible. Enfin, c'était Limoges."],["On négocie.",8,RO,"Avec des enfants ? Pauvres fous."]]},
+ {g:RO,l:[[RO,"Parlez plus fort, j'entends rien !"],[B,"ENFIN QUELQU'UN !"],[RO,"Hein ?"],[B,"J'AI DIT : ENFIN QUELQU'UN !"],[RO,"Pas la peine de crier, jeune homme.",1]]},
+ {g:RO,l:[[RO,"Cheveux longs, boucle d'oreille, moustaches… On dirait ma section en soixante-huit."],[P,"C'était comment ?"],[RO,"On s'ennuyait. On s'est tous fait un bisou, une fois. On en a jamais reparlé.",1]]},
+ {g:JM,l:[[JM,"Moi, je conduis mieux bourré."],[B,"STATISTIQUEMENT, NON."],[JM,"J'ai jamais eu un accident !"],[P,"Votre voiture est dans la fontaine, monsieur.",1]],
+  q:[JM,"Quelqu'un a vu mes clés ?"],a:[["Dans la fontaine aussi.",10,JM,"Ah bah c'est bien, elles sont à côté de la voiture."],["Confisquées. Au coin.",10,JM,"… D'accord. Cinq minutes, ou plus ?"],["On vous appelle un taxi.",9,JM,"Toi, t'es un bon. T'es pas comme les jeunes."]]},
+ {g:JM,l:[[JM,"On peut plus rien dire, aujourd'hui !"],[LE,"Vous parlez depuis quarante minutes."],[JM,"Et personne m'a répondu !"],[B,"C'EST PAS DE LA CENSURE, C'EST DE LA FATIGUE.",1]]},
+ {g:JM,l:[[JM,"J'ai un chien de chasse. Un champion."],[I,"… Il est là ?"],[JM,"Pourquoi tu demandes ça comme ça ?"],[P,"Pour rien, monsieur. Mais rentrez-le.",1]]},
+ {g:JM,l:[[JM,"Un homme, ça pleure pas."],[I,"Moi, j'ai pleuré mardi."],[P,"Moi, tout à l'heure."],[B,"MOI, LÀ, UN PEU."],[JM,"… Poussez-vous, je m'assois.",3]]}
+];
+const BAR_NU={g:NA,l:[[NA,"Dites, tout à l'heure, vous étiez tout nus."],[B,"VOUS L'AVEZ VU AUSSI ?!"],[NA,"J'ai mangé un de vos bonbons, mon lapin. J'ai vu bien pire.",1]]};
+VANNES[0].push(
+ [[B,"ANTON, LA CARTE !"],[I,"Elle est sur la table."],[B,"JE VOULAIS QU'IL ME L'AMÈNE. PAR PRINCIPE.",1]],
+ [[P,"J'ai dit « bon appétit » à mon médecin."],[I,"Pourquoi ?"],[P,"Il a dit « à bientôt ». J'ai paniqué.",1]],
+ [[LE,"Un petit m'a dit : « Quand je serai grand, je ferai rien, comme toi. »"],[B,"IL EST LUCIDE."],[LE,"Je lui ai mis une gommette.",1]],
+ [[I,"J'ai fait ma dernière bonne action."],[P,"C'était quoi ?"],[I,"Je l'ai vendue. À perte.",1]],
+ [[P,"Je crois que mon casque a un avis sur moi."],[I,"Le mien aussi. Il me serre fort.",2]]);
+VANNES[1].push(
+ [[B,"MA MÈRE M'A MIS EN COPIE D'UN MAIL À ELLE-MÊME."],[LE,"Objet ?"],[B,"« CERTAINS OUBLIENT D'APPELER. »",1]],
+ [[I,"J'ai rêvé que je remboursais un prêt."],[P,"Un cauchemar ?"],[I,"Non. J'avais un prêt. J'étais heureux.",1]],
+ [[P,"J'ai passé un entretien d'embauche."],[B,"ALORS ?"],[P,"Ils ont recruté la chaise.",1]],
+ [[LE,"Claude m'a corrigé un message pour ma mère."],[B,"IL A CHANGÉ QUOI ?"],[LE,"Il a mis « appelle-la ».",1]],
+ [[I,"À trente ans, je m'achète une moto neuve."],[P,"Et un garage pour la mettre ?"],[I,"Non. Je dormirai dessus.",2]],
+ [[B,"MA COUSINE M'A DIT « JE T'AIME »."],[P,"T'as répondu quoi ?"],[B,"« EMBRASSE TATIE. »",1]]);
+VANNES[2].push(
+ [[P,"Je crois que je suis assis."],[I,"Tu veux qu'on vérifie ?"],[P,"Non. Laissez-moi y croire.",2]],
+ [[B,"J'AI PERDU MON VERRE."],[LE,"Il est dans ta main."],[B,"L'AUTRE MAIN."],[LE,"Aussi.",1]],
+ [[I,"J'ai écrit un poème sur le Pepsi."],[P,"Lis-le."],[I,"« Pepsi. » … Voilà. C'est tout.",2]],
+ [[LE,"Conseil de classe. Bastien : trop de bavardages."],[B,"ET EN LOGIQUE ?"],[LE,"Absent.",1]],
+ [[P,"Anton nous a dit bonne nuit il y a une heure."],[I,"Il est où ?"],[P,"Assis à côté du chat. Ils parlent de nous.",1]],
+ [[B,"QUI A MIS MA MÈRE EN FOND D'ÉCRAN ?!"],[LE,"C'est ton reflet, Bastien.",1]]);
+const gHead=()=>({x:cx+mix(-W/2/S-120,-122,G.gx)*S,y:tY-222*S});
+function guestStep(dt){const c=G.conv&&G.conv.c&&G.conv.c.g;if(c){G.gid=c;G.gk=3.2}else if(!(bubble&&bubble.c>3))G.gk-=dt;G.gx=mix(G.gx,c||G.gk>0?1:0,1-Math.exp(-dt*4.5))}
+function guest(){ // debout entre William et Paul, un verre à la main
+ if(!G.gid||G.gx<.02||trip())return;const g=G.gid,sp=bubble&&bubble.c===g,t=time,h=gHead(),k=[,,,,['#e0a48a','#5d7457'],['#eebb9d','#b8862f'],['#d99a72','#f2f0ea'],['#e9c0a8','#6d6a78'],['#e58f7c','#1f4f8f']][g],sk=k[0],top=k[1];
+ X.save();X.translate(h.x,h.y);X.scale(S*1.12,S*1.12);X.rotate(Math.sin(t*1.1)*.035);
+ rr(-46,36,92,230,30,top);rr(-11,20,22,30,8,hex(sk,'#5a3a3a',.2));
+ if(g===DE){for(let i=-1;i<2;i++)line('#48593f',5,i*24,46,i*24,200);line('#48593f',4,-44,90,44,90);line('#48593f',4,-44,140,44,140)}
+ if(g===NA)for(let i=0;i<34;i++){const a=(rnd(i)-.5)*80,b=48+rnd(i+30)*170;el(a,b,5.5,4,'#3b2413');el(a+1,b,2.4,1.7,'#d9a545')}
+ if(g===DI){poly(sk,-14,36,14,36,0,92);line('#c8c4ba',2.5,-15,36,0,94,15,36);line('#ffcf3f',3,-12,44,0,74,12,44);for(let i=0;i<9;i++)line('#3a2a20',1.4,-5+rnd(i)*10,48+rnd(i+4)*24,-3+rnd(i)*10,53+rnd(i+4)*24)}
+ if(g===RO){line('#4e4b58',4,0,60,0,240);poly('#f3efe6',-13,36,13,36,0,62);rr(-34,78,22,10,2,'#d8343f');rr(-34,90,22,6,2,'#ffcf3f')}
+ if(g===JM){for(let i=0;i<4;i++)rr(-46,70+i*44,92,20,0,'#f3efe6');poly('#f3efe6',-16,34,16,34,0,54)}
+ // tête
+ el(-29,-2,6,9,sk);el(29,-2,6,9,sk);el(0,-4,g===JM?33:29,g===RO?37:35,sk);if(g===JM||g===DE)el(0,16,22,12,hex(sk,'#ffffff',.06));
+ el(-17,8,8,5,'rgba(216,52,63,.38)');el(17,8,8,5,'rgba(216,52,63,.38)');
+ if(g===DE){X.fillStyle='#3c4a5c';X.beginPath();X.arc(0,-20,30,Math.PI,0);X.fill();rr(-36,-24,58,8,4,'#2d3948');line('#b9b4ac',5,-28,-10,-29,4);line('#b9b4ac',5,28,-10,29,4)}
+ if(g===NA){for(const [a,b,c] of [[-30,-14,15],[-26,-32,17],[-10,-42,18],[10,-43,18],[26,-32,17],[31,-13,15],[-33,6,13],[33,7,13]])ci(a,b,c,'#b3321f');el(0,-13,25,14,sk);for(const e of [-1,1])ci(e*33,20,5,'#ffcf3f')}
+ if(g===DI){X.fillStyle='#2a1c14';X.beginPath();X.moveTo(-30,-8);X.bezierCurveTo(-34,-52,34,-52,30,-8);X.quadraticCurveTo(22,-26,0,-26);X.quadraticCurveTo(-22,-26,-30,-8);X.fill();for(const e of [-13,13])rr(e-11,-42,22,13,5,'#11131d');line('#11131d',3,-3,-37,3,-37);rr(27,-6,7,16,3,'#22242e');ci(31,-3,1.8,'#54e0ff')}
+ if(g===RO){el(3,-32,37,12,'#2b2f45');el(-6,-38,28,9,'#373c58');ci(2,-47,3,'#2b2f45');line('#e9e6df',6,-28,-14,-30,6);line('#e9e6df',6,28,-14,30,6);ci(30,4,4,'#d9c7a8')}
+ if(g===JM){X.fillStyle='#8b8178';for(const e of [-1,1]){X.beginPath();X.ellipse(e*30,-10,7,17,0,0,7);X.fill()}el(-8,-30,12,5,'rgba(255,255,255,.35)')}
+ // visage
+ const gris=[,,,,'#a9a39a','#7c2a18','#2a1c14','#eceae4','#6e645b'][g],bl=(t*.23+g*.3)%1<.03;
+ for(const e of [-11,11]){if(g===NA)el(e,-7,8.5,6.5,'#6fa8c9');if(bl)line('#241820',3,e-5,-5,e+5,-5);else{el(e,-5,6.2,6.4,'#fff');ci(e+Math.sin(t*.7)*1.5,-4.5,3,'#241820');X.fillStyle=hex(sk,'#5a3a3a',.2);X.fillRect(e-7,-12,14,g===RO?5:3.5)}line(gris,g===RO?5:3.5,e-7,-16-(sp?2:0),e+7,-15-(sp?2:0));if(g>4)line(hex(sk,'#5a3a3a',.35),1.4,e*1.6,-1,e*2.1,-4)}
+ if(g===RO)for(const e of [-11,11]){X.strokeStyle='#c9a35a';X.lineWidth=2;X.beginPath();X.arc(e,-5,9.5,0,7);X.stroke()}
+ X.strokeStyle=hex(sk,'#5a2a2a',.45);X.lineWidth=3;X.beginPath();X.moveTo(0,-4);X.quadraticCurveTo(8,7,1,8);X.stroke();if(g===DE||g===JM)ci(2,6,6,'#d9685c');
+ const mo=sp?2+Math.abs(Math.sin(t*12)*Math.sin(t*5))*8:0;if(mo)el(0,19,8,mo*.7,'#5c1820');else line(g===NA?'#c2203a':'#7d2b2f',g===NA?5:3,-8,18,0,20,8,18);
+ if(g===DE){X.fillStyle='#c9c4ba';X.beginPath();X.moveTo(0,10);X.quadraticCurveTo(20,8,23,18);X.quadraticCurveTo(10,18,0,15);X.quadraticCurveTo(-10,18,-23,18);X.quadraticCurveTo(-20,8,0,10);X.fill()}
+ if(g===DI)for(let i=0;i<26;i++)ci(-20+rnd(i)*40,16+rnd(i+8)*12,.9,'#2a1c1499');
+ if(g===RO||g===DE)for(const b of [-24])line(hex(sk,'#5a3a3a',.25),1.6,-12,b+5,12,b+5);
+ // bras et verre
+ const v=Math.sin(t*2.2)*4-(sp?8:0);line(hex(top,'#0b0d18',.16),24,-40,62,-58,120+v,-30,96+v);ci(-28,94+v,11,sk);
+ if(g===DE){rr(-38,56+v,20,36,3,'rgba(255,255,255,.35)');rr(-36,66+v,16,24,2,'#f0e08a')}else if(g===NA){poly('rgba(255,255,255,.4)',-41,50+v,-15,50+v,-24,76+v,-32,76+v);poly('#ff9db0',-38,58+v,-18,58+v,-25,75+v,-31,75+v);line('#fff9',3,-28,76+v,-28,92+v)}else if(g===RO){line('#7a4a2a',7,-28,92+v,-30,240);line('#7a4a2a',7,-28,90+v,-14,84+v)}else pint(-28,96+v,44,.55,g===DI?'#8fe0c8':'#f9b61d');
+ X.restore()}
+
 /* ---------- Son ---------- */
 let AC,master,nz,muted=false,beat=0,nextT=0;
 function audio(){
@@ -519,12 +600,12 @@ function music(){
 let W,H,S,tY,cx,G,time=0,play=false,held=false,parts=[],floats=[],bubble=null,bikeX=9999;
 const LOOK=[{sk:'#f2c4a0',sh:'#27365c',v:.95},{sk:'#d3996c',sh:'#34374a',v:1.05},{sk:'#efc3a2',sh:'#30262a',v:.9},{sk:'#efbfa0',sh:'#4b362c',v:.95}];
 const pals=LOOK.slice(0,3).map((l,i)=>({...l,i,ch:who(i),level:.96,sip:0,next:R(3,6),arm:0,joy:0,bl:R(1,4),done:false,toast:0}));
-const END=450,GAMES=['pong','moto','bras','darts','kara','stack','peri','pepsi','chut','code','panot'];
+const END=490,GAMES=['pong','moto','bras','darts','kara','stack','peri','pepsi','chut','code','panot'];
 let catX=9999,catP=0,taxi=9999;
 function fresh(){
  G={t:0,amb:45,iv:0,lvl:.96,beer:BEERS[0],mode:'serve',mt:1.2,pull:0,hold:0,lock:0,clinked:[0,0,0],toasted:true,order:[],
   pints:0,rounds:1,sips:0,clinks:0,nose:0,mmh:0,waters:0,conv:null,gap:3,decks:(ROLE[ME]||TALK).map(d=>{const w=new Map(d.map((c,i)=>[c,Math.random()+(i<3?.55:0)]));return[...d].sort((a,b)=>w.get(a)-w.get(b))}),cw:0,cn:0,cs:0,slow:9,drank:false,gt:0,wa:0,first:true,shake:0,
-  pts:0,combo:0,ct:0,best:1,fev:0,eur:60,debt:0,aff:[0,0,0],f:{},foll:[],fw:0,qui:quis(),jam:jams(),van:VANNES.map(d=>shuf([...d])),vote:null,votes:0,unan:0,shot:0,snap:0,img:'',pend:0,fd:0,rain:0,catn:0,tx:12,pau:shuf([...PAULS]),bik:shuf([...BIKE]),turn:0,mere:0,cul:0,trp:0,vomi:0,vom:0,vomt:Math.random()<.25?R(.88,.96):9,gums:0,pev:0,pw:P,leook:0,lk:0,gom:{},vl:VANNES_LEO.map(d=>shuf([...d])),tel:shuf([...LEOS]),duo:null,mg:null,games:shuf([...GAMES]),gn:0,won:0,paulok:0};
+  pts:0,combo:0,ct:0,best:1,fev:0,eur:60,debt:0,aff:[0,0,0],f:{},foll:[],fw:0,qui:quis(),jam:jams(),van:VANNES.map(d=>shuf([...d])),vote:null,votes:0,unan:0,shot:0,snap:0,img:'',pend:0,fd:0,rain:0,catn:0,tx:12,pau:shuf([...PAULS]),bik:shuf([...BIKE]),turn:0,bar:shuf([...BAR]),bnu:0,gid:0,gx:0,gk:0,mere:0,cul:0,trp:0,vomi:0,vom:0,vomt:Math.random()<.25?R(.88,.96):9,gums:0,pev:0,pw:P,leook:0,lk:0,gom:{},vl:VANNES_LEO.map(d=>shuf([...d])),tel:shuf([...LEOS]),duo:null,mg:null,games:shuf([...GAMES]),gn:0,won:0,paulok:0};
  for(const p of pals)Object.assign(p,LOOK[who(p.i)],{ch:who(p.i),level:.96,done:false,sip:0,next:R(3,6),point:0});floats=[];bikeX=catX=taxi=9999;
 }
 fresh();
@@ -542,7 +623,7 @@ const sayS=(i,...a)=>say(who(i),...a);
 function say(c,t,d,small){const i=st(c);bubble={c,i,t,d:d||1.4+t.length*.045,a:0};const b=$('bub');b.style.maxWidth='';b.children[0].textContent=i<0?'Toi, '+NAMES[c]:NAMES[c];b.className=i<0?'me':'';b.children[1].textContent=drunk(t).replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');{const loud=c===B&&!G.f.doux;b.style.fontSize=small?'13px':loud?(G.f.fort?'21px':'18px'):'';b.style.fontWeight=loud?900:'';if(loud&&(G.f.fort||G.fd>.35)&&d!==99)b.children[1].textContent=b.children[1].textContent.toUpperCase();if(loud&&play)G.shake=Math.max(G.shake,G.f.fort?.5:.2)}b.hidden=false;place()}
 function place(){if(!bubble)return;const b=$('bub'),me=bubble.i<0,h=me?{x:cx,y:H*.6+80*S}:head(bubble.i),w=b.offsetWidth,x=cl(h.x-w/2,8,Math.max(8,W-w-8));b.style.transform=`translate(${x}px,${Math.max(62,h.y-80*S-b.offsetHeight)}px)`;b.style.setProperty('--t',cl((h.x-x)/w*100,10,90)+'%')}
 const seat=i=>SL[i]?{x:cx+SL[i]*240*S,y:tY+48*S,s:S*1.1}:{x:cx,y:tY,s:S*.98};
-const head=i=>{const q=seat(i);return{x:q.x,y:q.y-215*q.s}};
+const head=i=>{if(i>3)return gHead();const q=seat(i);return{x:q.x,y:q.y-215*q.s}};
 function drunk(t){const k=cl((G.fd-.4)/.6);if(!k)return t;t=t.replace(/[a-zé]/gi,c=>Math.random()>k*.13?c:/s/i.test(c)?(c<'a'?'Ch':'ch'):/[aeiou]/i.test(c)?c+c.toLowerCase():c);return Math.random()<k*.5?t.replace(/([,.…]) /,'$1 Hips. '):t}
 function slur(t){const k=cl((G.iv-42)/70);if(!k)return t;return t.replace(/[a-zéè]/gi,c=>Math.random()>k*.45?c:/s/i.test(c)?'ch':/[aeiouéè]/i.test(c)?c+c.toLowerCase():c)}
 function ask(list,cb,dur){const e=$('ask');e.replaceChildren();if(dur){const t=document.createElement('div');t.id='tm';e.append(t);G.qt=G.qd=dur;G.drank=false}
@@ -558,7 +639,7 @@ function doClink(i){
 function endToast(){G.mode='talk';G.toasted=true;const m=G.clinked.indexOf(0);good(-4);miss();bubble=null;sayS(m,"Et moi ? Sept ans de malheur, hein.")}
 const duo=(a,b)=>{a=st(a);b=st(b);if(a<0||b<0){clink();pals[Math.max(a,b)].joy=.7;return}G.duo={a,b,t:1.5,k:0}};
 /* ---------- Soirée qui avance : votes, jamais, défis ---------- */
-const CYCLE=['conv','qui','leo','game','vanne','paul','conv','game','jamais','leo','bike','game','conv','vanne','leo','qui','game','conv','jamais','paul','leo','game','vanne','conv','qui','game','conv','bike','jamais','game','vanne','paul','conv','game','qui'];
+const CYCLE=['conv','game','leo','bar','game','vanne','conv','game','paul','bar','game','jamais','bike','game','leo','conv','game','qui','bar','game','vanne','conv','game','jamais','bar','game','leo','paul','game','conv','vanne','game','qui','bar','game'];
 const PITCH={
  pong:[P,"Euh… un bière-pong ? Trois gobelets sur cinq balles.","Bien joué. J'ai fait exprès. Non. Pas du tout.","J'ai gagné ? Quelqu'un a filmé ?"],
  moto:[I,"La borne d'arcade est libre. Course de motos. Toi, Paul et moi.","Tu nous as mis un tour. Paul, on en parle à personne.","Voilà. Ça, au moins, ça s'effondre pas."],
@@ -587,6 +668,7 @@ function talk(dt){
   if(!G.pend&&!G.mere&&G.t>END*.52){G.mere=1;G.conv={c:{l:MERE},k:0};return}
   if(!G.pend&&!G.cul&&G.t>END*.68){G.cul=1;G.pend='culsec';G.conv={c:{l:CUL_IN},k:0};return}
   if(!G.pend&&!G.trp&&G.t>END*.8){G.trp=1;G.pend='trip';G.conv={c:{l:TRIP_IN},k:0};return}
+  if(!G.pend&&G.trp&&!G.bnu&&G.t>END*.87){G.bnu=1;G.conv={c:BAR_NU,k:0};return}
   if(!G.pend&&!G.vomi&&G.t>END*G.vomt){G.vomi=1;G.conv={c:{l:VOM},k:0};return}
   if(G.pend==='trip'){G.pend=0;return startGame('trip',0)}
   if(G.pend==='culsec'){G.pend=0;G.gn++;return culBet()}
@@ -600,6 +682,7 @@ function talk(dt){
   if((k==='leo'||k==='paul'&&ME===P)&&ME!==LE&&G.tel.length){G.pw=ME;G.pev=4;say(LE,pick(TEL),4.4,1);return}
   if(k==='paul'&&ME!==P&&G.pau.length){G.pw=P;if(G.f.paul)return hearPaul();G.pev=3.6;say(P,pick(["euh… moi j'ai un truc…","les gars, je…","du coup moi, hier…"]),4,1);return}
   if(k==='bike'&&G.bik.length){bikeX=-W/2/S-250;hiss(3,.12,140);G.conv={c:{l:G.bik.pop()},k:0};return}
+  if(k==='bar'){const c=G.trp&&!G.mg&&!G.bnu?(G.bnu=1,BAR_NU):G.bar.pop();if(c){G.conv={c,k:0};return}}
   if(k==='vanne'&&G.van[ph].length){G.conv={c:{l:G.van[ph].pop()},k:0};return}
   const d=G.decks[ph].length?G.decks[ph]:G.decks.find(x=>x.length);if(d)G.conv={c:d.pop(),k:0};return}
  if(c.j)return jamais(c);
@@ -607,7 +690,7 @@ function talk(dt){
   if(p===2)duo(I,P);if(p===3)duo(P,B);if(p===1)setTimeout(()=>{if(play)for(const q of pals)if(q.i!==st(w))q.joy=.9},1100);return}
  if(!c.c.q){G.conv=null;G.gap=R(.8,1.6);return}
  if(!c.asked){c.asked=1;const [w,t]=c.c.q;say(w,t,99);const ans=shuf([...c.c.a]);
-  ask(ans.map(a=>slur(a[0])),k=>{const [,d,w3,r,fl]=ans[k],w2=st(w3);good(d);if(fl){G.f[fl]=1;if(fl==='fort')G.f.doux=0;if(fl==='doux')G.f.fort=0;if(fl==='slow')G.f.techno=0;G.foll.push(fl);G.fw=3;floats.push({x:W/2,y:H*.36,l:2,t:'Ils s’en souviendront…'})}G.aff[w2]+=d>0?1:-1;const h=head(w2);if(d>0){pals[w2].joy=1;hit(d*10,h.x,h.y-20,d>9?'Vanne parfaite !':'')}else miss();if(d>7)laugh();close(w3,r)},11)}
+  ask(ans.map(a=>slur(a[0])),k=>{const [,d,w3,r,fl]=ans[k],w2=st(w3);good(d);if(fl){G.f[fl]=1;if(fl==='fort')G.f.doux=0;if(fl==='doux')G.f.fort=0;if(fl==='slow')G.f.techno=0;G.foll.push(fl);G.fw=3;floats.push({x:W/2,y:H*.36,l:2,t:'Ils s’en souviendront…'})}if(w2<3)G.aff[w2]+=d>0?1:-1;const h=head(w2);if(d>0){if(w2<3)pals[w2].joy=1;hit(d*10,h.x,h.y-20,d>9?'Vanne parfaite !':'')}else miss();if(d>7)laugh();close(w3,r)},11)}
 }
 function vote(i){const {q}=G.vote;G.vote=null;G.votes++;
  for(const p of pals)p.point=1.6;
@@ -735,6 +818,7 @@ function water(){if(busy()||G.cw>0)return;G.cw=24;G.waters++;G.iv=Math.max(0,G.i
 function nuts(){if(busy()||G.cn>0)return;G.cn=9;G.iv=Math.max(0,G.iv-3);good(1);hiss(.09,.3,3000);setTimeout(()=>hiss(.09,.25,2600),160);note(pick(['Crounch.','Statistiquement, elles sont pas propres.','Encore une. La dernière. Encore une.']))}
 function cheers(){if(busy()||G.mode!=='talk'||G.cs>0||G.order.includes('toi')||ask.on)return;G.cs=35;G.conv=null;bubble=null;G.vote=null;toast(pick([0,1,2]),pick(["À quoi on trinque ? À rien ? Parfait !","Encore ? Allez, santé !","À Paul ! Il est où ? Ah, il est là. À Paul !"]))}
 function step(dt){
+ guestStep(dt);
  vomStep(dt);
  G.shake=Math.max(0,G.shake-dt*2);G.fev=Math.max(0,G.fev-dt);
  if(G.duo){G.duo.t-=dt;if(!G.duo.k&&G.duo.t<.95){G.duo.k=1;clink();pals[G.duo.a].joy=pals[G.duo.b].joy=.7}if(G.duo.t<=0)G.duo=null}
@@ -782,10 +866,10 @@ function over(k){
  else if(k==='flop'){t='Soirée écourtée';d="« Bon, moi demain je bosse. » Demain, c'est férié. Personne n'a relevé."}
  else if(G.nose>=4){t='Le nez en feu';d="On retiendra surtout que tu as repeint le cuir de "+(ME===P?'William':'Paul')+". Plusieurs fois. Il n'a rien dit."}
  else if(G.debt>=120){t='Propriété de '+NAMES[ME===I?P:I];d=ME===I?"Tu lui dois une fortune. Il s'excuse à chaque fois qu'il t'en parle, donc il ne t'en parlera plus.":'Tu lui dois une fortune, dans une monnaie à laquelle il ne croit plus. Vous êtes quittes, ou ruinés. Il ne sait plus.'}
- else if(ME!==LE&&bf===ME&&G.leook>=(ME===P?5:2)){t='Le soir où Léo a posé son téléphone';d="Il vous a regardés dans les yeux pendant huit minutes. Claude s'est inquiété. Il t'a donné sa dernière gommette, celle qui brille."}
- else if(G.paulok>=4&&bf===P){t='Le soir où Paul a parlé';d="Il a fini toutes ses phrases. On en reparlera dans dix ans. Il sourit encore."}
- else if(G.unan>=5){t='Juge de table';d="Tu as su à chaque fois qui était le coupable. En général, c'était "+(ME===B?'William':'Bastien')+'.'}
- else if(G.won>=9){t='Champion de la terrasse';d="Le bar envisage de mettre ta photo au mur. "+(ME===I?"Tu as répondu que":"William dit que")+" les murs, c'est déjà trop d'immobilier."}
+ else if(ME!==LE&&bf===ME&&G.leook>=(ME===P?3:2)){t='Le soir où Léo a posé son téléphone';d="Il vous a regardés dans les yeux pendant huit minutes. Claude s'est inquiété. Il t'a donné sa dernière gommette, celle qui brille."}
+ else if(G.paulok>=2&&bf===P){t='Le soir où Paul a parlé';d="Il a fini toutes ses phrases. On en reparlera dans dix ans. Il sourit encore."}
+ else if(G.unan>=2&&G.unan===G.votes&&G.won<9){t='Juge de table';d="Tu as su à chaque fois qui était le coupable. En général, c'était "+(ME===B?'William':'Bastien')+'.'}
+ else if(G.won>=12){t='Champion de la terrasse';d="Le bar envisage de mettre ta photo au mur. "+(ME===I?"Tu as répondu que":"William dit que")+" les murs, c'est déjà trop d'immobilier."}
  else if(iv<20&&amb>=50){t='Capitaine de soirée';d="Œil vif, chemise propre, et tout le monde est rentré entier. "+(ME===I?'Paul':'William')+" t'a dit « je t'aime » onze fois. Tu t'en souviendras, lui non."}
  else if(amb>=75){t='Des kiffeurs';d="Le serveur a empilé les chaises autour de vous. Personne n'a bougé. Rendez-vous dans dix ans, même table."}
  else if(iv>=70){t='Ça tangue sévère';d="Tu as salué un horodateur. Il était très sympa. Les potes te ramènent à pied, en chantant faux."}
@@ -1052,14 +1136,15 @@ function drawGame(){const m=G.mg;if(!m)return;const top=Math.max(120,H*.17),fs=c
 }
 function table(n){
  const k=X.createLinearGradient(0,tY,0,H);k.addColorStop(0,hex('#c9743f','#7d4530',n));k.addColorStop(1,hex('#8f4526','#43242a',n));
- // table carrée, un pote par côté
- const T=S,y1=H+30,a=138*T,sl=.86,e=y=>a+(y-tY)*sl;X.save();
- poly('#241122',cx-e(tY)-7*T,tY-6*T,cx+e(tY)+7*T,tY-6*T,cx+e(y1)+16*T,y1,cx-e(y1)-16*T,y1);
- poly(k,cx-a,tY,cx+a,tY,cx+e(y1),y1,cx-e(y1),y1);X.beginPath();X.moveTo(cx-a,tY);X.lineTo(cx+a,tY);X.lineTo(cx+e(y1),y1);X.lineTo(cx-e(y1),y1);X.closePath();X.clip();
+ // table carrée : quatre bords visibles, un pote par côté, le joueur devant
+ const T=S,y1=H-(W<H?108:Math.min(56,H*.09)),ap=24*T,a=146*T,sl=.44,e=y=>a+(y-tY)*sl,b=e(y1),q4=(o,p)=>{X.beginPath();X.moveTo(cx-a-o+p,tY-o);X.lineTo(cx+a+o-p,tY-o);X.quadraticCurveTo(cx+a+o,tY-o,cx+a+o+p*.3,tY-o+p);X.lineTo(cx+b+o-p*.3,y1+o-p);X.quadraticCurveTo(cx+b+o,y1+o,cx+b+o-p,y1+o);X.lineTo(cx-b-o+p,y1+o);X.quadraticCurveTo(cx-b-o,y1+o,cx-b-o+p*.3,y1+o-p);X.lineTo(cx-a-o-p*.3,tY-o+p);X.quadraticCurveTo(cx-a-o,tY-o,cx-a-o+p,tY-o);X.closePath()};X.save();
+ el(cx,H+6,b*1.12,40*T,'#0006');for(const s of [-1,1])poly('#1b0e1a',cx+s*(b-10*T),y1,cx+s*(b-40*T),y1,cx+s*(b-36*T),H+20,cx+s*(b-14*T),H+20);
+ X.save();X.translate(0,ap);q4(5*T,16*T);X.fillStyle='#2a1420';X.fill();X.restore();poly('#3b1d24',cx-b-4*T,y1-6*T,cx+b+4*T,y1-6*T,cx+b,y1+ap,cx-b,y1+ap);
+ q4(6*T,16*T);X.fillStyle=hex('#a9633a','#5a2f2a',n);X.fill();q4(-5*T,11*T);X.fillStyle=k;X.fill();X.clip();
  for(let i=-5;i<=5;i++){line('rgba(30,8,14,.3)',2,cx+i*a/5.5,tY,cx+i*e(y1)/5.5,y1)}
- for(let i=0;i<34;i++){const t=rnd(i+3),y=tY+rnd(i+70)*(y1-tY),x=cx+(t*2-1)*e(y);line('rgba(255,190,120,.07)',2,x,y,x+(x-cx)/e(y)*sl*34*T,y+34*T)}
+ for(let i=0;i<34;i++){const t=rnd(i+3),y=tY+rnd(i+70)*(y1-tY),x=cx+(t*2-1)*e(y);line('rgba(255,190,120,.09)',2,x,y,x+(x-cx)/e(y)*sl*34*T,y+34*T)}
  X.globalCompositeOperation='screen';for(const [x,c] of [[-.7,'255,79,139'],[.7,'84,160,255']]){const g=X.createLinearGradient(0,tY,0,tY+190*T);g.addColorStop(0,`rgba(${c},.26)`);g.addColorStop(1,`rgba(${c},0)`);X.fillStyle=g;X.fillRect(cx+x*a-46*T,tY,92*T,190*T)}X.globalCompositeOperation='source-over';
- line('rgba(255,205,140,.55)',3,cx-a,tY+2,cx+a,tY+2);line('rgba(255,140,170,.4)',4,cx-a,tY,cx-e(y1),y1);line('rgba(120,170,255,.4)',4,cx+a,tY,cx+e(y1),y1);
+ line('rgba(255,205,140,.55)',3,cx-a,tY+2,cx+a,tY+2);line('rgba(255,140,170,.4)',4,cx-a+5*T,tY,cx-b+5*T,y1);line('rgba(120,170,255,.4)',4,cx+a-5*T,tY,cx+b-5*T,y1);line('rgba(255,215,160,.5)',3,cx-b,y1-1,cx+b,y1-1);
  const q=X.createRadialGradient(cx,tY+60*S,10,cx,tY+60*S,330*S);q.addColorStop(0,`rgba(255,205,110,${.15+.3*n})`);q.addColorStop(1,'rgba(255,205,110,0)');X.fillStyle=q;X.fillRect(0,tY-20,W,H);X.restore();
  X.save();X.translate(cx,tY);X.scale(S,S);
  // cacahuètes, bougie, sous-bocks
@@ -1088,7 +1173,7 @@ function arms(p,n){
 }
 function mine(){
  if(G.mode==='game')return;
- const d=G.pull,h=Math.min(H*(W<H?.33:.28),W*.5,300),x=mix(W<H?W*.82:cx+150*S,W*.56,d),y=mix(H-84,H-20,d);
+ const d=G.pull,h=Math.min(H*(W<H?.33:.28),W*.5,300),x=mix(W<H?W*.82:cx+150*S,W*.56,d),y=mix(H-(W<H?124:84),H-20,d);
  if(d<.3)el(x,y,h*.33,h*.07,'#0004');
  const sv=G.mode==='serve'?(1-cl(G.mt/.7))*1:1;if(sv<=0||(G.mode==='serve'&&G.first&&G.mt>.7))return;
  X.globalAlpha=G.mode==='serve'?sv:1;pint(x,y,h*(1+d*.25),G.mode==='serve'?.96:G.lvl,G.beer.c,-d*(.45+(1-G.lvl)*.65),1);X.globalAlpha=1;if(G.gom[ME]&&d<.05)star(x-h*.17,y-h*.62,h*.055,G.gom[ME]);
@@ -1100,11 +1185,11 @@ function frame(ts){
  requestAnimationFrame(frame);const dt=Math.min(.05,(ts-last)/1000||0);last=ts;time+=dt;
  if(play){step(dt);if(play)hud()}else for(const p of pals){p.sip>0?p.sip-=dt:(p.next-=dt)<0&&(p.sip=1.6,p.next=R(3,7));p.toast*=.9;p.joy=Math.max(0,p.joy-dt)}
  if(!muted&&!(G.mg&&G.mg.k==='kara'))music();
- if(!bubble)$('bub').hidden=true;else{if(!play)bubble=null;else{place();if((blip-=dt)<0&&bubble.a<bubble.t.length*.04){blip=.085;tone([150,250,200,175][bubble.c]*R(.85,1.2),.06,bubble.c===B&&!G.f.doux?.1:.04,bubble.c===B?'sawtooth':'triangle')}if(G.mode!=='talk'||ask.on)bubble.a+=dt}}
+ if(!bubble)$('bub').hidden=true;else{if(!play)bubble=null;else{place();if((blip-=dt)<0&&bubble.a<bubble.t.length*.04){blip=.085;tone([150,250,200,175,110,290,165,95,125][bubble.c]*R(.85,1.2),.06,bubble.c===B&&!G.f.doux?.1:.04,bubble.c===B?'sawtooth':'triangle')}if(G.mode!=='talk'||ask.on)bubble.a+=dt}}
  const n=1,dr=calm?0:cl((G.iv-20)/80);
  X.setTransform(size.d,0,0,size.d,0,0);X.save();
  if(dr||G.shake){X.translate(W/2,H/2);X.rotate(Math.sin(time*.8)*.035*dr);const z=1+.07*dr+(calm?0:G.shake*.015);X.scale(z,z);X.translate(-W/2+Math.sin(time*1.1)*16*dr+(calm?0:Math.sin(time*50)*6*G.shake),-H/2+Math.cos(time*.9)*9*dr)}
- back(n,dt);tripBack();for(const p of pals)body(p,n);table(n);for(const p of pals)arms(p,n);cat();if(!trip())shade();bokeh();if(G.snap){G.snap=0;try{const q=document.createElement('canvas'),z=size.d,sw=Math.min(W,720*S);q.width=480;q.height=320;q.getContext('2d').drawImage(cv,(cx-sw/2)*z,(tY-350*S)*z,sw*z,sw*z*2/3,0,0,480,320);G.img=q.toDataURL('image/jpeg',.82)}catch(e){}}X.restore();
+ back(n,dt);guest();tripBack();for(const p of pals)body(p,n);table(n);for(const p of pals)arms(p,n);cat();if(!trip())shade();bokeh();if(G.snap){G.snap=0;try{const q=document.createElement('canvas'),z=size.d,sw=Math.min(W,720*S);q.width=480;q.height=320;q.getContext('2d').drawImage(cv,(cx-sw/2)*z,(tY-350*S)*z,sw*z,sw*z*2/3,0,0,480,320);G.img=q.toDataURL('image/jpeg',.82)}catch(e){}}X.restore();
  if(dr>.35){X.save();X.setTransform(1,0,0,1,0,0);X.globalAlpha=(dr-.35)*.55;X.drawImage(cv,Math.sin(time*1.3)*34*dr*size.d,Math.cos(time)*8*size.d);X.restore()}
  if(play||G.t>0)mine();
  parts=parts.filter(p=>(p.l-=dt)>0);for(const p of parts){p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;X.globalAlpha=cl(p.l*3);ci(p.x,p.y,p.r,p.c)}X.globalAlpha=1;
