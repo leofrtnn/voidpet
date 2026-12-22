@@ -882,6 +882,7 @@ function body(p,n){
  if(p.ch==0){X.globalAlpha*=.8;X.fillStyle='#5a3a24';X.beginPath();X.moveTo(-25,c-13);X.quadraticCurveTo(-13,c-1,0,c-3);X.quadraticCurveTo(13,c-1,25,c-13);X.quadraticCurveTo(14,c+4,0,c+4);X.quadraticCurveTo(-14,c+4,-25,c-13);X.fill();X.globalAlpha=1}
  if(p.ch==1){X.fillStyle=hc;X.beginPath();X.moveTo(-5,my+13+mo*.5);X.quadraticCurveTo(0,my+15+mo*.5,5,my+13+mo*.5);X.quadraticCurveTo(20,c-9,17,c-1);X.quadraticCurveTo(12,c+8,0,c+8);X.quadraticCurveTo(-12,c+8,-17,c-1);X.quadraticCurveTo(-20,c-9,-5,my+13+mo*.5);X.fill();}
  if(p.ch==3){X.globalAlpha*=.3;X.strokeStyle=hc;X.lineWidth=7;X.beginPath();X.moveTo(-40,c*.42);X.quadraticCurveTo(-26,c-5,0,c-4);X.quadraticCurveTo(26,c-5,40,c*.42);X.stroke();X.globalAlpha=1}
+ if(p.ch==3){X.fillStyle=hc;X.beginPath();X.moveTo(-4,my+12+mo*.5);X.quadraticCurveTo(0,my+14+mo*.5,4,my+12+mo*.5);X.quadraticCurveTo(15,c-9,14,c-3);X.quadraticCurveTo(10,c+4,0,c+4);X.quadraticCurveTo(-10,c+4,-14,c-3);X.quadraticCurveTo(-15,c-9,-4,my+12+mo*.5);X.fill()}
  if(up<.45){
   if(mo){X.fillStyle='#5c1820';X.beginPath();X.ellipse(0,my,(p.joy>.1?15:10)+(p.ch==2?6:0),mo*.75,0,0,7);X.fill();if(mo>7||p.ch==2){X.fillStyle='#fff';X.fillRect(-(p.ch==2?12:7),my-mo*.6,p.ch==2?24:14,4)}}
   else if(p.ch==2&&!(G.pev&&G.pw==p.i)){X.fillStyle='#fff';X.strokeStyle='#7d2b2f';X.lineWidth=3;X.beginPath();X.moveTo(-23,my-7);X.quadraticCurveTo(0,my-1,23,my-7);X.quadraticCurveTo(14,my+14,0,my+14);X.quadraticCurveTo(-14,my+14,-23,my-7);X.fill();X.stroke()}
@@ -889,7 +890,7 @@ function body(p,n){
   else{X.strokeStyle='#7d2b2f';X.lineWidth=4;X.beginPath();X.arc(0,my-7,10,.4,Math.PI-.4);X.stroke()}}
  if(p.ch==0){X.fillStyle='#553621';X.beginPath();X.moveTo(0,my-10);X.quadraticCurveTo(14,my-14,25,my-4);X.quadraticCurveTo(12,my-4,0,my-5);X.quadraticCurveTo(-12,my-4,-25,my-4);X.quadraticCurveTo(-14,my-14,0,my-10);X.fill()}
  if(p.ch==1){X.fillStyle=hc;X.beginPath();X.moveTo(0,my-10);X.quadraticCurveTo(15,my-14,24,my-1);X.quadraticCurveTo(12,my-2,0,my-5);X.quadraticCurveTo(-12,my-2,-24,my-1);X.quadraticCurveTo(-15,my-14,0,my-10);X.fill()}
- if(p.ch==3){X.fillStyle=hc;X.beginPath();X.moveTo(0,my-11);X.quadraticCurveTo(13,my-12,24,my+1);X.quadraticCurveTo(11,my-3,0,my-5);X.quadraticCurveTo(-11,my-3,-24,my+1);X.quadraticCurveTo(-13,my-12,0,my-11);X.fill()}
+ if(p.ch==3){X.fillStyle=hc;X.beginPath();X.moveTo(0,my-11);X.quadraticCurveTo(11,my-12,18,my-3);X.quadraticCurveTo(9,my-4,0,my-5);X.quadraticCurveTo(-9,my-4,-18,my-3);X.quadraticCurveTo(-11,my-12,0,my-11);X.fill()}
  X.strokeStyle=hex(sk,'#5a2a2a',.42);X.lineWidth=3.6;X.lineCap='round';X.beginPath();X.moveTo(1,-4);X.quadraticCurveTo(4+F.n*.35,F.n-3,2,F.n);X.quadraticCurveTo(-4,F.n+2,-6,F.n-3);X.stroke();
  if(G.gom[p.ch])star([-28,-14,-6,-14][p.ch],p.ch?-32:17,8,G.gom[p.ch]);
  const fd=G.fd;if(p.ch==1&&fd>.38)accW();if(p.ch==0&&fd>.52)accB();if(p.ch==2&&fd>.66)accP();if(p.ch==3&&fd>.6)accL();
