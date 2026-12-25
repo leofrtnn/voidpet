@@ -15,7 +15,7 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Le retour en monde ouvert (3D)**, en première personne, avec les quatre potes sculptés en détail, et sur le vrai plan du quartier : trottinettes, Clio à retrouver, kebab, bus de service, rond-point à sauter, radar, police municipale, cônes rancuniers, route arc-en-ciel et la mère de Bastien qui suit
   - Au doigt : pouce gauche pour marcher ou conduire, pouce droit pour tourner la tête (même en appuyant sur un bouton). Au clavier : flèches ou ZQSD, souris pour regarder, espace pour le frein à main, E ou clic pour l'action
 - **Des potes autonomes (3D)** : chacun a son allure, ses envies et ses distances. Ils flânent, discutent entre eux, parlent aux lampadaires, et réagissent si on les fixe ou si on les bouscule
-- **Tout le monde parle** : chaque réplique est dite à voix haute, et la voix vient de l'endroit où se trouve le personnage
+- **Tout le monde parle** : chaque réplique est jouée à voix haute avec l'émotion qui va avec, une voix par personnage, et le son vient de l'endroit où il se trouve. Un bouton « Voix » les coupe sans couper le reste
 - **Le lendemain** : le groupe se réveille et parle de ce qui s'est vraiment passé dans ta soirée
 - **39 trophées**, gardés dans le navigateur
 - **Certaines réponses changent la suite de la soirée**
@@ -24,4 +24,4 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 
 Carte : données © les contributeurs d'OpenStreetMap (ODbL), via Overture Maps.
 
-Voix : synthèse vocale générée par ordinateur avec Supertonic 2 (Supertone, licence OpenRAIL-M). Aucune voix de personne réelle n'est imitée. Les fichiers sont dans `voix/`, nommés d'après le personnage et le texte.
+Voix : synthèse vocale générée par ordinateur avec Qwen3-TTS (Alibaba, licence Apache 2.0). Les voix sont inventées, aucune voix de personne réelle n'est imitée. Les fichiers sont dans `v2/`, nommés d'après le personnage et le texte.
