@@ -880,12 +880,19 @@ VANNES_LEO[0].push([[LE,"Aujourd'hui, un gosse a négocié son goûter."],[I,"Il
 VANNES_LEO[1].push([[LE,"J'ai montré notre jeu à Claude."],[B,"ET ALORS ?"],[LE,"Il m'a demandé si on avait besoin d'aide. Pas pour le code.",1]]);
 VANNES_LEO[2].push([[LE,"Si je m'endors, réveillez-moi pour le goûter."],[P,"Quel goûter ?"],[LE,"Il y a toujours un goûter quelque part, Paul.",1]]);
 /* ---------- Deux gros moments au bar : la mère de Bastien écrit, Gabin débarque avec un chiot ---------- */
-const GA=14,AN=15;NAMES.push('Gabin','Anton');SL[14]=SL[15]=-.5;for(let i=20;i<40;i++)SL[i]=[1,-1,-.35,.35][i-20]||0;
+const GA=14,AN=15,MA=16;NAMES.push('Gabin','Anton','Mathias');SL[14]=SL[15]=SL[16]=-.5;for(let i=20;i<40;i++)SL[i]=[1,-1,-.35,.35][i-20]||0;
 const MUM_IN=[[B,"MON TÉLÉPHONE VIBRE. C'EST ELLE."],[P,"Panot ?"],[B,"MA MÈRE. ELLE ÉCRIT EN RAFALE. IL ME FAUT UN TRADUCTEUR."],[LE,"Personne ne panique. On traduit ensemble."]];
 const MUM_OK=[[B,"ELLE A RÉPONDU « BISOUS »."],[P,"Et le point ?"],[B,"SANS POINT ! IL Y A PAS DE POINT !"],[I,"C'est un traité de paix.",3]],MUM_KO=[[B,"ELLE A RÉPONDU « D'ACCORD »."],[P,"Aïe."],[B,"AVEC TROIS PETITS POINTS."],[I,"Change de pays. Vraiment.",1]];
 const MUM=[["Fais comme tu veux.","Surtout, ne le fais pas","Je te fais confiance","Tu as le choix"],["Je ne suis pas fâchée.","Prends un avocat","Je ne suis pas fâchée","J'ai passé une bonne journée"],["Ne t'inquiète pas pour moi.","Inquiète-toi. Tout de suite","Je vais très bien","Bonne soirée"],["Amuse-toi bien.","Je suis seule. Dans le noir","Je suis contente pour toi","Raconte-moi demain"],["C'est original.","C'est affreux","J'adore","Où l'as-tu acheté ?"],["On en reparlera.","Demain, sept heures, cuisine","On oublie","Un jour, peut-être"],["Ta cousine, elle, m'a appelée.","Tu n'es plus mon préféré","Ta cousine va bien","Elle te passe le bonjour"],["Tu as mangé ?","Reviens vivre à la maison","As-tu mangé ?","J'ai faim"],["Je dis ça, je dis rien.","J'ai tout dit","Je n'ai rien dit","J'ai oublié"]];
 const GAB_IN=[[GA,"Salut les gars. Je passais."],[B,"WILLIAM, BOUGE PAS. IL TE VOIT AUX MOUVEMENTS."],[I,"Salut, Gabin. … C'est quoi, dans tes bras ?"],[GA,"Mon nouveau chiot. Il a deux mois."],[LE,"TWEEET ! Que personne ne fasse de geste brusque !",4],[GA,"Tiens, William. Prends-le."],[I,"… Moi ?"],[GA,"Toi. Je te regarde."]];
 const GAB_OK=[[GA,"… Il s'est endormi sur toi."],[I,"Je respire plus. Dites-lui que je respire plus."],[GA,"Il s'appelle Pepsi."],[I,"… Redis-le."],[GA,"Pepsi."],[B,"IL PLEURE ! ANTON, DES GLAÇONS !"],[GA,"T'es pardonné, William. Rends-le, maintenant. DOUCEMENT.",1]],GAB_KO=[[P,"Je l'ai ! Je l'ai rattrapé ! … Personne a vu, mais je l'ai rattrapé."],[GA,"William."],[I,"Il a sauté. Il a senti quelque chose."],[GA,"Il s'appelle Pepsi. Je te le dis pour que t'aies mal."],[I,"Ça marche. Ça marche très bien.",1]];
+/* Mathias, DJ : l'ancien super pote de William. Il passe une fois dans la soirée. */
+const MAT_IN=[[LE,"MATHIAS ! Viens là, toi !"],[MA,"Léo ! Je mixe à côté dans dix minutes."],[LE,"C'était il y a une heure, Mathias."],[MA,"En heure du Chili, je suis en avance."],[B,"SALUT MATHIAS. ÇA VA ?"],[MA,"Ça va. J'ai juste perdu mon casque."],[P,"Il est… autour de ton cou. Pardon."],[MA,"Merci… euh…"],[P,"Paul."],[MA,"… Salut, William."],[I,"Salut."],[B,"DEUX MOTS ! C'EST LEUR RECORD DEPUIS DES MOIS !"]];
+const MAT_Q={[B]:[["ON PASSE. ET JE CHANTE.",10,MA,"J'ai pas de micro. … Et t'en as pas besoin."],["T'AS TES PLATINES, AU MOINS ?",9,MA,"… Je reviens."],["LOGIQUEMENT, TON SET EST FINI.",9,LE,"Avec Mathias, rien n'est jamais fini. Ni rangé."]],
+ [I]:[["Allez-y, les gars. Moi, je reste.",10,LE,"T'es sûr ?"],["Il te manque une chaussure.",9,MA,"… Ah oui. Merci, William."],["Moi, j'ai moto.",8,B,"T'AS MOTO ? À CETTE HEURE-CI ?"]],
+ [P]:[["Je serai au fond. Pardon.",10,MA,"Je te ferai coucou. … Paul, c'est ça ?"],["On s'est déjà vus, tu sais.",9,MA,"Mais oui ! Pierre !"],["T'as pas un câble qui dépasse ?",9,MA,"Si. C'est mon lacet."]],
+ [LE]:[["Je viens, et je range ta cabine.",10,MA,"C'est pour ça que je t'aime, toi."],["T'as ton nom sur tes affaires ?",9,MA,"Non."],["Je t'ai mis une gommette sur le casque.",9,MA,"C'est toi ?! Je le retrouve grâce à ça !"]]};
+const MAT_FIN=[[P,"Il est sympa, en vrai. Je le connais pas trop."],[LE,"William, ça t'embête, qu'on le voie toujours ?"],[I,"Je m'en fiche. C'est mon embrouille, pas la vôtre."],[B,"C'EST… TRÈS SAIN, ÇA."],[I,"Voyez-le. Aimez-le. Moi, je bois mon Pepsi.",1]];
 function chiot(x,y,u,a=0,z=0){ // z = endormi
  X.save();X.translate(x,y);X.rotate(a);X.scale(u,u);const c='#c98d4e',d='#8f5c2c',w='#fff3e0',f=Math.sin(time*(z?2:14))*(z?.05:.5);
  X.save();X.translate(34,8);X.rotate(f);line(c,8,0,0,20,-14);X.restore();el(4,16,36,24,c);el(-4,24,20,14,w);for(const e of [-22,-6,14,28])el(e,38,8,7,e<0?w:c);
@@ -1263,6 +1270,7 @@ function lendemain(){const l=[],m=(c,t,x)=>l.push({c,t,...x}),n=t=>l.push({n:t})
  l.push({r:1});
  if(G.vomi===2)m(B,"QUI A VOMI DANS MON COL"),m(LE,"Toi. Avec méthode.");if(G.vomi===1)m(I,"J'ai perdu trois kilos. C'est mon seul placement qui a bougé.");
  if(G.img)m(P,"J'ai la photo !",{img:G.img}),m(I,"On a l'air solvables.");
+ if(G.mat)m(LE,"Mathias a dormi chez moi. Il a oublié son casque, son pull et Mathias."),m(B,"IL EST ENCORE LÀ ?"),m(LE,"Il cherche son casque."),m(I,"Il est autour de son cou.");
  if(G.gab)G.gw.chiot?(m(I,"Gabin m'a envoyé une photo de Pepsi. Le chiot."),m(I,"Je l'ai mise en fond d'écran."),m(P,"Et Pepsi, la boisson ?"),m(I,"En fond d'écran aussi. Ils se partagent.")):(m(I,"Gabin m'a débloqué. Pour me dire qu'il me rebloquait."),m(P,"C'est déjà un échange."));
  m(LE,"J'ai retrouvé onze gommettes dans mes chaussures.");m(LE,"Attendez, je code un truc avec Claude.");
  n('La mère de Bastien a rejoint le groupe');m(-1,"Bonjour les garçons.");m(-1,G.gw.mum?"Il m'a dit que vous l'aviez aidé à me répondre. C'était très bien traduit.":"Contente de voir que tout le monde s'amuse.");m(-1,G.w3?"J'ai une Clio dans mes hortensias. Je ne dis rien. Je constate.":"Je passais.");m(B,"QUI L'A AJOUTÉE");m(P,"Elle a demandé gentiment.");m(-1,"Je ne dérange pas plus longtemps.");n('La mère de Bastien est toujours là');
@@ -1297,7 +1305,7 @@ function kiki(v,t){ // le petit chien de Monique, dans son sac
  rr(-58,66+v,58,42,10,'#d8343f');line('#8f1f2b',4,-52,68+v,-40,40+v,-14,40+v,-6,68+v);const b=Math.sin(t*9)*1.6,w='#f7efe2';el(-46,44+v+b,7,13,'#d9b98c');el(-14,44+v+b,7,13,'#d9b98c');ci(-30,50+v+b,18,w);for(let i=0;i<7;i++)ci(-44+i*4.7,36+v+b+Math.abs(i-3)*1.6,6,w);
  ci(-37,48+v+b,3,'#241820');ci(-23,48+v+b,3,'#241820');el(-30,56+v+b,4,3,'#241820');el(-30,63+v+b,3.4,5,'#ff7f96');poly('#ff5fa2',-30,32+v+b,-39,26+v+b,-39,38+v+b);poly('#ff5fa2',-30,32+v+b,-21,26+v+b,-21,38+v+b)}
 function guest(){ // debout entre William et Paul, un verre à la main
- if(!G.gid||G.gx<.02||trip())return;const g=G.gid,sp=bubble&&bubble.c===g,t=time,h=gHead(),k=[,,,,['#e0a48a','#5d7457'],['#eebb9d','#b8862f'],['#d99a72','#f2f0ea'],['#e9c0a8','#6d6a78'],['#e58f7c','#1f4f8f'],['#f0c6ae','#b77aa8'],['#dba27f','#17171d'],['#e6b194','#2f4a86'],['#ecbd9f','#5a3f86'],['#cf8f6a','#f1eee4'],['#edbf9d','#3d7a5a']][g],sk=k[0],top=k[1];
+ if(!G.gid||G.gx<.02||trip())return;const g=G.gid,sp=bubble&&bubble.c===g,t=time,h=gHead(),k=[,,,,['#e0a48a','#5d7457'],['#eebb9d','#b8862f'],['#d99a72','#f2f0ea'],['#e9c0a8','#6d6a78'],['#e58f7c','#1f4f8f'],['#f0c6ae','#b77aa8'],['#dba27f','#17171d'],['#e6b194','#2f4a86'],['#ecbd9f','#5a3f86'],['#cf8f6a','#f1eee4'],['#edbf9d','#3d7a5a'],,['#d9a884','#23262f']][g],sk=k[0],top=k[1];
  X.save();X.translate(h.x,h.y);X.scale(S*1.12,S*1.12);X.rotate(Math.sin(t*1.1)*.035);
  rr(-46,36,92,230,30,top);rr(-11,20,22,30,8,hex(sk,'#5a3a3a',.2));
  if(g===DE){for(let i=-1;i<2;i++)line('#48593f',5,i*24,46,i*24,200);line('#48593f',4,-44,90,44,90);line('#48593f',4,-44,140,44,140)}
@@ -1326,9 +1334,12 @@ function guest(){ // debout entre William et Paul, un verre à la main
  if(g===SY){X.fillStyle='#c9b48a';X.beginPath();X.moveTo(-32,10);X.bezierCurveTo(-38,-52,38,-52,32,10);X.quadraticCurveTo(26,-24,0,-32);X.quadraticCurveTo(-26,-24,-32,10);X.fill();line('#8b4fc0',5,-31,-18,0,-27,31,-18);ci(0,-27,4,'#54e0c8');for(const e of [-1,1])poly('#54e0c8',e*31,12,e*31+4,24,e*31,32,e*31-4,24)}
  if(g===GI){X.fillStyle='#ffd23f';X.beginPath();X.moveTo(-28,-20);X.quadraticCurveTo(-26,-46,0,-46);X.quadraticCurveTo(26,-46,28,-20);X.fill();poly('#e8b52a',-28,-22,28,-22,40,-10,-40,-10);line('#2f63b8',4,-28,-24,28,-24)}
  if(g===GA){X.fillStyle='#d8343f';X.beginPath();X.arc(0,-16,31,Math.PI,0);X.fill();rr(-31,-20,62,9,3,'#a8242e');rr(8,-44,16,8,3,'#a8242e');line('#4a3020',5,-28,-10,-29,3);line('#4a3020',5,28,-10,29,3);line('#ffffff55',4,-24,52,-24,150);line('#ffffff55',4,24,52,24,150)}
+ if(g===MA){ // cheveux en bataille, casque autour du cou, tee-shirt à l'envers
+  for(const [a,b,c] of [[-28,-16,10],[-24,-30,13],[-9,-38,14],[8,-39,14],[23,-31,13],[29,-16,10]])ci(a,b,c,'#2a1c16');for(const [a,b,q] of [[-30,-30,-.7],[-16,-44,-.3],[2,-47,.15],[18,-43,.5],[31,-28,.9]])line('#2a1c16',6,a,b,a+Math.sin(q)*13,b-Math.cos(q)*13);el(0,-8,25,17,sk);
+  line('#e9e6df',7,-31,40,-24,56,0,63,24,56,31,40);for(const e of [-1,1]){rr(e*31-9,30,18,28,8,'#e8443f');rr(e*31-5,35,10,18,5,'#7d1f22')}rr(12,78,9,13,1,'#f3efe6')}
  // visage
- const gris=[,,,,'#a9a39a','#7c2a18','#2a1c14','#eceae4','#6e645b','#b8b0c8','#8a5f2a','#3a2c24','#8f7c58','#bdb7ab','#4a3020'][g],bl=(t*.23+g*.3)%1<.03;
- for(const e of [-11,11]){if(g===NA)el(e,-7,8.5,6.5,'#6fa8c9');if(g===MO)el(e,-7,8.5,6.5,'#b79be0');if(bl)line('#241820',3,e-5,-5,e+5,-5);else{el(e,-5,6.2,6.4,'#fff');ci(e+Math.sin(t*.7)*1.5,-4.5,3,'#241820');X.fillStyle=hex(sk,'#5a3a3a',.2);X.fillRect(e-7,-12,14,g===RO?5:3.5)}line(gris,g===RO?5:3.5,e-7,-16-(sp?2:0),e+7,-15-(sp?2:0));if(g>4&&g!==GA)line(hex(sk,'#5a3a3a',.35),1.4,e*1.6,-1,e*2.1,-4)}
+ const gris=[,,,,'#a9a39a','#7c2a18','#2a1c14','#eceae4','#6e645b','#b8b0c8','#8a5f2a','#3a2c24','#8f7c58','#bdb7ab','#4a3020',,'#2a1c16'][g],bl=(t*.23+g*.3)%1<.03;
+ for(const e of [-11,11]){if(g===NA)el(e,-7,8.5,6.5,'#6fa8c9');if(g===MO)el(e,-7,8.5,6.5,'#b79be0');if(bl)line('#241820',3,e-5,-5,e+5,-5);else{el(e,-5,6.2,6.4,'#fff');ci(e+Math.sin(t*.7)*1.5,-4.5,3,'#241820');X.fillStyle=hex(sk,'#5a3a3a',.2);X.fillRect(e-7,-12,14,g===RO?5:3.5)}line(gris,g===RO?5:3.5,e-7,-16-(sp?2:0),e+7,-15-(sp?2:0));if(g>4&&g<GA)line(hex(sk,'#5a3a3a',.35),1.4,e*1.6,-1,e*2.1,-4)}
  if(g===JA){for(const e of [-12,12])el(e,-5,11,8.5,'rgba(190,110,30,.62)');line('#e8c24a',2,-3,-7,3,-7)}
  if(g===RO||g===MO)for(const e of [-11,11]){X.strokeStyle='#c9a35a';X.lineWidth=2;X.beginPath();X.arc(e,-5,9.5,0,7);X.stroke()}
  X.strokeStyle=hex(sk,'#5a2a2a',.45);X.lineWidth=3;X.beginPath();X.moveTo(0,-4);X.quadraticCurveTo(8,7,1,8);X.stroke();if(g===DE||g===JM||g===GI)ci(2,6,6,'#d9685c');
@@ -1443,6 +1454,8 @@ function talk(dt){
   if(!G.pend&&!G.mum&&G.t>END*.2){G.mum=1;G.pend='mum';G.conv={c:{l:MUM_IN},k:0};return}
   if(!G.pend&&!G.gab&&G.t>END*.42){G.gab=1;G.pend='chiot';G.conv={c:{g:GA,l:GAB_IN},k:0};return}
   if(!G.pend&&!G.mere&&G.t>END*.52){G.mere=1;G.conv={c:{l:MERE},k:0};return}
+  if(!G.pend&&G.mat===1){G.mat=2;G.conv={c:{l:MAT_FIN},k:0};return}
+  if(!G.pend&&!G.mat&&G.t>END*.57){G.mat=1;G.conv={c:{g:MA,l:MAT_IN,q:[MA,"Vous passez me voir mixer, après ?"],a:MAT_Q[ME]},k:0};return}
   if(!G.pend&&!G.cul&&G.t>END*.68){G.cul=1;G.pend='culsec';G.conv={c:{l:CUL_IN},k:0};return}
   if(!G.pend&&!G.trp&&G.t>END*.8){G.trp=1;G.pend='trip';G.conv={c:{l:TRIP_IN},k:0};return}
   if(!G.pend&&G.trp&&!G.bnu&&G.t>END*.87){G.bnu=1;G.conv={c:BAR_NU,k:0};return}
@@ -1986,7 +1999,7 @@ function frame(ts){
  if(play){step(dt);if(play)hud()}else for(const p of pals){p.sip>0?p.sip-=dt:(p.next-=dt)<0&&(p.sip=1.6,p.next=R(3,7));p.toast*=.9;p.joy=Math.max(0,p.joy-dt)}
  if(!muted&&!(G.mg&&G.mg.k==='kara'))music();
  if(AF){if(bubble){place();if((blip-=dt)<0&&bubble.a<bubble.t.length*.04){blip=.085;tone(([150,250,200,175][bubble.c]||140)*R(.85,1.2),.06,bubble.c===B?.1:.04,bubble.c===B?'sawtooth':'triangle')}}G.shake=Math.max(0,G.shake-dt*2.5);afStep(dt);if(AF)afDraw();if(!AF||AF.k==='monde')return;parts=parts.filter(p=>(p.l-=dt)>0);for(const p of parts){p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;X.globalAlpha=cl(p.l*3);ci(p.x,p.y,p.r,p.c)}flotte(dt);return}
- if(!bubble)$('bub').hidden=true;else{if(!play)bubble=null;else{place();if((blip-=dt)<0&&bubble.a<bubble.t.length*.04){blip=.085;tone([150,250,200,175,110,290,165,95,125,310,120,185,260,105,190,140][bubble.c]*R(.85,1.2),.06,bubble.c===B&&!G.f.doux?.1:.04,bubble.c===B?'sawtooth':'triangle')}if(G.mode!=='talk'||ask.on)bubble.a+=dt}}
+ if(!bubble)$('bub').hidden=true;else{if(!play)bubble=null;else{place();if((blip-=dt)<0&&bubble.a<bubble.t.length*.04){blip=.085;tone([150,250,200,175,110,290,165,95,125,310,120,185,260,105,190,140,180][bubble.c]*R(.85,1.2),.06,bubble.c===B&&!G.f.doux?.1:.04,bubble.c===B?'sawtooth':'triangle')}if(G.mode!=='talk'||ask.on)bubble.a+=dt}}
  const n=1,dr=calm?0:cl((G.iv-20)/80);
  X.setTransform(size.d,0,0,size.d,0,0);X.save();
  if(dr||G.shake){X.translate(W/2,H/2);X.rotate(Math.sin(time*.8)*.035*dr);const z=1+.07*dr+(calm?0:G.shake*.015);X.scale(z,z);X.translate(-W/2+Math.sin(time*1.1)*16*dr+(calm?0:Math.sin(time*50)*6*G.shake),-H/2+Math.cos(time*.9)*9*dr)}
