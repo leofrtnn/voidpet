@@ -11,6 +11,7 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Léo** code avec Claude, siffle la récré et colle des gommettes : touche-le pour qu'il pose son téléphone
 - **Les piliers du bar** : dix habitués (Dédé, Nadine, Monique et son chien Kiki…) viennent donner leur avis et commenter les défis
 - **Serge et Thierry** s'invitent à table : l'un parle de son âge et de ses trois filles, l'autre aussi, et c'est bien le problème
+- **Gab et Charlotte** passent dire bonjour : non, ils ne sont pas frère et sœur, c'est Mathias qui a lancé la rumeur
 - **Deux grands moments** : traduire les messages de la mère de Bastien, et ne pas lâcher le nouveau chiot de Gabin
 - **Les clés de William (3D)** : à 2h le pub ferme et ses clés ont disparu. Fouiller le bar, siffler pour faire tinter le porte-clés, et attraper le chien qui les a
 - **Le retour en monde ouvert (3D)**, en première personne, avec les quatre potes sculptés en détail, et sur le vrai plan du quartier : trottinettes, Clio à retrouver, kebab, bus de service, rond-point à sauter, radar, police municipale, cônes rancuniers, route arc-en-ciel et la mère de Bastien qui suit
