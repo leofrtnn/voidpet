@@ -62,7 +62,7 @@ ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:6px;font-size:15px
  #ask{left:8px;bottom:78px;width:62vw}#ask button{font-size:14px;padding:8px 10px}
 }
 @media(max-height:480px){#ask{bottom:76px;width:72vw;grid-template-columns:1fr 1fr}#tm{grid-column:1/-1}#ask button{font-size:14px}#ask button{padding:4px 12px}}
-#snd{position:absolute;right:12px;top:12px;background:#0b1230c9;border-radius:22px;min-height:44px;padding:0 16px;font-size:14px;font-weight:700}
+#sons{display:flex;gap:8px;margin-left:auto}#sons button{margin:0}#vmu{pointer-events:auto;background:#0004;border-radius:22px;min-height:44px;padding:0 14px;font-size:14px;font-weight:700}@media(max-width:600px){#sons{position:relative}#vmu{position:absolute;right:0;top:52px;padding:0 10px;font-size:13px;white-space:nowrap}}#vsn{position:absolute;right:12px;top:186px;background:#0b1230c9;border-radius:22px;min-height:44px;padding:0 16px;font-size:14px;font-weight:700}#w3.sm #vsn{top:64px}#snd{position:absolute;right:12px;top:12px;background:#0b1230c9;border-radius:22px;min-height:44px;padding:0 16px;font-size:14px;font-weight:700}
 #pop{position:fixed;left:50%;top:14px;translate:-50%;z-index:9;background:var(--beer);color:var(--ink);font:400 18px/1.2 Shrikhand,Georgia,serif;padding:11px 20px;border-radius:14px;box-shadow:0 5px 0 #0005;pointer-events:none;max-width:92vw;text-align:center}
 #trb{background:none;width:100%;min-height:44px;font-weight:900;text-decoration:underline;margin-top:4px}
 #tro{background:#0a1c24d9}#tro>div{background:var(--red);border-radius:22px;padding:22px 24px;width:min(680px,100%)}
@@ -101,12 +101,12 @@ kbd{font:inherit;opacity:.65;font-size:13px;display:block}
  <div class="g"><span>Ambiance <em id="al"></em></span><i><b id="ab"></b></i></div>
  <div class="g"><span>Ivresse <em id="vl"></em></span><i><b id="vb"></b></i></div>
  <div id="chips"><b id="pt">0</b><b id="mu">x1</b><b id="eu">60 €</b></div>
- <button id="mute">Son : oui</button>
+ <div id="sons"><button id="mute">Son : oui</button><button id="vmu" class="vx">Voix : oui</button></div>
 </div>
 <div id="bub" hidden><small></small><span></span></div>
 <canvas id="gl" hidden aria-label="La ville la nuit, en trois dimensions"></canvas>
 <div id="w3" hidden>
- <div id="ob"></div><button id="snd">Son : oui</button>
+ <div id="ob"></div><button id="snd">Son : oui</button><button id="vsn" class="vx">Voix : oui</button>
  <canvas id="map" width="220" height="220" aria-hidden="true"></canvas>
  <div id="spd" hidden><b>0</b><em>km/h</em><i></i></div>
  <div id="wbs"><button id="wb2">Frein à main</button><button id="wb1">Bip</button></div>
@@ -1525,7 +1525,7 @@ function w3dehors(){const o=W3;o.dehors=1;
  W3.q=[[AN,"Bonne nuit, les gars. J'empile les chaises, vous dessus ou pas."],[B,"MON BLOUSON DE RECHANGE EST DANS LA CLIO. ON VA LE CHERCHER."],[I,"Le chercher. Pas la conduire."],[autre(LE,P),"Et elle est où, la Clio ?"],[B,"LOGIQUEMENT… DEHORS."],[P,"La clé fait bip. On a qu'à la faire biper."]];
  w3carte('Monde ouvert','Retrouve la Clio de Bastien',"Glisse le doigt pour marcher. « Bip » fait répondre la voiture. Carte © OpenStreetMap");}
 function w3carte(a,b,c){const e=$('wi');e.children[0].textContent=a;e.children[1].textContent=b;e.children[2].textContent=c;e.hidden=false;clearTimeout(w3carte.h);w3carte.h=setTimeout(()=>e.hidden=true,4200)}
-function w3ui(){const pb=W3&&W3.ph==='pub',f=W3&&W3.ph!=='pied'&&!pb;$('map').hidden=pb||W3.ph==='cosmos';$('w3').hidden=false;$('joy').hidden=false;$('joy').dataset.v=f?1:0;$('gl').hidden=W3.noGL;$('wb1').textContent=f?'Klaxon':pb?'Siffler':'Bip';$('wb2').textContent='Frein à main';$('wb2').hidden=!f;$('note').style.top=pb?'46%':'38%';$('spd').hidden=!f}
+function w3ui(){const pb=W3&&W3.ph==='pub',f=W3&&W3.ph!=='pied'&&!pb;$('map').hidden=pb||W3.ph==='cosmos';$('w3').classList.toggle('sm',$('map').hidden);$('w3').hidden=false;$('joy').hidden=false;$('joy').dataset.v=f?1:0;$('gl').hidden=W3.noGL;$('wb1').textContent=f?'Klaxon':pb?'Siffler':'Bip';$('wb2').textContent='Frein à main';$('wb2').hidden=!f;$('note').style.top=pb?'46%':'38%';$('spd').hidden=!f}
 function w3hide(){$('note').style.top='';$('joy').hidden=true;$('w3').hidden=$('gl').hidden=true;if(ecran3.fin)ecran3.fin();$('rad').hidden=true;$('wi').hidden=true;moteur(0)}
 let EN=null;function moteur(v,gas){if(!AC)return;if(v<=0){if(EN){const e=EN;EN=null;try{e.g.gain.setTargetAtTime(0,AC.currentTime,.05);setTimeout(()=>{e.a.stop();e.b.stop()},400)}catch(_){}}return}
  if(!EN){const a=AC.createOscillator(),b=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();a.type='sawtooth';b.type='square';f.type='lowpass';f.frequency.value=420;g.gain.value=0;a.connect(f);b.connect(f);f.connect(g).connect(master);a.start();b.start();EN={a,b,f,g}}
@@ -1972,12 +1972,13 @@ function audio(){
  }catch(e){AC=null}
 }
 /* ---------- Les voix : chaque réplique est un petit fichier (voix de synthèse), placé dans l'espace en 3D ---------- */
+let sansV=0;try{sansV=+localStorage.terrasseVoix||0}catch(e){}
 const VO={i:null,b:new Map,own:null,s:[],n:0,on:0,lvl:0,att:0};
 const cleV=(c,t)=>{const k=(c<0?18:c)+'|'+t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<k.length;i++){const q=k.charCodeAt(i);a=Math.imul(a^q,2654435761);b=Math.imul(b^q,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 /* une réplique entière, ou à défaut ses morceaux (les commandes du kebab) */
 const morceaux=(c,t)=>{if(!VO.i)return null;const k=cleV(c,t);if(VO.i.has(k))return[k];const l=t.split(/[,.!?…;:]+\s*/).filter(x=>/[a-zà-ü0-9]/i.test(x)).map(x=>cleV(c,x));return l.length&&l.every(x=>VO.i.has(x))?l:null};
 function sonV(k){let p=VO.b.get(k);if(p)return p;p=fetch('voix/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((o,n)=>AC.decodeAudioData(a,o,n)));p.catch(()=>VO.b.delete(k));VO.b.set(k,p);if(VO.b.size>90)VO.b.delete(VO.b.keys().next().value);return p}
-const prepV=l=>{if(!AC||!VO.i||muted)return;for(const x of l||[])if(x&&typeof x[1]==='string'){const m=morceaux(x[0],x[1]);if(m)for(const k of m)sonV(k)}};
+const prepV=l=>{if(!AC||!VO.i||muted||sansV)return;for(const x of l||[])if(x&&typeof x[1]==='string'){const m=morceaux(x[0],x[1]);if(m)for(const k of m)sonV(k)}};
 function initV(){if(!AC)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
  if(!VO.g){VO.g=AC.createGain();VO.a=AC.createAnalyser();VO.a.fftSize=512;VO.d=new Uint8Array(512);VO.p=AC.createStereoPanner?AC.createStereoPanner():null;(VO.p?VO.g.connect(VO.p):VO.g).connect(master);
   VO.e=AC.createGain();VO.e.gain.value=0;const l=AC.createDelay(1),f=AC.createGain();l.delayTime.value=.24;f.gain.value=.45;VO.g.connect(VO.e).connect(l).connect(f).connect(l);l.connect(master)}
@@ -1985,8 +1986,8 @@ function initV(){if(!AC)return;try{if(navigator.audioSession)navigator.audioSess
  try{if(window.speechSynthesis&&!VO.u&&!navigator.webdriver){VO.u=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
 function taisV(){VO.n++;const t=AC?AC.currentTime:0;for(const [s,g] of VO.s)try{g.gain.setTargetAtTime(0,t,.03);s.stop(t+.12)}catch(e){}VO.s=[];VO.own=null;VO.on=VO.att=0;try{if(VO.sy){VO.sy=0;speechSynthesis.cancel()}}catch(e){}}
 /* own : la bulle en cours. Sa durée s'allonge si la voix est plus longue que le texte. */
-function parleV(own,c,t){taisV();if(!AC||muted)return;const l=morceaux(c,t);if(!l){secours(own,c,t);return}const n=VO.n;VO.own=own;VO.att=1;const t0=AC.currentTime;
- Promise.all(l.map(sonV)).then(B0=>{if(n!==VO.n||muted)return;if(AC.currentTime-t0>2.5){VO.att=0;return}
+function parleV(own,c,t){taisV();if(!AC||muted||sansV)return;const l=morceaux(c,t);if(!l){secours(own,c,t);return}const n=VO.n;VO.own=own;VO.att=1;const t0=AC.currentTime;
+ Promise.all(l.map(sonV)).then(B0=>{if(n!==VO.n||muted||sansV)return;if(AC.currentTime-t0>2.5){VO.att=0;return}
   const iv=W3?W3.iv:G?cl(G.fd):0,ra=1-iv*.05+R(-.012,.012),fort=c===B&&G&&G.f&&(G.f.fort?1.35:G.f.doux?.6:1.12)||1;let q=AC.currentTime+.02;for(const b of B0){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.setValueAtTime(ra,q);if(iv>.3)for(let i=1;i<b.duration*2;i++)s.playbackRate.linearRampToValueAtTime(ra*(1+Math.sin(i*2.1)*.022*iv),q+i*.5);g.gain.value=1.25*fort;s.connect(g).connect(VO.a);g.connect(VO.g);s.start(q);VO.s.push([s,g]);q+=b.duration/ra+.03}
   const d=q-AC.currentTime;VO.att=0;VO.on=d;if('a'in own)own.d=Math.max(own.d,own.a+d+.2);else own.d=Math.max(own.d,d+.15);if(AF&&AF.k==='kebab'&&AF.sh>0)AF.sh=Math.max(AF.sh,d+.25)}).catch(()=>{if(n===VO.n)VO.att=0})}
 /* phrase sans fichier : la voix du téléphone, réglée par personnage */
@@ -2706,6 +2707,7 @@ function ecran3(){const g=$('gl'),J=$('joy'),Z=J.children[0],R0=54;let mj=null,x
  ecran3.fin=()=>{lache();L.clear();RG.on=RG.vx=RG.vy=0;try{if(document.pointerLockElement)document.exitPointerLock()}catch(e){}}}
 ecran3();
 $('go').onclick=begin;$('trb').onclick=troShow;$('trx').onclick=()=>{$('tro').hidden=true;$('trb').focus()};troN();$('water').onclick=water;$('nuts').onclick=nuts;$('cheers').onclick=cheers;
+{const f=()=>{for(const b of document.querySelectorAll('.vx')){b.textContent='Voix : '+(sansV?'non':'oui');b.setAttribute('aria-pressed',!sansV)}};for(const b of document.querySelectorAll('.vx'))b.onclick=()=>{sansV=sansV?0:1;try{localStorage.terrasseVoix=sansV}catch(e){}if(sansV)taisV();f();b.blur()};f()}
 $('mute').onclick=$('snd').onclick=()=>{muted=!muted;if(muted)taisV();if(master)master.gain.value=muted?0:.7;$('mute').textContent=$('snd').textContent='Son : '+(muted?'non':'oui')};
 document.addEventListener('visibilitychange',()=>{held=false;if(AC)document.hidden?AC.suspend():AC.resume()});
 </script>
