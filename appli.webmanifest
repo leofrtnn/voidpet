@@ -1,0 +1,14 @@
+{
+  "name": "La Terrasse",
+  "short_name": "La Terrasse",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1230",
+  "theme_color": "#0b1230",
+  "icons": [
+    {"src": "icone.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "logo.jpg", "sizes": "640x640", "type": "image/jpeg"}
+  ]
+}
