@@ -2,7 +2,7 @@
 
 Une nuit en terrasse entre Léo, William, Paul et Bastien, de 22h à 2h, puis jusque chez Bastien. On parle, mais on boit surtout.
 
-Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à installer)
+Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à installer, mais les voix demandent un serveur web)
 
 - **Choisir son perso** : chacun a ses discussions, ses répliques et ses défis
 - **Boire** : maintenir l'écran ou espace, relâcher dans la zone claire
@@ -13,11 +13,15 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Deux grands moments** : traduire les messages de la mère de Bastien, et ne pas lâcher le nouveau chiot de Gabin
 - **Les clés de William (3D)** : à 2h le pub ferme et ses clés ont disparu. Fouiller le bar, siffler pour faire tinter le porte-clés, et attraper le chien qui les a
 - **Le retour en monde ouvert (3D)**, en première personne, avec les quatre potes sculptés en détail, et sur le vrai plan du quartier : trottinettes, Clio à retrouver, kebab, bus de service, rond-point à sauter, radar, police municipale, cônes rancuniers, route arc-en-ciel et la mère de Bastien qui suit
-  - Au doigt : glisser n'importe où. Au clavier : flèches ou ZQSD, espace pour le frein à main, E pour l'action (siffler, fouiller, biper, klaxonner)
+  - Au doigt : pouce gauche pour marcher ou conduire, pouce droit pour tourner la tête (même en appuyant sur un bouton). Au clavier : flèches ou ZQSD, souris pour regarder, espace pour le frein à main, E ou clic pour l'action
+- **Des potes autonomes (3D)** : chacun a son allure, ses envies et ses distances. Ils flânent, discutent entre eux, parlent aux lampadaires, et réagissent si on les fixe ou si on les bouscule
+- **Tout le monde parle** : chaque réplique est dite à voix haute, et la voix vient de l'endroit où se trouve le personnage
 - **Le lendemain** : le groupe se réveille et parle de ce qui s'est vraiment passé dans ta soirée
-- **38 trophées**, gardés dans le navigateur
+- **39 trophées**, gardés dans le navigateur
 - **Certaines réponses changent la suite de la soirée**
 - **Photo de groupe** : elle finit sur le ticket de fin
 - **S** santé, **E** carafe d'eau, **C** cacahuètes
 
 Carte : données © les contributeurs d'OpenStreetMap (ODbL), via Overture Maps.
+
+Voix : synthèse vocale générée par ordinateur avec Supertonic 2 (Supertone, licence OpenRAIL-M). Aucune voix de personne réelle n'est imitée. Les fichiers sont dans `voix/`, nommés d'après le personnage et le texte.
