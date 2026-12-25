@@ -132,7 +132,9 @@ kbd{font:inherit;opacity:.65;font-size:13px;display:block}
   <li><b>Trinque et vote</b> en touchant les potes. Tes réponses changent la suite de la soirée.</li>
   <li><b>Des défis avec paris.</b> À 2h le bar ferme : retrouve la voiture et ramène tout le monde, en monde ouvert.</li>
  </ul>
+ <button class="go" id="rep" hidden></button>
  <button class="go" id="go">S'asseoir</button>
+ <button class="alt" id="dir">Aller direct en ville</button>
  <button id="trb"></button>
 </div></div>
 <div id="pop" role="status" hidden></div>
@@ -1703,7 +1705,7 @@ function w3go(){ // préparation ; sans WebGL on passe directement au kebab
  for(let i=0;i<14;i++)W3.tr.push({sg:null,v:7+rnd(i+4)*3,co:pick(['#5f86c4','#d8d4e2','#3a3f52','#6fae8a','#d59a3c','#8a5fae']),x:0,z:0,a:0,ko:0,vx:0,vz:0,y:0});
  for(let i=0;i<16;i++)W3.ped.push({sg:null,e:1,p:0,d:rnd(i+66)>.5?1:-1,x:0,z:0,y:0,vy:0,a:0,sp:1.3,ph:i,co:pick(['#6b3f52','#37506e','#5a6b4a','#7c5a3a']),hc:pick(['#c8c2ba','#8a8078','#e0dcd4','#4a3a30']),cd:0,ox:0});
  ville3(W3);w3carte('Fermeture','Retrouve les clés de William',"Pouce gauche pour marcher, pouce droit pour tourner la tête. Fouille les halos bleus, ou siffle : le porte-clés répond.");w3ui()}
-function w3dehors(){const o=W3;o.dehors=1;
+function w3dehors(){const o=W3;o.dehors=1;garde(1);
  W3.q=[[AN,"Bonne nuit, les gars. J'empile les chaises, vous dessus ou pas."],[B,"MON BLOUSON DE RECHANGE EST DANS LA CLIO. ON VA LE CHERCHER."],[I,"Le chercher. Pas la conduire."],[autre(LE,P),"Et elle est où, la Clio ?"],[B,"LOGIQUEMENT… DEHORS."],[P,"La clé fait bip. On a qu'à la faire biper."]];
  w3carte('La nuit est à vous','La Clio est garée quelque part',"Fouille le quartier comme tu veux. Le gros bouton change selon ce que tu as devant toi. Touche le plan pour l’agrandir. Carte © OpenStreetMap");}
 function w3carte(a,b,c){const e=$('wi');e.children[0].textContent=a;e.children[1].textContent=b;e.children[2].textContent=c;e.hidden=false;clearTimeout(w3carte.h);w3carte.h=setTimeout(()=>e.hidden=true,4200)}
@@ -2084,7 +2086,10 @@ let VU=new Set();try{VU=new Set(JSON.parse(localStorage.terrasseVu||'[]'))}catch
 const cle=c=>{const s=JSON.stringify(c.l||c);let h=7;for(let i=0;i<s.length;i++)h=h*31+s.charCodeAt(i)|0;return h};
 const vu=c=>{VU.add(cle(c));try{localStorage.terrasseVu=JSON.stringify([...VU])}catch(e){}return c};
 const frais=d=>{if(d.every(c=>VU.has(cle(c))))for(const c of d)VU.delete(cle(c));return shuf([...d]).sort((a,b)=>VU.has(cle(b))-VU.has(cle(a)))};
-function pilier(){let i=G.bar.length-1;for(let j=i;j>=0;j--)if(!G.bvu.includes(G.bar[j].g)){i=j;break}const c=G.bar.splice(i,1)[0];if(c){G.bvu.push(c.g);vu(c)}return c&&c.q&&ME===I?{...c,a:c.a.map(x=>MOI_W[x[0]]?[MOI_W[x[0]][0],x[1],x[2],MOI_W[x[0]][1]]:x)}:c}
+/* les autres clients : chacun vient avec TOUTES ses scènes dans la même soirée, en une à trois visites */
+function visites(){const p=new Map,l=[];for(const c of BAR)p.has(c.g)?p.get(c.g).push(c):p.set(c.g,[c]);for(const [g,s] of p){const suivi=g===GAB||g===GRO,q=s.find(c=>c.q),o=suivi?s:[...(q?[q]:[]),...shuf(s.filter(c=>c!==q))],n=Math.ceil(s.length/5),k=Math.ceil(s.length/n);for(let i=0;i<n;i++)l.push({g,i,l:o.slice(i*k,(i+1)*k),o:g===GAB?[.12,.7][i]+Math.random()*.15:(i+Math.random())/n})}
+ l.sort((a,b)=>a.o-b.o);for(let i=1;i<l.length-1;i++)if(l[i].g===l[i-1].g)[l[i],l[i+1]]=[l[i+1],l[i]];return l}
+function pilier(){const v=G.vi,c=v.l.shift();G.nsc++;if(!G.bvu.includes(c.g))G.bvu.push(c.g);vu(c);return c.q&&ME===I?{...c,a:c.a.map(x=>MOI_W[x[0]]?[MOI_W[x[0]][0],x[1],x[2],MOI_W[x[0]][1]]:x)}:c}
 const MOI_W={'Pas William. TOUT sauf William.':['Pas moi. TOUT sauf moi.','Pourquoi vous pleurez, jeune homme ?'],'William, respire.':['Reculez. RECULEZ.','Pourquoi vous faites une croix avec deux Pepsi ?']};
 const gHead=()=>({x:cx+mix(-W/2/S-120,-122,G.gx)*S,y:tY-222*S});
 function guestStep(dt){const c=G.conv&&G.conv.c&&G.conv.c.g;if(c){G.gid=c;G.gk=3.2}else if(!(bubble&&bubble.c>3))G.gk-=dt;G.gx=mix(G.gx,c||G.gk>0?1:0,1-Math.exp(-dt*4.5))}
@@ -2228,7 +2233,7 @@ let catX=9999,catP=0,taxi=9999;
 function fresh(){
  G={t:0,amb:45,iv:0,lvl:.96,beer:BEERS[0],mode:'serve',mt:1.2,pull:0,hold:0,lock:0,clinked:[0,0,0],toasted:true,order:[],
   pints:0,rounds:1,sips:0,clinks:0,nose:0,mmh:0,waters:0,conv:null,gap:3,decks:(ROLE[ME]||TALK).map(d=>{frais(d);const w=new Map(d.map((c,i)=>[c,Math.random()+(i<3?.3:0)-(VU.has(cle(c))?2:0)]));return[...d].sort((a,b)=>w.get(a)-w.get(b))}),cw:0,cn:0,cs:0,slow:9,drank:false,gt:0,wa:0,first:true,shake:0,
-  pts:0,combo:0,ct:0,best:1,fev:0,eur:60,debt:0,aff:[0,0,0],f:{},foll:[],fw:0,qui:quis(),jam:jams(),van:VANNES.map(frais),vote:null,votes:0,unan:0,shot:0,snap:0,img:'',pend:0,fd:0,rain:0,catn:0,tx:12,pau:shuf([...PAULS]),bik:frais(BIKE),ane:frais(ANEC),anv:0,turn:0,bar:frais(BAR).sort((a,b)=>{const q=x=>x.g===GAB&&!PIL.has(GAB)?2:x.g===GRO&&!PIL.has(GRO)?1:0;return q(a)-q(b)}),bvu:[],hk:0,hkn:0,bnu:0,gid:0,gx:0,gk:0,sou:0,cle:0,scn:null,clef:0,paf:0,coq:0,mum:0,gab:0,gw:{},mere:0,cul:0,trp:0,vomi:0,vom:0,vq:I,...(q=>({vomq:q<.25?I:B,vomt:q<.75?R(.87,.9):9}))(Math.random()),gums:0,pev:0,pw:P,leook:0,lk:0,gom:{},vl:VANNES_LEO.map(frais),tel:shuf([...LEOS]),duo:null,mg:null,games:shuf([...GAMES]),gn:0,won:0,paulok:0};
+  pts:0,combo:0,ct:0,best:1,fev:0,eur:60,debt:0,aff:[0,0,0],f:{},foll:[],fw:0,qui:quis(),jam:jams(),van:VANNES.map(frais),vote:null,votes:0,unan:0,shot:0,snap:0,img:'',pend:0,fd:0,rain:0,catn:0,tx:12,pau:shuf([...PAULS]),bik:frais(BIKE),ane:frais(ANEC),anv:0,turn:0,vis:visites(),vi:null,nsc:0,tsc:BAR.length,bvu:[],hk:0,hkn:0,bnu:0,gid:0,gx:0,gk:0,sou:0,cle:0,scn:null,clef:0,paf:0,coq:0,mum:0,gab:0,gw:{},mere:0,cul:0,trp:0,vomi:0,vom:0,vq:I,...(q=>({vomq:q<.25?I:B,vomt:q<.75?R(.87,.9):9}))(Math.random()),gums:0,pev:0,pw:P,leook:0,lk:0,gom:{},vl:VANNES_LEO.map(frais),tel:shuf([...LEOS]),duo:null,mg:null,games:shuf([...GAMES]),gn:0,won:0,paulok:0};
  for(const p of pals)Object.assign(p,LOOK[who(p.i)],{ch:who(p.i),level:.96,done:false,sip:0,next:R(3,6),point:0});floats=[];bikeX=catX=taxi=9999;
 }
 fresh();
@@ -2263,7 +2268,7 @@ function doClink(i){
 function endToast(){G.mode='talk';G.toasted=true;const m=G.clinked.indexOf(0);good(-4);miss();bubble=null;sayS(m,"Et moi ? Sept ans de malheur, hein.")}
 const duo=(a,b)=>{a=st(a);b=st(b);if(SL[a]>SL[b])[a,b]=[b,a];if(a<0||b<0){clink();pals[Math.max(a,b)].joy=.7;return}G.duo={a,b,t:1.5,k:0}};
 /* ---------- Soirée qui avance : votes, jamais, défis ---------- */
-const CYCLE=['conv','game','leo','bar','game','anec','vanne','conv','game','paul','bar','game','jamais','bike','game','leo','conv','game','qui','bar','game','anec','vanne','game','jamais','bar','game','leo','paul','game','conv','vanne','game','qui','bar','game'];
+const CYCLE=['conv','v','game','v','leo','v','game','v','vanne','v','game','v','bike','v','paul','v','game','v','qui','v','anec','v','game','v','leo','v','jamais','v','game','v','conv','v','game'];
 const PITCH={
  pong:[P,"Euh… un bière-pong ? Trois gobelets sur cinq balles.","Bien joué. J'ai fait exprès. Non. Pas du tout.","J'ai gagné ? Quelqu'un a filmé ?"],
  moto:[I,"La borne d'arcade est libre. Course de motos. Toi, Paul et moi.","Tu nous as mis un tour. Paul, on en parle à personne.","Voilà. Ça, au moins, ça s'effondre pas."],
@@ -2289,13 +2294,13 @@ function talk(dt){
  if(!c){
   if((G.gap-=dt)>0)return;
   if(G.scn&&!G.pend){G.conv=G.scn;return}
+  if(G.vi&&!G.pend){const v=G.vi;if(v.g===GAB&&v.i&&!G.coude&&G.mat&&v.l.length<2){G.coude=1;G.conv={c:COUDE,k:0};return}if(v.l.length){G.conv={c:pilier(),k:0};return}G.vi=null;G.gap=.8;garde(0);return}
   if(G.t>END*.6&&!G.shot){G.shot=1;sayS(P,"PHOTO ! Bougez pas ! Enfin si, bougez, mais bien !",1.8);G.gap=.2;G.pend='photo';return}
   if(!G.pend&&!G.sou&&G.t>END*.3){G.sou=1;G.conv={c:{l:SOUP},k:0};return}
   if(!G.pend&&!G.mum&&G.t>END*.2){G.mum=1;G.pend='mum';G.conv={c:{l:MUM_IN},k:0};return}
   if(!G.pend&&!G.gab&&G.t>END*.42){G.gab=1;G.pend='chiot';G.conv={c:{g:GA,l:GAB_IN},k:0};return}
   if(!G.pend&&!G.mere&&G.t>END*.52){G.mere=1;G.conv={c:{l:MERE},k:0};return}
   if(!G.pend&&G.mat===1){G.mat=2;G.conv={c:{l:MAT_FIN},k:0};return}
-  if(!G.pend&&G.mat&&!G.coude&&G.t>END*.7&&(G.bvu.includes(GAB)||!PIL.has(GAB))){G.coude=1;G.conv={c:COUDE,k:0};return}
   if(!G.pend&&!G.mat&&G.t>END*.57){G.mat=1;G.conv={c:{g:MA,l:G.bvu.includes(GAB)?MAT_IN.concat(RUMEUR):MAT_IN,q:[MA,"Vous passez me voir mixer, après ?"],a:MAT_Q[ME]},k:0};return}
   if(!G.pend&&!G.cul&&G.t>END*.68){G.cul=1;G.pend='culsec';G.conv={c:{l:CUL_IN},k:0};return}
   if(!G.pend&&!G.trp&&G.t>END*.8){G.trp=1;G.pend='trip';G.conv={c:{l:TRIP_IN},k:0};return}
@@ -2315,7 +2320,7 @@ function talk(dt){
   if((k==='leo'||k==='paul'&&ME===P)&&ME!==LE&&G.tel.length){G.pw=ME;G.pev=4;say(LE,pick(TEL),4.4,1);return}
   if(k==='paul'&&ME!==P&&G.pau.length){G.pw=P;if(G.f.paul)return hearPaul();G.pev=3.6;say(P,pick(["euh… moi j'ai un truc…","les gars, je…","du coup moi, hier…"]),4,1);return}
   if(k==='bike'&&G.bik.length){bikeX=-W/2/S-250;hiss(3,.12,140);G.conv={c:{l:vu(G.bik.pop())},k:0};return}
-  if(k==='bar'){const c=G.trp&&!G.mg&&!G.bnu?(G.bnu=1,BAR_NU):pilier();if(c){G.conv={c,k:0};return}}
+  if(k==='v'){G.vi=G.vis.shift()||null;return}
   if(k==='anec'&&G.ane.length){G.anv++;G.conv={c:{l:vu(G.ane.pop())},k:0};return}
   if(k==='vanne'&&G.van[ph].length){G.conv={c:{l:vu(G.van[ph].pop())},k:0};return}
   const d=G.decks[ph].length?G.decks[ph]:G.decks.find(x=>x.length);if(d)G.conv={c:vu(d.pop()),k:0};return}
@@ -2324,7 +2329,7 @@ function talk(dt){
  if(c.k<c.c.l.length){const [w,t,p,g]=c.c.l[c.k++];say(w,t);bubble.p=p;if(p===4)sifflet();if(p===6){G.vq=g===B?B:I;G.vom=g===B?5.6:4;if(g===B)bubble.d=2.5}if(p===7)hurle();if(p===5)gommette(g);if(p===9)G.clef=1;if(p===8){G.paf=2.1;bubble.d=2.4}
   if(p===2)duo(I,P);if(p===3)duo(P,B);if(p===1)setTimeout(()=>{if(play)for(const q of pals)if(q.i!==st(w))q.joy=.9},1100);return}
  if(c===G.scn){G.conv=G.scn=null;if(G.cle===1){G.cle=3;G.gn++;return startGame('clefs',0)}G.cle=2;G.gap=1.5;return}
- if(!c.c.q){G.conv=null;G.gap=R(.8,1.6);return}
+ if(!c.c.q){G.conv=null;G.gap=G.vi?.35:R(.8,1.4);return}
  if(!c.asked){c.asked=1;const [w,t]=c.c.q;say(w,t,99);const ans=shuf([...c.c.a]);
   ask(ans.map(a=>slur(a[0])),k=>{const [,d,w3,r,fl]=ans[k],w2=st(w3);good(d);if(fl){G.f[fl]=1;if(fl==='fort')G.f.doux=0;if(fl==='doux')G.f.fort=0;if(fl==='slow')G.f.techno=0;G.foll.push(fl);G.fw=3;floats.push({x:W/2,y:H*.36,l:2,t:'Ils s’en souviendront…'})}if(w2<3)G.aff[w2]+=d>0?1:-1;const h=head(w2);if(d>0){if(w2<3)pals[w2].joy=1;hit(d*10,h.x,h.y-20,d>9?'Vanne parfaite !':'')}else miss();if(d>7)laugh();close(w3,r)},11)}
 }
@@ -2427,7 +2432,7 @@ function gameTap(x,y){const m=G.mg;if(m.k==='code')held=true;if(m.end||m.wait>0)
  if(k==='pong'&&!m.ball)m.drag={x0:x,y0:y,x,y}}
 const karaGeo=()=>{const w=Math.min(W-20,420);return{w,x:(W-w)/2,y0:tY-40*S,y1:H-70}};
 function hearPaul(){const w=G.pw,c=who(w),h=head(w);G.pev=0;c===LE?G.leook++:G.paulok++;G.aff[w]+=2;pals[w].joy=1;good(8);hit(120,h.x,h.y-20,c===LE?'Pose ça, Léo !':'Paul !');bubble=null;say(c,c===LE?G.tel.pop()||"C'est bon, je le range. … Attendez.":G.pau.pop()||"J'ai oublié. Mais merci.");G.gap=2;setTimeout(()=>play&&laugh(),1800)}
-function close(w,r){G.conv=null;G.gap=R(1.2,2.6);bubble=null;say(w,r)}
+function close(w,r){G.conv=null;G.gap=G.vi?.5:R(1,1.8);bubble=null;say(w,r)}
 function finish(f){ // qui a vidé son verre
  G.order.push(f);
  if(f==='toi'){G.pints++;tone(300,.12,.15,'square',0,90);if(G.order.length==1)hit(80,W/2,H*.5,'Premier !')}
@@ -2467,8 +2472,10 @@ function step(dt){
  for(const p of pals)p.joy=Math.max(0,p.joy-dt*.6);
  if(catX<9000){catP=Math.max(0,catP-dt);if(!catP)catX+=dt*105;if(catX>300)catX=9999}
  for(const p of pals)p.point=Math.max(0,(p.point||0)-dt);
- if(G.mode==='game'){G.t+=dt*.4;G.pull=0;gameStep(dt);return}
- G.t+=dt;G.amb=cl(G.amb-(.12+G.amb*.006)*dt,0,100);
+ /* l'heure avance avec les rencontres : personne n'est oublié */
+ const pg=G.nsc/G.tsc,heure=()=>G.t=cl(G.t,END*(pg<1?pg-.03:.92),pg<1?END*Math.min(.9,pg+.05):1e9);
+ if(G.mode==='game'){G.t+=dt*.4;heure();G.pull=0;gameStep(dt);return}
+ G.t+=dt;heure();G.amb=cl(G.amb-(.05+G.amb*.0026)*dt,0,100);
  G.fd=cl(G.t/END*1.08);{const u=G.t/END;G.rain=cl(Math.min((u-.42)*14,(.62-u)*14))}
  if(!G.catn&&G.t>END*.24||G.catn===1&&G.t>END*.78){G.catn++;catX=-300}
  if((G.tx-=dt)<0){G.tx=R(24,40);taxi=-W/2/S-300;hiss(2.4,.07,220)}G.iv=Math.max(0,G.iv-.055*dt);
@@ -2524,8 +2531,16 @@ function over(k){
  const rows=[['Bar quitté','2h00'],[k==='fin'?'Arrivée chez Bastien':'Heure de fin',clockS()],[ME===P?'Ricards finis':'Pintes finies',G.pints],['Trinquages réussis',G.clinks],['Votes unanimes',G.unan+' sur '+G.votes],['Défis gagnés',G.won+' sur '+G.gn],...(ME===P?[]:[['Paul écouté',G.paulok+' fois']]),...(ME===LE?[]:[['Léo sans téléphone',G.leook+' fois']]),['Bière par le nez',G.nose],...(G.w3?[['Gommettes ramassées',G.w3.gom||0],...(G.w3.son?[['Sonnettes sonnées',G.w3.son]]:[]),...(G.w3.cli?[['Courses en Clio-taxi',G.w3.cli]]:[]),...(G.w3.sautm?[['Plus long saut',G.w3.sautm+' m']]:[])]:[]),...(G.gums?[['Gummies attrapés',G.gums]]:[]),...(G.vomi?[G.vomi>1?['Estomac de Bastien','vidé à la main']:['Estomac de William','perdu']]:[]),...(G.cle>1?[['Clés de Bastien','confisquées']]:[]),...(G.coq?[['Œil de Bastien','au beurre noir']]:[]),["Verres d'eau",G.waters],['Meilleur multiplicateur','x'+G.best],['En poche',G.eur+' €'],['Dette à '+NAMES[ME===I?P:I],G.debt+' €'],...(G.gw.mum?[['Mère de Bastien','traduite']]:[]),...(G.gab?[['Chiot de Gabin',G.gw.chiot?'endormi sur William':'rattrapé par Paul']]:[]),...(G.aftfall>=0?[['Chutes au retour',G.aftfall]]:[]),...(G.keberr>=0?[['Kebabs ratés',G.keberr]]:[]),...(G.w3?[['Dégâts sur la Clio',G.w3.dg+' %'],['Cônes adoptés',G.w3.cones],...(G.w3.pv?[['Flash du radar',G.w3.pv+' km/h']]:[]),...(G.w3.plouf?[['Bains dans le rond-point',G.w3.plouf]]:[]),...(G.w3.saut?[['Rond-point','sauté']]:[])]:[]),['Tu jouais',NAMES[ME]],['Pote de la soirée',nm(bf)],['Légende',G.pts|0]];
  const nt=trophees(k);
  $('tk').innerHTML=`<h2>${t}</h2><p>${d}</p>${nt.length?`<p><b>${nt.length>1?'Nouveaux trophées':'Nouveau trophée'} :</b> ${nt.join(', ')}.</p>`:''}${G.img?`<img alt="La photo de la soirée" src="${G.img}">`:''}<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><p>${G.pts>best?'Ton nouveau record.':'Record à battre : '+best+'.'}</p><button class="go" id="dem">Le lendemain, sur le groupe</button><button class="alt" id="re">Remettre ça</button><button class="alt" id="ch">Changer de perso</button>`;
- $('re').onclick=begin;$('dem').onclick=chat;$('ch').onclick=()=>{$('end').hidden=true;$('start').hidden=false;setMe(ME);size();$('start').scrollTop=0};setTimeout(()=>{$('end').hidden=false;$('dem').focus({preventScroll:true})},700);
+ oublie();$('re').onclick=begin;$('dem').onclick=chat;$('ch').onclick=()=>{menu();$('end').hidden=true;$('start').hidden=false;setMe(ME);size();$('start').scrollTop=0};setTimeout(()=>{$('end').hidden=false;$('dem').focus({preventScroll:true})},700);
 }
+/* la nuit est longue : on la garde en mémoire à chaque visite, et on peut la reprendre ou aller direct en ville */
+const NUIT='terrasseNuit';
+function garde(e){try{localStorage[NUIT]=JSON.stringify({e,me:ME,h:clockS(),g:{...G,conv:null,mg:null,vi:null,duo:null,vote:null,w3:null},p:pals.map(p=>[p.level,p.done])})}catch(x){}}
+const nuit=()=>{try{const n=JSON.parse(localStorage[NUIT]||'null');return n&&n.g&&n.g.vis?n:null}catch(e){return null}},oublie=()=>{try{localStorage.removeItem(NUIT)}catch(e){}};
+function reprendre(){const n=nuit();if(!n)return begin();setMe(n.me);begin();Object.assign(G,n.g,{mode:'talk',gap:1.5,pev:0,aft:0});n.p.forEach(([l,d],i)=>{pals[i].level=l;pals[i].done=d});if(n.e)dehors3()}
+function enVille(){begin();Object.assign(G,{fd:.6,iv:45,cle:2,t:END});dehors3()}
+function dehors3(){over('fin');if(W3&&W3.ph==='pub'){pubsort();AF.done=1;afNext()}}
+function menu(){const n=nuit(),b=$('rep');b.hidden=!n;if(n)b.textContent='Reprendre la soirée de '+NAMES[n.me]+' ('+(n.e?'dehors':n.h)+')'}
 function begin(){audio();AF=null;GRP=null;W3=null;w3hide();$('chat').hidden=true;bubble=null;cv.style.transform='';fresh();unask();parts=[];$('start').hidden=$('end').hidden=true;size();$('hud').hidden=$('bar').hidden=false;play=true;document.activeElement?.blur()}
 const clockS=()=>{const m=22*60+Math.min(240,G.t*240/END|0)+(G.w3?G.w3.t*.42|0:0);return(m/60|0)%24+'h'+String(m%60).padStart(2,'0')};
 const set=(e,t)=>{if(e.textContent!==t)e.textContent=t};
@@ -2916,7 +2931,7 @@ function ecran3(){const g=$('gl'),J=$('joy'),Z=J.children[0],R0=54;let mj=null,x
  const K={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',KeyW:'u',KeyS:'d',KeyA:'l',KeyD:'r',Space:'b'};for(const t of ['keydown','keyup'])addEventListener(t,e=>{if(!W3||AF?.k!=='monde')return;const k=K[e.code],d=t==='keydown';if(k&&!(k==='b'&&e.target.tagName==='BUTTON')){e.preventDefault();W3.k[k]=d}if(d&&!e.repeat){if(e.code==='KeyE')w3act(1,1);if(e.code==='KeyF')w3act(3,1);if(e.code==='KeyM')$('pl').hidden?plan3():planf();if(e.code==='Space'&&W3&&W3.ph==='pied'&&e.target.tagName!=='BUTTON')w3act(2,1)}});addEventListener('blur',()=>{lache();L.clear();RG.on=0;if(W3)W3.k={}});
  ecran3.fin=()=>{lache();L.clear();RG.on=RG.vx=RG.vy=0;try{if(document.pointerLockElement)document.exitPointerLock()}catch(e){}}}
 ecran3();$('map').onclick=plan3;$('map').onkeydown=e=>{if(e.key==='Enter')plan3()};$('plx').onclick=planf;
-$('go').onclick=begin;$('bub').onclick=$('rad').onclick=passeV;$('trb').onclick=troShow;$('trx').onclick=()=>{$('tro').hidden=true;$('trb').focus()};troN();$('water').onclick=water;$('nuts').onclick=nuts;$('cheers').onclick=cheers;
+$('go').onclick=begin;$('rep').onclick=reprendre;$('dir').onclick=enVille;menu();$('bub').onclick=$('rad').onclick=passeV;$('trb').onclick=troShow;$('trx').onclick=()=>{$('tro').hidden=true;$('trb').focus()};troN();$('water').onclick=water;$('nuts').onclick=nuts;$('cheers').onclick=cheers;
 {const f=()=>{for(const b of document.querySelectorAll('.vx')){b.textContent='Voix : '+(sansV?'non':'oui');b.setAttribute('aria-pressed',!sansV)}};for(const b of document.querySelectorAll('.vx'))b.onclick=()=>{sansV=sansV?0:1;try{localStorage.terrasseVoix=sansV}catch(e){}if(sansV)taisV();f();b.blur()};f()}
 $('mute').onclick=$('snd').onclick=()=>{muted=!muted;if(muted)taisV();if(master)master.gain.value=muted?0:.7;$('mute').textContent=$('snd').textContent='Son : '+(muted?'non':'oui')};
 document.addEventListener('visibilitychange',()=>{held=false;if(AC)document.hidden?AC.suspend():AC.resume()});
