@@ -1,6 +1,6 @@
 # La Terrasse
 
-Une nuit en terrasse entre Léo, William, Paul et Bastien, de 22h à 4h. On parle, mais on boit surtout.
+Une nuit en terrasse entre Léo, William, Paul et Bastien, de 22h à 2h, puis jusque chez Bastien. On parle, mais on boit surtout.
 
 Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à installer)
 
@@ -11,9 +11,10 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Léo** code avec Claude, siffle la récré et colle des gommettes : touche-le pour qu'il pose son téléphone
 - **Les piliers du bar** : dix habitués (Dédé, Nadine, Monique et son chien Kiki…) viennent donner leur avis et commenter les défis
 - **Deux grands moments** : traduire les messages de la mère de Bastien, et ne pas lâcher le nouveau chiot de Gabin
-- **L'after** : rentrer à quatre bras dessus bras dessous, servir les kebabs, rater le lever du soleil
+- **Le retour en monde ouvert (3D)** : à 2h le bar ferme. Retrouver la Clio en la faisant biper, récupérer celui qu'on a oublié, puis conduire jusque chez Bastien : kebab, pont cassé à sauter, radar, moutons, et la mère de Bastien qui suit
+  - Au doigt : glisser n'importe où. Au clavier : flèches ou ZQSD, espace pour le frein à main, E pour la clé ou le klaxon
 - **Le lendemain** : le groupe se réveille et parle de ce qui s'est vraiment passé dans ta soirée
-- **24 trophées**, gardés dans le navigateur
+- **30 trophées**, gardés dans le navigateur
 - **Certaines réponses changent la suite de la soirée**
 - **Photo de groupe** : elle finit sur le ticket de fin
 - **S** santé, **E** carafe d'eau, **C** cacahuètes
