@@ -906,24 +906,24 @@ const TOUR=[LE,I,P,B];function places(){const k=TOUR.indexOf(ME),z=c=>[-1,0,1][(
 /* Anaïs, Illico, la maternelle et le Ricard de Paul */
 VANNES[0].push([[P,"Anton, un Ricard, s'te plaît. … Anton ? … C'est pas grave, j'ai ramené le mien."],[I,"T'as ramené un Ricard dans un bar ?"],[P,"Je voulais pas déranger.",1]],
  [[B,"PAUL, T'AS VINGT ANS ET TU BOIS DU RICARD."],[P,"C'est l'âge moyen qui compte."],[I,"L'âge moyen de qui ?"],[P,"Des gens qui en boivent.",1]],
- [[B,"ET TON EX, LÉO ? LA CHINOISE ?"],[LE,"Anaïs. Elle est vietnamienne."],[B,"C'EST CE QUE J'AI DIT."],[LE,"C'est ce qu'elle disait, que tu disais.",1]],
+ [[B,"ET TON EX, LÉO ? LA CHINOISE ?"],[LE,"Anaïs ? Ça va, je crois."],[P,"Elle est pas vietnamienne ?"],[B,"C'EST CE QUE J'AI DIT.",1]],
  [[I,"Il s'appelait comment, déjà, le chien de Gabin ?"],[P,"Illico."],[I,"… Il est parti comme il s'appelait.",1]],
  [[LE,"Un petit m'a appelé Maman, aujourd'hui."],[B,"IL A QUEL ÂGE ?"],[LE,"Quatre ans. J'ai répondu « oui, mon cœur ».",1]]);
-VANNES[1].push([[P,"T'as des nouvelles de ta Chinoise ?"],[LE,"Vietnamienne."],[P,"Pardon. … Et de la Vietnamienne ?"],[LE,"Non plus.",1]],
- [[B,"LOGIQUEMENT, LE VIETNAM, C'EST EN CHINE."],[LE,"J'ai un petit de moyenne section qui sait que non."],[B,"IL A UNE CARTE, LUI.",1]],
+VANNES[1].push([[P,"T'as des nouvelles de ta Chinoise ?"],[LE,"Non."],[P,"Pardon."],[LE,"Elle non plus, elle en a pas de moi.",1]],
+ [[B,"LOGIQUEMENT, LE VIETNAM, C'EST EN CHINE."],[I,"C'est pas du tout en Chine."],[B,"LÉO, DIS-LUI."],[LE,"Attendez, je code un truc avec Claude.",1]],
  [[P,"Le Ricard, c'est cinq volumes d'eau."],[I,"T'en as mis combien ?"],[P,"J'en ai parlé à la carafe.",1]],
  [[LE,"En petite section, ils font la sieste à treize heures."],[I,"Et on les paye ?"],[LE,"Non."],[I,"Le monde du travail, déjà.",1]],
  [[I,"J'ai rêvé d'Illico."],[P,"Il était comment ?"],[I,"Rapide.",1]]);
-VANNES[2].push([[I,"Anaïs, elle disait quoi, quand on disait « chinoise » ?"],[LE,"Elle vous corrigeait."],[I,"Et on a retenu ?"],[LE,"Elle est partie, William.",1]],
- [[B,"À ANAÏS ! LA PLUS CHINOISE DES…"],[LE,"Viet. Na. Mienne."],[P,"Il l'a dit en syllabes. Il est fâché.",1]],
+VANNES[2].push([[I,"Anaïs, elle disait quoi, quand on disait « chinoise » ?"],[LE,"Rien. Elle me regardait, moi."],[I,"Et toi ?"],[LE,"Je regardais mon assiette.",1]],
+ [[B,"À ANAÏS ! NOTRE CHINOISE PRÉFÉRÉE !"],[P,"On en connaît d'autres ?"],[B,"ON EN CONNAÎT ZÉRO, APPAREMMENT."],[LE,"Santé.",1]],
  [[P,"Mon Ricard est devenu trouble."],[I,"C'est l'eau."],[P,"Non, je crois que c'est mes yeux.",1]],
  [[LE,"Demain, en maternelle, c'est peinture au doigt."],[B,"TU FAIS CE MÉTIER POUR L'ARGENT ?"],[LE,"Pour la sieste.",1]],
  [[I,"À Illico."],[P,"À Illico."],[B,"VOUS TRINQUEZ À UN CHIEN QUE T'AS TUÉ ?!"],[I,"C'est le moins que je puisse faire. J'ai vérifié.",2]]);
 TALK[1].push({l:[[B,"LÉO. ELLE FAIT QUOI, MAINTENANT, TA CHINOISE ?"],[P,"Elle s'appelle Anaïs, Bastien."]],
- q:[B,"POURQUOI ÇA S'EST FINI ?"],a:[["Elle est vietnamienne.",10,B,"ET C'EST POUR ÇA ?! … AH. NON. C'EST NOUS. PARDON."],["Je comptais les gens au restaurant.",10,P,"C'est rassurant, pourtant. Moi, on m'oublie jamais avec toi."],["Vous étiez là à tous nos dîners.",10,I,"Et on a jamais payé. Je comprends mieux."]]});
-BAR.push({g:DE,l:[[DE,"Et ta petite copine, là, la Japonaise ?"],[B,"CHINOISE."],[LE,"Vietnamienne. Et c'est mon ex."],[DE,"Moi j'ai une Toyota, je suis ouvert.",1]]},
+ q:[B,"POURQUOI ÇA S'EST FINI ?"],a:[["Elle voulait un adulte.",10,B,"ET T'AS PAS SU LUI EN TROUVER UN ?"],["Je comptais les gens au restaurant.",10,P,"C'est rassurant, pourtant. Moi, on m'oublie jamais avec toi."],["Vous étiez là à tous nos dîners.",10,I,"Et on a jamais payé. Je comprends mieux."]]});
+BAR.push({g:DE,l:[[DE,"Et ta petite copine, là, la Japonaise ?"],[B,"CHINOISE."],[LE,"C'est mon ex."],[DE,"Moi j'ai une Toyota, je suis ouvert.",1]]},
  {g:DE,l:[[DE,"C'est qui, le petit au Ricard ?"],[P,"C'est moi. Bonsoir."],[DE,"Enfin un jeune qui a des valeurs."],[P,"Il m'a vu. Le monsieur m'a vu.",1]]});
-ANEC.push([[LE,"Une fois, Anaïs m'a présenté ses parents."],[B,"ILS PARLAIENT CHINOIS ?"],[LE,"Ils parlaient français, Bastien. Ils sont de Limoges."],[P,"Et ça s'est bien passé ?"],[LE,"J'ai félicité son père d'avoir fini son assiette."],[I,"Réflexe de maternelle."],[LE,"Je lui ai mis une gommette.",1]]);
+ANEC.push([[LE,"Une fois, Anaïs m'a présenté ses parents."],[B,"ILS PARLAIENT CHINOIS ?"],[LE,"Ils parlaient de Limoges. Ils habitent à Limoges."],[P,"Et ça s'est bien passé ?"],[LE,"J'ai félicité son père d'avoir fini son assiette."],[I,"Réflexe de maternelle."],[LE,"Je lui ai mis une gommette.",1]]);
 function ricard(x,y,h,lv,ti=0,big){const w=h*.25;X.save();X.translate(x,y);X.rotate(ti);const p=()=>{X.beginPath();X.moveTo(-w*.82,0);X.lineTo(-w,-h);X.lineTo(w,-h);X.lineTo(w*.82,0);X.closePath()};p();X.fillStyle='rgba(225,240,240,.2)';X.fill();X.save();X.clip();if(lv>0){X.translate(0,-h*.06-lv*h*.8);X.rotate(-ti);X.fillStyle='#ecd98a';X.fillRect(-h,0,h*2,h*2);X.fillStyle='#fff8d0';X.fillRect(-h,0,h*2,h*.04);X.globalAlpha=.75;for(const [a,b,r] of [[-.45,.1,.3],[.4,.16,-.2]]){X.save();X.translate(w*a,h*b);X.rotate(r);rr(-w*.33,-w*.33,w*.66,w*.66,w*.12,'#fffdf0');X.restore()}X.globalAlpha=1}X.restore();p();X.strokeStyle='rgba(255,255,255,.7)';X.lineWidth=Math.max(1.3,h*.014);X.stroke();rr(-w*.82,-h*.06,w*1.64,h*.06,2,'rgba(255,255,255,.45)');
  X.fillStyle='rgba(255,255,255,.35)';X.fillRect(-w*.68,-h*.85,w*.18,h*.6);X.fillStyle='#1c3f94';X.font=`${h*(big?.13:.15)}px Shrikhand,serif`;X.textAlign='center';X.fillText('Ricard',0,-h*.3,w*1.5);X.restore()}
 /* ---------- Monde ouvert en 3D : 2 h du matin, retrouver la Clio, puis rentrer chez Bastien. WebGL sans bibliothèque. ----------
@@ -1069,16 +1069,17 @@ const MUM3=["Je ne te suis pas. Je roule.","Vas-y, passe. Je ne dis rien.","Il e
 const ROUTE3=[ // conversations de voiture, dans l'ordre
  [[LE,"On chante ? À la maternelle, dans le car, on chante."],[B,"NON."],[LE,"« Les roues de l'autobus »…"],[I,"… Tournent, tournent, tournent."],[B,"WILLIAM ?!"]],
  [[P,"J'ai fini mon Ricard dans un gobelet. Pour pas gâcher."],[I,"T'as mis combien d'eau ?"],[P,"J'ai montré la carafe au verre."]],
- [[B,"ET ANAÏS, LÉO ? LA CHINOISE ?"],[LE,"Vietnamienne."],[B,"ELLE A CHANGÉ ?"],[LE,"C'est vous qui changez pas."]],
+ [[B,"ET ANAÏS, LÉO ? LA CHINOISE ?"],[LE,"Regardez la route."],[P,"Elle est pas vietnamienne ?"],[B,"PAUL. ON DEMANDE DES NOUVELLES, PAS UN PASSEPORT."]],
  [[I,"Si on meurt, je veux que Gabin ait mon Pepsi."],[P,"La boisson ou le chiot ?"],[I,"Le chiot est déjà à lui, Paul."]],
  [[B,"MA MÈRE DORT. ON SE GARE EN SILENCE."],[LE,"Bastien."],[B,"QUOI ?"],[LE,"Tu cries."]],
  [[P,"Vous savez que j'ai jamais été aussi bien ?"],[I,"T'es assis sur le frein à main."],[P,"Voilà. C'est ça."]]];
-const HUM={[LE]:"J'ai le permis trottinette. Mention très bien.",[I]:"Je conduis des motos. Une voiture, c'est deux motos qui s'aiment.",[P]:"J'ai le permis, moi. Depuis deux ans. … Personne a demandé."};
+const HUM={[I]:"Je conduis des motos. Une voiture, c'est deux motos qui s'aiment.",[P]:"J'ai le permis, moi. Depuis deux ans. … Personne a demandé."};
 const G3=16,ang=a=>{while(a>Math.PI)a-=6.2832;while(a<-Math.PI)a+=6.2832;return a},dis=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const sol3=(x,z)=>x>308&&x<325&&Math.abs(z-60)<6?(x-308)/17*4.2:x>RIV[0]&&x<RIV[1]&&Math.abs(z-180)>8?-9:0;
 function w3go(){ // préparation ; sans WebGL on passe directement au kebab
  let g=null;try{g=gl3()}catch(e){console.warn(e)}if(!g)return scene('kebab');const w=g;
- const [gx,gz,gd]=pick(GARE),drv=ME===B?P:ME,am=[ME,...[LE,I,P,B].filter(c=>c!==ME)].map((c,i)=>({c,x:BAR3[0]+(i%2)*1.2-.6,z:BAR3[1]+i*1.1,a:Math.PI,sp:0,ph:i}));
+ const [gx,gz,gd]=pick(GARE),drv=ME===B||ME===LE?P:ME, // William a pris les clés de Bastien, et Léo n'a pas le permis
+  am=[ME,...[LE,I,P,B].filter(c=>c!==ME)].map((c,i)=>({c,x:BAR3[0]+(i%2)*1.2-.6,z:BAR3[1]+i*1.1,a:Math.PI,sp:0,ph:i}));
  W3={ph:'pied',t:0,drv,am,tr:[],ped:[],part:[],rep:[],gps:null,car:{x:gx,z:gz,y:0,a:gd?Math.PI/2:Math.PI,cl:0,vx:0,vz:0,vy:0},dg:0,tot:0,iv:.25+G.fd*.75,trip:0,dn:0,cam:Math.PI,eye:[BAR3[0],4,BAR3[1]+9],F:[0,0,-1],Rv:[1,0,0],U:[0,1,0],fov:1.1,jx:0,jy:0,on:0,k:{},trace:[],q:[],cur:null,cd:0,dit:{},cones:0,plouf:0,saut:0,kebab:0,perdu2:0,bip:0,stuck:0,lost:0,route:0,mum:null,mumd:0,far:0,pv:0,gum:0,g3:G.gums>0,min:0,noGL:!g,
   s:w.s,pr:w.pr.map(p=>({...p}))};
  for(let i=0;i<11;i++){const a=i%5,b=(i*3)%5,n=1+(i%2),x1=Math.min(5,a+n),z1=Math.min(5,b+1+(i%3>1?1:0));W3.tr.push({r:[a*60+3.4,b*60+3.4,x1*60-3.4,z1*60-3.4],s:rnd(i)*200,v:7+rnd(i+4)*3,co:pick(['#5f86c4','#d8d4e2','#3a3f52','#6fae8a','#d59a3c','#8a5fae']),x:0,z:0,a:0,ko:0,vx:0,vz:0,y:0})}
@@ -1134,7 +1135,7 @@ function pied(dt,jx,jy){const o=W3,m=o.am[0],r=Math.min(1,Math.hypot(jx,jy));if(
  const cib=man?o.am.find(a=>a.c===o.pd):o.t>34||o.nb>3||dc<45?o.car:null;if((o.gt=(o.gt||0)-dt)<0){o.gt=.3;o.gps=cib&&dis(m,cib)>9?gps(chemin(m,cib),45):null}
  o.rep=[];if(!o.kebab)o.rep.push([KEB3[0],KEB3[1],'#ff5fa2',2.6]);if(man)o.rep.push([cib.x,cib.z,'#54e0ff',2.7]);if(dc<50)o.rep.push([o.car.x,o.car.z,'#ffbf2e',2.6]);
  if(dc<3.2&&!o.fige){if(o.lost===1){if(!o.ld2){o.ld2=1;o.ld=1;o.q=[];parle(autre(LE,B),ME===LE?"Il manque quelqu'un, là.":"Attendez. Il manque quelqu'un.",1)}return}
-  o.fige=.01;o.q=[[B,"ELLE EST LÀ ! ELLE A PAS BOUGÉ ! BRAVE BÊTE !"],[I,"Bon. Tu prends ton blouson, et on marche."],[P,"C'est à neuf kilomètres. Et le dernier bus est parti. Pardon."],[B,"LOGIQUEMENT…"],[I,"TOI, TU CONDUIS PAS."],[B,"T'AS DIT « TOI ». T'AS PAS DIT « LES AUTRES »."],[I,"… C'est vrai que j'ai pas dit les autres."],[o.drv,HUM[o.drv]]];o.cur=null;o.fige=1e9;o.att=1}
+  o.fige=.01;o.q=[[B,"ELLE EST LÀ ! ELLE A PAS BOUGÉ ! BRAVE BÊTE !"],[I,"Bon. Tu prends ton blouson, et on marche."],[P,"C'est à neuf kilomètres. Et le dernier bus est parti. Pardon."],[B,"LOGIQUEMENT…"],[I,"TOI, TU CONDUIS PAS."],[B,"T'AS DIT « TOI ». T'AS PAS DIT « LES AUTRES »."],[I,"… C'est vrai que j'ai pas dit les autres."],[LE,"Moi, j'ai pas le permis. J'ai le permis trottinette. Mention très bien."],[o.drv,HUM[o.drv]]];o.cur=null;o.fige=1e9;o.att=1}
  if(o.att&&!o.q.length&&!o.cur){o.att=0;o.fige=.4}}
 function auVolant(){const o=W3,c=o.car;o.ph='volant';o.t=0;o.rep=[];o.gps=null;c.cl=0;o.cam=c.a;o.vom3=0;o.q=[[LE,"Ceintures ! Je vérifie ! … Paul, c'est pas une ceinture, c'est ton cône."],[I,"Et on roule doucement. Pour la voiture."]];o.trace=[];o.safe={x:c.x,z:c.z,a:c.a};tone(70,.7,.2,'sawtooth',0,130);w3ui();w3carte('Au volant','Ramène tout le monde chez Bastien',"Pousse pour accélérer, tire pour freiner. Suis les flèches bleues… ou pas.")}
 function volant(dt,jx,jy){const o=W3,c=o.car,fin=o.fini;if(fin)jx=0,jy=-.6;
