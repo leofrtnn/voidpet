@@ -903,27 +903,20 @@ function mumDraw(m,fs){if(m.wait>0||m.i<0)return;X.fillStyle='#070a1ea6';X.fillR
  rr(x+16,y+h*.34,w-46,h*.36,18,'#fff');X.textAlign='left';X.fillStyle='#1c2230';X.font=`700 ${z}px "Nunito Sans",sans-serif`;X.fillText('« '+m.q[m.i][0]+' »',x+30,y+h*.34+h*.18+z*.35,w-74);X.fillStyle='#6b7280';X.font=`700 ${z*.72}px "Nunito Sans",sans-serif`;X.fillText('Qu’est-ce que ça veut dire, en vrai ?',x+20,y+h*.86,w-40);rr(x+16,y+h-9,(w-32)*cl(m.qt/8),5,3,'#e2483d')}
 /* ---------- Le vrai tour de table : à la gauche de Léo, William ; puis Paul ; puis Bastien. Peu importe qui on joue. ---------- */
 const TOUR=[LE,I,P,B];function places(){const k=TOUR.indexOf(ME),z=c=>[-1,0,1][(TOUR.indexOf(c)-k+4)%4-1];for(const i of [0,1,2])SL[i]=z(who(i))}
-/* Anaïs, Illico, la maternelle et le Ricard de Paul */
+/* Illico, la maternelle et le Ricard de Paul */
 VANNES[0].push([[P,"Anton, un Ricard, s'te plaît. … Anton ? … C'est pas grave, j'ai ramené le mien."],[I,"T'as ramené un Ricard dans un bar ?"],[P,"Je voulais pas déranger.",1]],
  [[B,"PAUL, T'AS VINGT ANS ET TU BOIS DU RICARD."],[P,"C'est l'âge moyen qui compte."],[I,"L'âge moyen de qui ?"],[P,"Des gens qui en boivent.",1]],
  [[B,"ET TON EX, LÉO ? LA CHINOISE ?"],[LE,"Anaïs ? Ça va, je crois."],[P,"Elle est pas vietnamienne ?"],[B,"C'EST CE QUE J'AI DIT.",1]],
  [[I,"Il s'appelait comment, déjà, le chien de Gabin ?"],[P,"Illico."],[I,"… Il est parti comme il s'appelait.",1]],
  [[LE,"Un petit m'a appelé Maman, aujourd'hui."],[B,"IL A QUEL ÂGE ?"],[LE,"Quatre ans. J'ai répondu « oui, mon cœur ».",1]]);
-VANNES[1].push([[P,"T'as des nouvelles de ta Chinoise ?"],[LE,"Non."],[P,"Pardon."],[LE,"Elle non plus, elle en a pas de moi.",1]],
- [[B,"LOGIQUEMENT, LE VIETNAM, C'EST EN CHINE."],[I,"C'est pas du tout en Chine."],[B,"LÉO, DIS-LUI."],[LE,"Attendez, je code un truc avec Claude.",1]],
- [[P,"Le Ricard, c'est cinq volumes d'eau."],[I,"T'en as mis combien ?"],[P,"J'en ai parlé à la carafe.",1]],
+VANNES[1].push([[P,"Le Ricard, c'est cinq volumes d'eau."],[I,"T'en as mis combien ?"],[P,"J'en ai parlé à la carafe.",1]],
  [[LE,"En petite section, ils font la sieste à treize heures."],[I,"Et on les paye ?"],[LE,"Non."],[I,"Le monde du travail, déjà.",1]],
  [[I,"J'ai rêvé d'Illico."],[P,"Il était comment ?"],[I,"Rapide.",1]]);
-VANNES[2].push([[I,"Anaïs, elle disait quoi, quand on disait « chinoise » ?"],[LE,"Rien. Elle me regardait, moi."],[I,"Et toi ?"],[LE,"Je regardais mon assiette.",1]],
- [[B,"À ANAÏS ! NOTRE CHINOISE PRÉFÉRÉE !"],[P,"On en connaît d'autres ?"],[B,"ON EN CONNAÎT ZÉRO, APPAREMMENT."],[LE,"Santé.",1]],
- [[P,"Mon Ricard est devenu trouble."],[I,"C'est l'eau."],[P,"Non, je crois que c'est mes yeux.",1]],
+VANNES[2].push([[P,"Mon Ricard est devenu trouble."],[I,"C'est l'eau."],[P,"Non, je crois que c'est mes yeux.",1]],
  [[LE,"Demain, en maternelle, c'est peinture au doigt."],[B,"TU FAIS CE MÉTIER POUR L'ARGENT ?"],[LE,"Pour la sieste.",1]],
  [[I,"À Illico."],[P,"À Illico."],[B,"VOUS TRINQUEZ À UN CHIEN QUE T'AS TUÉ ?!"],[I,"C'est le moins que je puisse faire. J'ai vérifié.",2]]);
-TALK[1].push({l:[[B,"LÉO. ELLE FAIT QUOI, MAINTENANT, TA CHINOISE ?"],[P,"Elle s'appelle Anaïs, Bastien."]],
- q:[B,"POURQUOI ÇA S'EST FINI ?"],a:[["Elle voulait un adulte.",10,B,"ET T'AS PAS SU LUI EN TROUVER UN ?"],["Je comptais les gens au restaurant.",10,P,"C'est rassurant, pourtant. Moi, on m'oublie jamais avec toi."],["Vous étiez là à tous nos dîners.",10,I,"Et on a jamais payé. Je comprends mieux."]]});
 BAR.push({g:DE,l:[[DE,"Et ta petite copine, là, la Japonaise ?"],[B,"CHINOISE."],[LE,"C'est mon ex."],[DE,"Moi j'ai une Toyota, je suis ouvert.",1]]},
  {g:DE,l:[[DE,"C'est qui, le petit au Ricard ?"],[P,"C'est moi. Bonsoir."],[DE,"Enfin un jeune qui a des valeurs."],[P,"Il m'a vu. Le monsieur m'a vu.",1]]});
-ANEC.push([[LE,"Une fois, Anaïs m'a présenté ses parents."],[B,"ILS PARLAIENT CHINOIS ?"],[LE,"Ils parlaient de Limoges. Ils habitent à Limoges."],[P,"Et ça s'est bien passé ?"],[LE,"J'ai félicité son père d'avoir fini son assiette."],[I,"Réflexe de maternelle."],[LE,"Je lui ai mis une gommette.",1]]);
 function ricard(x,y,h,lv,ti=0,big){const w=h*.25;X.save();X.translate(x,y);X.rotate(ti);const p=()=>{X.beginPath();X.moveTo(-w*.82,0);X.lineTo(-w,-h);X.lineTo(w,-h);X.lineTo(w*.82,0);X.closePath()};p();X.fillStyle='rgba(225,240,240,.2)';X.fill();X.save();X.clip();if(lv>0){X.translate(0,-h*.06-lv*h*.8);X.rotate(-ti);X.fillStyle='#ecd98a';X.fillRect(-h,0,h*2,h*2);X.fillStyle='#fff8d0';X.fillRect(-h,0,h*2,h*.04);X.globalAlpha=.75;for(const [a,b,r] of [[-.45,.1,.3],[.4,.16,-.2]]){X.save();X.translate(w*a,h*b);X.rotate(r);rr(-w*.33,-w*.33,w*.66,w*.66,w*.12,'#fffdf0');X.restore()}X.globalAlpha=1}X.restore();p();X.strokeStyle='rgba(255,255,255,.7)';X.lineWidth=Math.max(1.3,h*.014);X.stroke();rr(-w*.82,-h*.06,w*1.64,h*.06,2,'rgba(255,255,255,.45)');
  X.fillStyle='rgba(255,255,255,.35)';X.fillRect(-w*.68,-h*.85,w*.18,h*.6);X.fillStyle='#1c3f94';X.font=`${h*(big?.13:.15)}px Shrikhand,serif`;X.textAlign='center';X.fillText('Ricard',0,-h*.3,w*1.5);X.restore()}
 /* ---------- Monde ouvert en 3D : 2 h du matin, retrouver la Clio, puis rentrer chez Bastien. WebGL sans bibliothèque. ----------
@@ -1069,7 +1062,6 @@ const MUM3=["Je ne te suis pas. Je roule.","Vas-y, passe. Je ne dis rien.","Il e
 const ROUTE3=[ // conversations de voiture, dans l'ordre
  [[LE,"On chante ? À la maternelle, dans le car, on chante."],[B,"NON."],[LE,"« Les roues de l'autobus »…"],[I,"… Tournent, tournent, tournent."],[B,"WILLIAM ?!"]],
  [[P,"J'ai fini mon Ricard dans un gobelet. Pour pas gâcher."],[I,"T'as mis combien d'eau ?"],[P,"J'ai montré la carafe au verre."]],
- [[B,"ET ANAÏS, LÉO ? LA CHINOISE ?"],[LE,"Regardez la route."],[P,"Elle est pas vietnamienne ?"],[B,"PAUL. ON DEMANDE DES NOUVELLES, PAS UN PASSEPORT."]],
  [[I,"Si on meurt, je veux que Gabin ait mon Pepsi."],[P,"La boisson ou le chiot ?"],[I,"Le chiot est déjà à lui, Paul."]],
  [[B,"MA MÈRE DORT. ON SE GARE EN SILENCE."],[LE,"Bastien."],[B,"QUOI ?"],[LE,"Tu cries."]],
  [[P,"Vous savez que j'ai jamais été aussi bien ?"],[I,"T'es assis sur le frein à main."],[P,"Voilà. C'est ça."]]];
