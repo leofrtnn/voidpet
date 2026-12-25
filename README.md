@@ -11,10 +11,11 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Léo** code avec Claude, siffle la récré et colle des gommettes : touche-le pour qu'il pose son téléphone
 - **Les piliers du bar** : dix habitués (Dédé, Nadine, Monique et son chien Kiki…) viennent donner leur avis et commenter les défis
 - **Deux grands moments** : traduire les messages de la mère de Bastien, et ne pas lâcher le nouveau chiot de Gabin
-- **Le retour en monde ouvert (3D)** : à 2h le bar ferme. Retrouver la Clio en la faisant biper, récupérer celui qu'on a oublié, puis conduire jusque chez Bastien : kebab, pont cassé à sauter, radar, moutons, et la mère de Bastien qui suit
-  - Au doigt : glisser n'importe où. Au clavier : flèches ou ZQSD, espace pour le frein à main, E pour la clé ou le klaxon
+- **Les clés de William (3D)** : à 2h le pub ferme et ses clés ont disparu. Fouiller le bar, siffler pour faire tinter le porte-clés, et attraper le chien qui les a
+- **Le retour en monde ouvert (3D)** : trottinettes, Clio à retrouver, kebab, tram de service, pont cassé à sauter, radar, police municipale, cônes rancuniers, route arc-en-ciel et la mère de Bastien qui suit
+  - Au doigt : glisser n'importe où. Au clavier : flèches ou ZQSD, espace pour le frein à main, E pour l'action (siffler, fouiller, biper, klaxonner)
 - **Le lendemain** : le groupe se réveille et parle de ce qui s'est vraiment passé dans ta soirée
-- **30 trophées**, gardés dans le navigateur
+- **38 trophées**, gardés dans le navigateur
 - **Certaines réponses changent la suite de la soirée**
 - **Photo de groupe** : elle finit sur le ticket de fin
 - **S** santé, **E** carafe d'eau, **C** cacahuètes
