@@ -10,14 +10,16 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Des défis avec paris** : le Pepsi de William, le volume de Bastien, les jeux de mots de Paul, le code en douce, bière-pong, motos, fléchettes, karaoké, bras de fer, tour de pintes, mode périscolaire
 - **Léo** code avec Claude, siffle la récré et colle des gommettes : touche-le pour qu'il pose son téléphone
 - **Les piliers du bar** : dix habitués (Dédé, Nadine, Monique et son chien Kiki…) viennent donner leur avis et commenter les défis
+- **Serge et Thierry** s'invitent à table : l'un parle de son âge et de ses trois filles, l'autre aussi, et c'est bien le problème
 - **Deux grands moments** : traduire les messages de la mère de Bastien, et ne pas lâcher le nouveau chiot de Gabin
 - **Les clés de William (3D)** : à 2h le pub ferme et ses clés ont disparu. Fouiller le bar, siffler pour faire tinter le porte-clés, et attraper le chien qui les a
 - **Le retour en monde ouvert (3D)**, en première personne, avec les quatre potes sculptés en détail, et sur le vrai plan du quartier : trottinettes, Clio à retrouver, kebab, bus de service, rond-point à sauter, radar, police municipale, cônes rancuniers, route arc-en-ciel et la mère de Bastien qui suit
+  - **Ville ouverte** : rien n'oblige à rentrer. Rampes, foot, clients à déposer, gommettes, passants, plan de la ville
   - Au doigt : pouce gauche pour marcher ou conduire, pouce droit pour tourner la tête (même en appuyant sur un bouton). Au clavier : flèches ou ZQSD, souris pour regarder, espace pour le frein à main, E ou clic pour l'action
 - **Des potes autonomes (3D)** : chacun a son allure, ses envies et ses distances. Ils flânent, discutent entre eux, parlent aux lampadaires, et réagissent si on les fixe ou si on les bouscule
 - **Tout le monde parle** : chaque réplique est jouée à voix haute avec l'émotion qui va avec, une voix par personnage, et le son vient de l'endroit où il se trouve. Un bouton « Voix » les coupe sans couper le reste
 - **Le lendemain** : le groupe se réveille et parle de ce qui s'est vraiment passé dans ta soirée
-- **39 trophées**, gardés dans le navigateur
+- **Des trophées**, gardés dans le navigateur
 - **Certaines réponses changent la suite de la soirée**
 - **Photo de groupe** : elle finit sur le ticket de fin
 - **S** santé, **E** carafe d'eau, **C** cacahuètes
