@@ -17,6 +17,8 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Le retour en monde ouvert (3D)**, en première personne, avec les quatre potes sculptés en détail, et sur le vrai plan du quartier : vrais bâtiments, trottoirs et pistes cyclables, Clio à retrouver, vélos électriques Pony, kebab, bus de service, radar, police municipale et la mère de Bastien qui suit
   - **À pied, en Pony ou en Clio** : les Pony attendent un peu partout, et Léo adore ça
   - **GPS** : la prochaine direction en haut, la ligne bleue par terre, la carte dans le coin et le plan en grand
+  - **Comme en vrai** : les arbres sont à leur vraie place, à leur vraie hauteur, avec les vraies maisons derrière, la vraie couleur des toits et du sol
+  - **À la date du jour** : feuilles rousses en octobre, arbres nus et cheminées qui fument en hiver, guirlandes et sapins à Noël, citrouilles, feux d'artifice, vraie phase de la lune, vraies étoiles et planètes. Pour voir un autre jour : `?jour=2026-10-30` au bout de l'adresse
   - **Les bêtes de la nuit** : des chats au bord des routes, et une famille de hérissons qui a la priorité
   - **La lune** : des fois, elle ouvre les yeux. Il vaut mieux ne pas la fixer
   - **Sous gummies** : la ville prend des visages, puis on quitte la route, puis la planète
@@ -26,11 +28,12 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Tout le monde parle** : chaque réplique est jouée à voix haute avec l'émotion qui va avec, une voix par personnage, et le son vient de l'endroit où il se trouve. Un bouton « Voix » les coupe sans couper le reste
 - **L'aube** : tout le monde sur le mur, puis tous ceux qu'on a croisés s'envolent. Et puis il y a Anton, et son seau
 - **Le lendemain** : le groupe se réveille et parle de ce qui s'est vraiment passé dans ta soirée
+- **Sauvegarde** : la partie reprend toute seule à l'endroit exact, même au milieu de la route. Une fois le jeu fini, « Reprendre où tu veux » ouvre les quatorze moments de la soirée
 - **Des trophées**, gardés dans le navigateur
 - **Certaines réponses changent la suite de la soirée**
 - **Photo de groupe** : elle finit sur le ticket de fin
 - **S** santé, **E** carafe d'eau, **C** cacahuètes
 
-Carte : données © les contributeurs d'OpenStreetMap (ODbL), via Overture Maps.
+Carte : données © les contributeurs d'OpenStreetMap (ODbL), via Overture Maps. Arbres : carte mondiale de la canopée (Meta et World Resources Institute). Couleurs du sol et des toits : contient des données Copernicus Sentinel modifiées, 2025-2026. Étoiles : d3-celestial (licence BSD).
 
 Voix : synthèse vocale générée par ordinateur avec Qwen3-TTS (Alibaba, licence Apache 2.0). Les voix sont inventées, aucune voix de personne réelle n'est imitée. Les fichiers sont dans `v2/`, nommés d'après le personnage et le texte.
