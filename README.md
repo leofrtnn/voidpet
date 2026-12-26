@@ -25,10 +25,13 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
   - **Dehors, ils remarquent tout** : la neige, le sapin du rond-point, la chouette, et les vraies constellations, qui se dessinent dans le ciel quand on en parle
   - **Les bêtes de la nuit** : des chats au bord des routes, et une famille de hérissons qui a la priorité
   - **La lune** : des fois, elle ouvre les yeux. Il vaut mieux ne pas la fixer
-  - **Sous gummies** : la ville prend des visages, puis on quitte la route, puis la planète
+  - **Sous gummies** : la ville prend des visages, le monde se plie en kaléidoscope, la rue remonte au plafond, puis on quitte la route, puis la planète
   - Au doigt : pouce gauche pour marcher ou conduire, pouce droit pour tourner la tête (même en appuyant sur un bouton). Au clavier : flèches ou ZQSD, souris pour regarder, espace pour le frein à main, E ou clic pour l'action
 - **À la manette** : Xbox, PlayStation ou Nintendo, du menu au ticket, avec vibrations quand le navigateur les permet
 - **Des potes autonomes (3D)** : chacun a son allure, ses envies et ses distances. Ils flânent, discutent entre eux, parlent aux lampadaires, et réagissent si on les fixe ou si on les bouscule
+- **Ça se renvoie la balle** : de longs échanges à quatre où chacun rebondit sur l'autre, au bar comme sur la route
+- **Ils se touchent, se poussent, se portent** : à table, tape dans la main, coup de coude, câlin, front contre front, cacahuète lancée (et ta main sort de l'écran quand c'est pour toi). Dans la rue, bras sur l'épaule, course, danse, saute-mouton, un pote sur le dos de l'autre
+- **Les gummies au bar** : seize hallucinations, jouées à quatre, jamais les mêmes d'une soirée à l'autre
 - **Tout le monde parle** : chaque réplique est jouée à voix haute avec l'émotion qui va avec, une voix par personnage, et le son vient de l'endroit où il se trouve. Un bouton « Voix » les coupe sans couper le reste
 - **L'aube** : tout le monde sur le mur, puis tous ceux qu'on a croisés s'envolent. Et puis il y a Anton, et son seau
 - **Le lendemain** : le groupe se réveille et parle de ce qui s'est vraiment passé dans ta soirée
