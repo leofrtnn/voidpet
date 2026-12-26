@@ -8,7 +8,7 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Boire** : maintenir l'écran ou espace, relâcher dans la zone claire
 - **Trinquer, voter, écouter Paul** : toucher les potes, ou touches 1, 2, 3 de gauche à droite
 - **Six vrais jeux en 3D**, avec paris : la pétanque contre les piliers, le service d'Anton, le sumo de ventres, la course contre Jacky, un, deux, trois, soleil avec Léo, et les platines de Mathias
-- **Chacun son moment de gloire** : vingt et une cinématiques, une par personne, toutes vues en une soirée et rejouables depuis le menu
+- **Chacun son moment de gloire** : vingt-deux cinématiques, une par personne, toutes vues en une soirée et rejouables depuis le menu
 - **Julie** : la sœur de Bastien, dont William ne parle jamais, sauf tout le temps. On ne verra que son ombre, à sa fenêtre
 - **Léo** code avec Claude, siffle la récré et colle des gommettes : touche-le pour qu'il pose son téléphone
 - **Les piliers du bar** : dix habitués (Dédé, Nadine, Monique et son chien Kiki, Éric l'avocat de comptoir…) viennent donner leur avis et commenter les défis
