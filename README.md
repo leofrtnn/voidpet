@@ -19,6 +19,10 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
   - **GPS** : la prochaine direction en haut, la ligne bleue par terre, la carte dans le coin et le plan en grand
   - **Comme en vrai** : les arbres sont à leur vraie place, à leur vraie hauteur, avec les vraies maisons derrière, la vraie couleur des toits et du sol
   - **À la date du jour** : feuilles rousses en octobre, arbres nus et cheminées qui fument en hiver, guirlandes et sapins à Noël, citrouilles, feux d'artifice, vraie phase de la lune, vraies étoiles et planètes. Pour voir un autre jour : `?jour=2026-10-30` au bout de l'adresse
+  - **Le temps de cette nuit** : clair, gelée blanche, neige, brouillard, pluie ou grand vent, tiré au sort avec la date selon la saison (aucune donnée demandée à personne). Pour choisir : `?meteo=neige`, `pluie`, `brume`, `vent`, `givre` ou `clair`
+  - **La lune fait de vraies ombres** : maisons, arbres et lampadaires, plus fortes à la pleine lune, absentes à la nouvelle lune
+  - **Le bar suit aussi le calendrier** : sapin, citrouilles, fanions du 14 juillet, chauffage de terrasse, buée, neige sur le store
+  - **Dehors, ils remarquent tout** : la neige, le sapin du rond-point, la chouette, et les vraies constellations, qui se dessinent dans le ciel quand on en parle
   - **Les bêtes de la nuit** : des chats au bord des routes, et une famille de hérissons qui a la priorité
   - **La lune** : des fois, elle ouvre les yeux. Il vaut mieux ne pas la fixer
   - **Sous gummies** : la ville prend des visages, puis on quitte la route, puis la planète
