@@ -55,6 +55,7 @@ p{margin:0 0 12px}
 #who button{background:none;padding:0;font:400 17px/1.2 Shrikhand,Georgia,serif;color:#ffe9c4}
 #who span{display:block;position:relative;max-width:112px;aspect-ratio:1;margin:0 auto 3px;background:var(--cnoir) center/100% 100%;transition:transform .2s}#who canvas{position:absolute;left:13%;top:11.5%;width:74%;height:74%;border-radius:50%}
 #who [aria-checked=true]{color:var(--beer)}#who [aria-checked=true] span{background-image:var(--cambre);transform:scale(1.07) rotate(-4deg)}
+#ver{grid-column:1/-1;margin:0;text-align:center;font-size:12px;line-height:1.2;opacity:.75}#ver:empty{display:none}
 #deu{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}#deu button{background:#00000038;box-shadow:inset 0 0 0 2px #fff1d655;color:var(--cream);border-radius:12px;min-height:48px;padding:4px 10px;margin:0;font-weight:900;font-size:15px;line-height:1.15;text-decoration:none;width:auto}#deu #rch:not([hidden]){grid-column:1/-1}
 #start .go+.go{margin-top:8px}
 .alt{background:none;color:#222;width:100%;min-height:46px;font-weight:900;text-decoration:underline;margin-top:6px}
@@ -155,7 +156,7 @@ kbd{font:inherit;opacity:.65;font-size:13px;display:block}
  </ul>
  <button class="go" id="rep" hidden></button>
  <button class="go" id="go">S'asseoir</button>
- <div id="deu"><button id="rch" hidden></button><button id="dir">Aller direct en ville</button><button id="trb"></button></div>
+ <div id="deu"><button id="rch" hidden></button><button id="dir">Aller direct en ville</button><button id="trb"></button><p id="ver"></p></div>
  <p class="mnl">Manette prête : choisis avec <b class="mna"></b></p>
 </div></div>
 <div id="pop" role="status" hidden></div>
@@ -3438,7 +3439,7 @@ function sonV(k){let p=VO.b.get(k);if(p)return p;p=fetch('v2/'+k+'.mp3').then(r=
 const prepV=l=>{if(!AC||!VO.i||muted||sansV)return;for(const x of l||[])if(x&&typeof x[1]==='string'){const m=morceaux(x[0],x[1]);if(m)for(const k of m)sonV(k)}};
 /* on attend les voix d'une scène avant de lever le rideau, 5 secondes au plus */
 const attV=(s,l)=>{if(!AC||muted||sansV||!VO.w)return;s.wait=1;const go=()=>{s.wait=0};VO.p2.then(()=>Promise.all((l||[]).filter(x=>x&&typeof x[1]==='string').flatMap(x=>morceaux(x[0],x[1])||[]).map(k=>sonV(k).catch(()=>0)))).then(go,go)};
-function chargeV(){if(VO.i||VO.w||location.protocol==='file:')return;VO.w=1;VO.p2=fetch('v2/i.txt').then(r=>r.ok?r.text():Promise.reject()).then(t=>{VO.i=new Set(t.trim().split(/\s+/))}).catch(()=>{VO.w=0})}
+function chargeV(){if(VO.i||VO.w||location.protocol==='file:')return;VO.w=1;VO.p2=fetch('v2/i.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{VO.i=new Set(t.trim().split(/\s+/))}).catch(()=>{VO.w=0})}
 chargeV();
 function initV(){if(!AC)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
  if(!VO.g){VO.g=AC.createGain();VO.a=AC.createAnalyser();VO.a.fftSize=512;VO.d=new Uint8Array(512);VO.p=AC.createStereoPanner?AC.createStereoPanner():null;(VO.p?VO.g.connect(VO.p):VO.g).connect(master);
@@ -4220,6 +4221,11 @@ addEventListener('gamepadconnected',e=>{MN.i=e.gamepad.index;MN.dit=0;mnOn(e.gam
 for(const t of ['pointerdown','pointerup','touchend','keydown'])addEventListener(t,e=>{if(AC&&AC.state!=='running'&&!document.hidden)AC.resume();if(t==='pointerdown'&&e.pointerType==='touch')mnOff()},true);
 document.addEventListener('visibilitychange',()=>{MN.b=[];if(!document.hidden)veille()});
 ecran3();$('map').onclick=$('gps').onclick=$('men').onclick=plan3;$('pls').onclick=()=>{planf();w3passe()};$('cpa').onclick=()=>SC&&SC.jeu&&scFin();$('map').onkeydown=e=>{if(e.key==='Enter')plan3()};$('plx').onclick=planf;
+/* Mise à jour : l'écran d'accueil du téléphone garde l'ancienne page. Au menu, on demande au serveur la date de la sienne ; si elle est plus récente, on la prend et on recharge, une seule fois. */
+const MAJ0=Date.parse(document.lastModified)||0;
+async function maj(){if(play||maj.on||location.protocol==='file:'||$('start').hidden)return;maj.on=1;try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'}),d=Date.parse(r.headers.get('last-modified'))||0;let vu='';try{vu=sessionStorage.terrasseMaj||''}catch(e){}if(r.ok&&d>MAJ0+1500&&vu!==String(d)){const q=await fetch(location.href,{cache:'reload'});if(!q.ok)throw 0;await q.text();if(!play&&!$('start').hidden){try{sessionStorage.terrasseMaj=d}catch(e){}location.reload();return}}}catch(e){}maj.on=0}
+{const e=$('ver');if(e&&MAJ0)e.textContent='Version du '+new Date(MAJ0).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}
+maj();document.addEventListener('visibilitychange',()=>{if(!document.hidden)maj()});addEventListener('pageshow',e=>{if(e.persisted)maj()});
 $('go').onclick=debut;$('rep').onclick=reprendre;$('dir').onclick=enVille;menu();$('bub').onclick=$('rad').onclick=passeV;$('rch').onclick=chapShow;$('chx').onclick=()=>{$('cha').hidden=true;const e=$('end').hidden?$('rch'):$('rc');e&&e.focus()};$('trb').onclick=troShow;$('trx').onclick=()=>{$('tro').hidden=true;$('trb').focus()};troN();$('water').onclick=water;$('nuts').onclick=nuts;$('cheers').onclick=cheers;
 {const f=()=>{for(const b of document.querySelectorAll('.vx')){b.textContent='Voix : '+(sansV?'non':'oui');b.setAttribute('aria-pressed',!sansV)}};for(const b of document.querySelectorAll('.vx'))b.onclick=()=>{sansV=sansV?0:1;try{localStorage.terrasseVoix=sansV}catch(e){}if(sansV)taisV();f();b.blur()};f()}
 $('snd').setAttribute('aria-pressed',true);$('snd').onclick=()=>{muted=!muted;if(muted)taisV();if(master)master.gain.value=muted?0:.7;$('snd').textContent='Son : '+(muted?'non':'oui');$('snd').setAttribute('aria-pressed',!muted)};$('pau').onclick=pause2;$('plq').onclick=()=>{if(!$('plq')._n)return quit2(1);if(W3&&AF&&AF.k==='monde'&&!W3.fini&&lieu3())garde(1);else if(play&&G.mode==='talk'&&G.vis)garde(0);location.reload()};lab($('wb3'),'Descendre');lab($('wb2'),'Sauter');lab($('wfr'),'Frein');lab($('wgz'),'Gaz');
