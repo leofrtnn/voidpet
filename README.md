@@ -14,11 +14,14 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Gab et Charlotte** passent dire bonjour : non, ils ne sont pas frère et sœur, c'est Mathias qui a lancé la rumeur
 - **Deux grands moments** : traduire les messages de la mère de Bastien, et ne pas lâcher le nouveau chiot de Gabin
 - **Les clés de William (3D)** : à 2h le pub ferme et ses clés ont disparu. Fouiller le bar, siffler pour faire tinter le porte-clés, et attraper le chien qui les a
-- **Le retour en monde ouvert (3D)**, en première personne, avec les quatre potes sculptés en détail, et sur le vrai plan du quartier : trottinettes, Clio à retrouver, kebab, bus de service, rond-point à sauter, radar, police municipale, cônes rancuniers, route arc-en-ciel et la mère de Bastien qui suit
-  - **Ville ouverte** : rien n'oblige à rentrer. Rampes, foot, clients à déposer, gommettes, passants, plan de la ville
+- **Le retour en monde ouvert (3D)**, en première personne, avec les quatre potes sculptés en détail, et sur le vrai plan du quartier : vrais bâtiments, trottoirs et pistes cyclables, Clio à retrouver, vélos électriques Pony, kebab, bus de service, radar, police municipale et la mère de Bastien qui suit
+  - **À pied, en Pony ou en Clio** : les Pony attendent un peu partout, et Léo adore ça
+  - **GPS** : la prochaine direction en haut, la ligne bleue par terre, la carte dans le coin et le plan en grand
+  - **Sous gummies** : la ville prend des visages, puis on quitte la route, puis la planète
   - Au doigt : pouce gauche pour marcher ou conduire, pouce droit pour tourner la tête (même en appuyant sur un bouton). Au clavier : flèches ou ZQSD, souris pour regarder, espace pour le frein à main, E ou clic pour l'action
 - **Des potes autonomes (3D)** : chacun a son allure, ses envies et ses distances. Ils flânent, discutent entre eux, parlent aux lampadaires, et réagissent si on les fixe ou si on les bouscule
 - **Tout le monde parle** : chaque réplique est jouée à voix haute avec l'émotion qui va avec, une voix par personnage, et le son vient de l'endroit où il se trouve. Un bouton « Voix » les coupe sans couper le reste
+- **L'aube** : tout le monde sur le mur, puis tous ceux qu'on a croisés s'envolent. Et puis il y a Anton, et son seau
 - **Le lendemain** : le groupe se réveille et parle de ce qui s'est vraiment passé dans ta soirée
 - **Des trophées**, gardés dans le navigateur
 - **Certaines réponses changent la suite de la soirée**
