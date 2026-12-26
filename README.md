@@ -7,12 +7,14 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Choisir son perso** : chacun a ses discussions, ses répliques et ses défis
 - **Boire** : maintenir l'écran ou espace, relâcher dans la zone claire
 - **Trinquer, voter, écouter Paul** : toucher les potes, ou touches 1, 2, 3 de gauche à droite
-- **Des défis avec paris** : le Pepsi de William, le volume de Bastien, les jeux de mots de Paul, le code en douce, bière-pong, motos, fléchettes, karaoké, bras de fer, tour de pintes, mode périscolaire
+- **Six vrais jeux en 3D**, avec paris : la pétanque contre les piliers, le service d'Anton, le sumo de ventres, la course contre Jacky, un, deux, trois, soleil avec Léo, et les platines de Mathias
+- **Chacun son moment de gloire** : vingt et une cinématiques, une par personne, toutes vues en une soirée et rejouables depuis le menu
+- **Julie** : la sœur de Bastien, dont William ne parle jamais, sauf tout le temps. On ne verra que son ombre, à sa fenêtre
 - **Léo** code avec Claude, siffle la récré et colle des gommettes : touche-le pour qu'il pose son téléphone
 - **Les piliers du bar** : dix habitués (Dédé, Nadine, Monique et son chien Kiki…) viennent donner leur avis et commenter les défis
 - **Serge et Thierry** s'invitent à table : l'un parle de son âge et de ses trois filles, l'autre aussi, et c'est bien le problème
 - **Gab et Charlotte** passent dire bonjour : non, ils ne sont pas frère et sœur, c'est Mathias qui a lancé la rumeur
-- **Deux grands moments** : traduire les messages de la mère de Bastien, et ne pas lâcher le nouveau chiot de Gabin
+- **Traduire les messages de la mère de Bastien** : elle ne dit rien, mais elle le dit
 - **Les clés de William (3D)** : à 2h le pub ferme et ses clés ont disparu. Fouiller le bar, siffler pour faire tinter le porte-clés, et attraper le chien qui les a
 - **Le retour en monde ouvert (3D)**, en première personne, avec les quatre potes sculptés en détail, et sur le vrai plan du quartier : vrais bâtiments, trottoirs et pistes cyclables, Clio à retrouver, vélos électriques Pony, kebab, bus de service, radar, police municipale et la mère de Bastien qui suit
   - **À pied, en Pony ou en Clio** : les Pony attendent un peu partout, et Léo adore ça
