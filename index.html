@@ -509,7 +509,7 @@ const TRIPS=[["monte","Je sens rien",[[I,"Moi, je sens rien."],[B,"MOI NON PLUS.
  ["maman","Elle ne dit rien",[[B,"MA MÈRE M'ÉCRIT DANS LE CIEL !"],[P,"Elle dit quoi ?"],[B,"« JE NE DIS RIEN. »"],[I,"En majuscules ?"],[B,"EN ITALIQUE. C'EST PIRE."]]],
  ["tunnel","La table dans la table",[[LE,"On est dans un verre. Et dans le verre, y a nous."],[B,"ET DANS NOUS ?"],[LE,"Un verre."],[P,"Coucou, moi ! … Il m'a pas répondu."]]],
  ["fin","La minute douce",[[P,"Vous êtes toute ma famille."],[I,"Dis pas ça. Je suis fragile, là."],[B,"VENEZ. VENEZ TOUS."],[LE,"Câlin de groupe. On se tient par l'épaule."]]]];
-const trip=()=>play&&G.mg&&G.mg.k==='trip'?G.mg.l[Math.min(G.mg.ph,G.mg.l.length-1)][0]:'';
+const trip=()=>play&&G.mg&&G.mg.k==='trip'?(G.mg.l[Math.min(G.mg.ph,G.mg.l.length-1)]||[''])[0]:'';
 function tripStep(m,dt){m.pt=(m.pt||0)+dt;gePas(dt);if(bubble&&bubble.a>=bubble.d)bubble=null;const L=m.l[m.ph];
  if(L&&!bubble&&m.li<L[2].length&&m.pt>.35){const x=L[2][m.li++];say(x[0],x[1]);if(x[4])geste(x[4]);else if(L[0]!=='fin'){const z=Math.random(),av=m.li>1?L[2][m.li-2][0]:-1;if(m.li===L[2].length&&L[0]!=='fin')geste('rire');else if(av>=0&&av!==x[0]&&z<.45)geste(z<.15?'coude:'+x[0]+','+av:z<.3?'doigt:'+x[0]+','+av:'regard:'+x[0])}}
  if(!L||!bubble&&m.li>=L[2].length&&m.pt>3.4&&(m.pz=(m.pz||0)+dt)>.5){m.ph++;m.pt=m.pz=m.li=0;for(const p of pals){p.ch=who(p.i);Object.assign(p,LOOK[p.ch]);p.joy=0}
@@ -3679,7 +3679,7 @@ function hud(){
 /* ---------- Dessin ---------- */
 const Q2={q:1,n:0,s:0};/* netteté : baisse si ça rame, revient si baisser n'a rien changé (écran bridé à 30 images), remonte quand ça va mieux */
 function qualite(Q,ms){if(!(ms>0&&ms<250))return;Q.s+=ms;if(++Q.n<45)return;const a=Q.s/Q.n,met=q=>{Q.q=q;if(Q===Q2)size()};Q.n=Q.s=0;if(Q.at>0){Q.at--;return}
- if(Q.av){const v=Q.av;Q.av=0;if(a>v*.93){Q.nul=(Q.nul||0)+1;if(Q.nul>1||Q.q<=.5){met(Q.q0);Q.at=60;Q.nul=0;return}}else Q.nul=0}
+ if(Q.av){const v=Q.av;Q.av=0;if(a>v*.93){Q.nul=(Q.nul||0)+1;if(Q.nul>1||Q.q<=.5){met(Q.q0);Q.fo=Math.min(16,(Q.fo||.5)*3);Q.at=60*Q.fo;Q.nul=0;return}}else Q.nul=0}
  if(a>23&&Q.q>.5){if(!Q.nul)Q.q0=Q.q;if(Q.mt){Q.mt=0;Q.max=Q.q}Q.bon=0;Q.av=a;met(Math.max(.5,Q.q*.8));Q.at=1}else if(a<18.5&&Q.q<(Q.max?Q.max*.8:1)-.01){if((Q.bon=(Q.bon||0)+1)>14){Q.bon=0;Q.mt=1;met(Math.min(1,Q.q*1.25));Q.at=1}}else{Q.bon=0;if(a<=23)Q.mt=0}}
 function size(){const d=Math.max(Math.min(1,devicePixelRatio||1),Math.min(2,devicePixelRatio||1,Math.sqrt(5e6/(innerWidth*innerHeight)))*Q2.q);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;S=Math.min(W/715,H/690);cx=W/2;tY=H*($('start').hidden?(W<H?.56:.6):W<H?.36:.57);size.d=d}
 addEventListener('resize',size);size();
@@ -4015,7 +4015,7 @@ function ecran3(){const g=$('gl'),J=$('joy'),Z=J.children[0],R0=54;let mj=null,x
  document.addEventListener('mouseup',()=>{if(document.pointerLockElement===g)w3act(1,0)});
  // les boutons aussi laissent tourner la tête sans lever le pouce
  for(const [n,b] of [[1,w(1)],[3,w(3)],[4,$('wgz')],[5,$('wfr')]]){b.addEventListener('pointerdown',e=>{try{b.setPointerCapture(e.pointerId)}catch(_){}oeil(e,1);w3act(n,1)});b.addEventListener('pointermove',suit);for(const t of ['pointerup','pointercancel'])b.addEventListener(t,e=>{fin(e);w3act(n,0)})}
- const K={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',KeyW:'u',KeyS:'d',KeyA:'l',KeyD:'r',Space:'b'};for(const t of ['keydown','keyup'])addEventListener(t,e=>{if(!W3||AF?.k!=='monde')return;const k=K[e.code],d=t==='keydown';if(k&&!(k==='b'&&e.target.tagName==='BUTTON')){e.preventDefault();W3.k[k]=d}if(d&&!e.repeat){if(e.code==='KeyE')w3act(1,1);if(e.code==='KeyF')w3act(3,1);if(e.code==='KeyM')$('pl').hidden?plan3():planf();if(e.code==='Space'&&W3&&W3.ph==='pied'&&e.target.tagName!=='BUTTON')w3act(2,1)}});addEventListener('blur',()=>{lache();L.clear();RG.on=0;if(W3){W3.k={};W3.gaz=W3.fre=0}});
+ const K={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',KeyW:'u',KeyS:'d',KeyA:'l',KeyD:'r',Space:'b'};for(const t of ['keydown','keyup'])addEventListener(t,e=>{if(!W3||!W3.k||AF?.k!=='monde')return;const k=K[e.code],d=t==='keydown';if(k&&!(k==='b'&&e.target.tagName==='BUTTON')){e.preventDefault();W3.k[k]=d}if(d&&!e.repeat){if(e.code==='KeyE')w3act(1,1);if(e.code==='KeyF')w3act(3,1);if(e.code==='KeyM')$('pl').hidden?plan3():planf();if(e.code==='Space'&&W3&&W3.ph==='pied'&&e.target.tagName!=='BUTTON')w3act(2,1)}});addEventListener('blur',()=>{lache();L.clear();RG.on=0;if(W3){W3.k={};W3.gaz=W3.fre=0}});
  ecran3.fin=()=>{lache();L.clear();RG.on=RG.vx=RG.vy=0;if(W3)W3.gaz=W3.fre=0;try{if(document.pointerLockElement)document.exitPointerLock()}catch(e){}}}
 /* ---------- Manette : tout le jeu, du menu au ticket. Les lettres suivent la marque (Xbox, PlayStation, Nintendo). ---------- */
 const MN={on:0,b:[],t:[],gl:0,el:null,ctx:null,rep:0,x:0,y:0,sh:0,tk:0},visiM=e=>e&&!e.disabled&&e.getClientRects().length>0;
