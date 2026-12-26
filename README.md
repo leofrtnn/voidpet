@@ -19,6 +19,7 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
   - **GPS** : la prochaine direction en haut, la ligne bleue par terre, la carte dans le coin et le plan en grand
   - **Les bêtes de la nuit** : des chats au bord des routes, et une famille de hérissons qui a la priorité
   - **La lune** : des fois, elle ouvre les yeux. Il vaut mieux ne pas la fixer
+- **À la manette** : Xbox, PlayStation ou Nintendo, du menu au ticket, avec vibrations quand le navigateur les permet
   - **Sous gummies** : la ville prend des visages, puis on quitte la route, puis la planète
   - Au doigt : pouce gauche pour marcher ou conduire, pouce droit pour tourner la tête (même en appuyant sur un bouton). Au clavier : flèches ou ZQSD, souris pour regarder, espace pour le frein à main, E ou clic pour l'action
 - **Des potes autonomes (3D)** : chacun a son allure, ses envies et ses distances. Ils flânent, discutent entre eux, parlent aux lampadaires, et réagissent si on les fixe ou si on les bouscule
