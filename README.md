@@ -14,13 +14,17 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Léo** code avec Claude, siffle la récré et colle des gommettes : touche-le pour qu'il pose son téléphone
 - **Les piliers du bar** : dix habitués (Dédé, Nadine, Monique et son chien Kiki, Éric l'avocat de comptoir…) viennent donner leur avis et commenter les défis
 - **Serge et Thierry** s'invitent à table : l'un parle de son âge et de ses trois filles, l'autre aussi, et c'est bien le problème
+- **Brigitte** tient le comptoir et n'aime personne, surtout pas Mathias. Tout le bar le lui rend bien
 - **Gab et Charlotte** passent dire bonjour : non, ils ne sont pas frère et sœur, c'est Mathias qui a lancé la rumeur
 - **Traduire les messages de la mère de Bastien** : elle ne dit rien, mais elle le dit
 - **Les clés de William (3D)** : à 2h le pub ferme et ses clés ont disparu. Fouiller le bar, siffler pour faire tinter le porte-clés, et attraper le chien qui les a
 - **Le retour en monde ouvert (3D)**, en première personne, avec les quatre potes sculptés en détail, et sur le vrai plan du quartier : vrais bâtiments, trottoirs et pistes cyclables, Clio à retrouver, vélos électriques Pony, kebab, bus de service, radar, police municipale et la mère de Bastien qui suit
   - **À pied, en Pony ou en Clio** : les Pony attendent un peu partout, et Léo adore ça
-  - **GPS** : la prochaine direction en haut, la ligne bleue par terre, la carte dans le coin et le plan en grand
-  - **Comme en vrai** : les arbres sont à leur vraie place, à leur vraie hauteur, avec les vraies maisons derrière, la vraie couleur des toits et du sol
+  - **GPS** : la prochaine direction en haut, la ligne bleue par terre, la carte dans le coin
+  - **Une vraie carte** (toucher la petite carte, M ou Select) : zoom, distances, « Y aller », et tout ce qu'il y a à voir : le kebab, le bus, les Pony, les activités et les secrets, sous un nom vague tant qu'on ne les a pas trouvés
+  - **Six activités en chemin** : le Grand Prix du quartier, trois tours de rond-point en Pony, le bowling de poubelles, les tirs au but contre Anton, le trampoline des voisins et la bombe dans la piscine chauffée
+  - **De l'autre côté de l'écran** : quelque part, une lumière. Deux types jouent à ce jeu, et leur télé montre exactement ta partie
+  - **Comme en vrai** : contours exacts des bâtiments, portails, garages, haies et boîtes aux lettres ; les arbres sont à leur vraie place, à leur vraie hauteur, avec les vraies maisons derrière, la vraie couleur des toits et du sol
   - **À la date du jour** : feuilles rousses en octobre, arbres nus et cheminées qui fument en hiver, guirlandes et sapins à Noël, citrouilles, feux d'artifice, vraie phase de la lune, vraies étoiles et planètes. Pour voir un autre jour : `?jour=2026-10-30` au bout de l'adresse
   - **Le temps de cette nuit** : clair, brouillard, pluie ou grand vent, jamais de neige, tiré au sort avec la date selon la saison (aucune donnée demandée à personne). Pour choisir : `?meteo=pluie`, `brume`, `vent` ou `clair`
   - **La lune fait de vraies ombres** : maisons, arbres et lampadaires, plus fortes à la pleine lune, absentes à la nouvelle lune
