@@ -7,13 +7,14 @@ Jouer : https://leofrtnn.github.io/voidpet/ (ou ouvrir `index.html`, rien à ins
 - **Choisir son perso** : chacun a ses discussions, ses répliques et ses défis
 - **Boire** : maintenir l'écran ou espace, relâcher dans la zone claire
 - **Trinquer, voter, écouter Paul** : toucher les potes, ou touches 1, 2, 3 de gauche à droite
-- **Six vrais jeux en 3D**, avec paris : la pétanque contre les piliers, le service d'Anton, le sumo de ventres, la course contre Jacky, un, deux, trois, soleil avec Léo, et les platines de Mathias
+- **Six vrais jeux en 3D**, avec paris : la pétanque contre les piliers, le service d'Anton (quatre bières, quatre tireuses, les tickets qui défilent), le tournoi de sumo de ventres (sorti du rond, on regarde la suite du bord et on encourage son favori), la course contre Jacky, un, deux, trois, soleil avec Léo, et les platines de Mathias
 - **Chacun son moment de gloire** : treize cinématiques pour la bande et ceux qui comptent, amenées par la conversation, toutes vues en une soirée et rejouables depuis le menu
 - **Sur ordinateur**, les cinématiques passent en rendu cinéma : ombres portées, reflets au sol mouillé, mise au point. Le téléphone garde sa version légère
 - **Julie** : la sœur de Bastien, dont William ne parle jamais, sauf tout le temps. On ne verra que son ombre, à sa fenêtre
 - **Léo** code avec Claude, siffle la récré et colle des gommettes : touche-le pour qu'il pose son téléphone
 - **Les piliers du bar** : dix habitués (Dédé, Nadine, Monique et son chien Kiki, Éric l'avocat de comptoir…) viennent donner leur avis et commenter les défis
 - **Serge et Thierry** s'invitent à table : l'un parle de son âge et de ses trois filles, l'autre aussi, et c'est bien le problème
+- **Le Fab**, l'oncle de Bastien, passé dire bonjour à dix-huit heures. Il est toujours là quand on arrive
 - **Brigitte** tient le comptoir et n'aime personne, surtout pas Mathias. Tout le bar le lui rend bien
 - **Gab et Charlotte** passent dire bonjour : non, ils ne sont pas frère et sœur, c'est Mathias qui a lancé la rumeur
 - **Traduire les messages de la mère de Bastien** : elle ne dit rien, mais elle le dit
