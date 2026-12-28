@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La Terrasse</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><link rel="manifest" href="appli.webmanifest"><meta name="theme-color" content="#0b1230">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;700;900&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#120f2b url(acc_fond.webp) center/cover;color:#fff1d6;font:700 18px/1.4 "Nunito Sans",system-ui,sans-serif;display:grid;place-items:center;overflow:auto}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(#1a1440aa,#0b0a20ee)}
+main{position:relative;width:min(560px,94vw);padding:20px;text-align:center}
+h1{font:400 clamp(44px,8vw,76px)/1 Shrikhand,serif;margin:0 0 10px;color:#ffc24a;text-shadow:0 4px 0 #8a3a1c}
+p{margin:0 0 18px}
+form{display:flex;gap:10px}
+input{flex:1;min-width:0;font:900 26px "Nunito Sans",sans-serif;text-align:center;letter-spacing:.08em;padding:12px;border-radius:12px;border:3px solid #ffc24a;background:#0b0a20;color:#fff1d6}
+button{font:900 20px "Nunito Sans",sans-serif;border:0;border-radius:12px;background:#ffb02e;color:#231334;padding:12px 20px;cursor:pointer}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#m{min-height:1.5em;margin:14px 0 0}
+#g{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:14px}#g[hidden]{display:none}
+#g button{padding:9px 0;background:#2c2358;color:#fff1d6;font-size:19px}#g button.s{background:#ffb02e;color:#231334}#g .l{grid-column:span 2}
+</style>
+</head>
+<body>
+<main><h1>La Terrasse</h1><p>C’est une soirée privée. Il faut le code.</p>
+<form id="f"><input id="c" aria-label="Code" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus><button id="b">Entrer</button></form>
+<p id="m" role="status"></p><div id="g" hidden></div></main>
+<script>
+(()=>{const $=i=>document.getElementById(i),K='laterrasse.cle',N=1000000,dit=t=>$('m').textContent=t;let fini=0,occ=0,data=null;
+const jeu=()=>data||(data=fetch('jeu.bin?v=26dd82ae0d').then(r=>{if(!r.ok)throw Error('reseau');return r.arrayBuffer()}).catch(e=>{data=null;throw Error('reseau')}));
+const ouvre=async(brut)=>{const d=new Uint8Array(await jeu()),k=await crypto.subtle.importKey('raw',brut,'AES-GCM',false,['decrypt']);
+ const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(16,28)},k,d.subarray(28));
+ const h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ try{localStorage.setItem(K,btoa(String.fromCharCode(...brut)))}catch(e){}
+ fini=1;document.open();document.write(h);document.close()};
+const essaie=async()=>{if(occ||fini)return;const t=$('c').value.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');if(!t)return;occ=1;dit('Deux secondes…');
+ try{const d=new Uint8Array(await jeu()),b=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']);
+  await ouvre(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:N},b,256)))}
+ catch(e){dit(e.message==='reseau'?'Le jeu ne se charge pas. Vérifie ta connexion et réessaie.':'Ce n’est pas le bon code.');$('c').select()}occ=0};
+$('f').onsubmit=e=>{e.preventDefault();essaie()};
+let s=null;try{s=localStorage.getItem(K)}catch(e){}
+if(s){occ=1;dit('Ça ouvre…');ouvre(Uint8Array.from(atob(s),c=>c.charCodeAt(0))).catch(e=>{occ=0;if(e.message!=='reseau'){try{localStorage.removeItem(K)}catch(e){}dit('Le code a changé.')}else dit('Le jeu ne se charge pas. Vérifie ta connexion et réessaie.')})}
+// à la manette : un petit clavier à l'écran
+const T=[...'1234567890azertyuiopqsdfghjklmwxcvbn'],B=[];for(const t of [...T,'Effacer','Entrer']){const b=document.createElement('button');b.type='button';b.textContent=t;if(t.length>1)b.className='l';b.onclick=()=>t==='Entrer'?essaie():$('c').value=t==='Effacer'?$('c').value.slice(0,-1):$('c').value+t;$('g').append(b);B.push(b)}
+let i=0,av={},rep=0;const va=(x,y)=>{const a=B[i].getBoundingClientRect(),ax=a.x+a.width/2,ay=a.y+a.height/2;let m=-1,d=1e9;B.forEach((b,j)=>{const r=b.getBoundingClientRect(),X=r.x+r.width/2-ax,Y=r.y+r.height/2-ay,p=X*x+Y*y;if(j===i||p<5)return;const e=p+3*Math.abs(X*y-Y*x);if(e<d){d=e;m=j}});if(m>=0)i=m;B.forEach((b,j)=>b.classList.toggle('s',j===i))};
+const tour=()=>{if(fini)return;requestAnimationFrame(tour);const p=[...(navigator.getGamepads?navigator.getGamepads():[])].find(p=>p&&p.connected);if(!p)return;const on=k=>p.buttons[k]&&p.buttons[k].pressed;
+ if($('g').hidden){if(p.buttons.every(b=>!b.pressed)&&!p.axes.some(a=>Math.abs(a)>.6))return;$('g').hidden=false;$('c').blur();va(0,0);av={0:1,1:1,9:1};return}
+ const x=on(15)||p.axes[0]>.6?1:on(14)||p.axes[0]<-.6?-1:0,y=on(13)||p.axes[1]>.6?1:on(12)||p.axes[1]<-.6?-1:0,t=performance.now();if(!x&&!y)rep=0;else if(t>rep){rep=t+(rep?140:320);x?va(x,0):va(0,y)}
+ const n={0:on(0),1:on(1),9:on(9)};if(n[0]&&!av[0])B[i].onclick();if(n[1]&&!av[1])$('c').value=$('c').value.slice(0,-1);if(n[9]&&!av[9])essaie();av=n};
+requestAnimationFrame(tour)})();
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+Bruitages : de vrais enregistrements de Freesound (jeu de données FSD50K), tous publiés sous licence CC0 1.0 (domaine public). Merci à leurs auteurs.
+
+solB : « paving_14c_lightshoes_run.wav », sturmankin, https://freesound.org/s/273110/
+solB : « paving_15c_darkshoes_run.wav », sturmankin, https://freesound.org/s/273109/
+solH : « soil_14c_lightshoes_run.wav », sturmankin, https://freesound.org/s/278926/
+solH : « soil_11c_sneakers_run.wav », sturmankin, https://freesound.org/s/278925/
+solG : « Footsteps_6_Dirt_shoe.wav », monte32, https://freesound.org/s/353799/
+solW : « wood_11c_sneakers_run.wav », sturmankin, https://freesound.org/s/273406/
+solW : « wood_14c_lightshoes_run.wav », sturmankin, https://freesound.org/s/273400/
+verre : « Glass Clink.wav », Trainscough5407, https://freesound.org/s/404477/
+verre : « Cheers!.wav », dazza007, https://freesound.org/s/433721/
+verre : « Empty Beer Bottles Clinking, Clanking.wav », Fugeni, https://freesound.org/s/416288/
+verre : « Tea Cups Clinking_medium.wav », tlcolbe, https://freesound.org/s/406717/
+verre : « Ding.wav », LanooskiProductions, https://freesound.org/s/394795/
+pose : « Bottle hitting a table », Mikirog, https://freesound.org/s/331646/
+pose : « glass being put down.wav », ToddBradley, https://freesound.org/s/32912/
+pose : « Putting glasses separately 2 », 13GPanska_Kovanda_Milan, https://freesound.org/s/377046/
+canette : « beer open!!.aiff », SoundCollectah, https://freesound.org/s/109355/
+canette : « opening a bottle of soda water.wav », blukotek, https://freesound.org/s/246059/
+verse : « pouring water short.wav », mrbriandesign, https://freesound.org/s/163731/
+verse : « pouring water long.wav », mrbriandesign, https://freesound.org/s/163732/
+verse : « Pouring Water », blankpon, https://freesound.org/s/328090/
+gorgee : « Drinking.wav », bdunis4, https://freesound.org/s/271456/
+gorgee : « Drinking water from a glass », seenms, https://freesound.org/s/422263/
+gorgee : « Human Drinking Swallowing Liquid Water », deleted_user_7146007, https://freesound.org/s/383742/
+porteO : « Passenger's Door Open (mono).wav », E-Audio, https://freesound.org/s/118248/
+porteO : « Car_Door-Open_bulky.aif », nmscher, https://freesound.org/s/86229/
+porteV : « car_door_close.wav », AndrewAlexander, https://freesound.org/s/369051/
+porteV : « car door close.wav », ninebilly, https://freesound.org/s/173009/
+porteV : « cardoorclose2-cs.wav », csproductions, https://freesound.org/s/36834/
+porteV : « closing_car_Door.wav », rnl, https://freesound.org/s/335092/
+demarre : « car startup ignition.wav », NicoTech, https://freesound.org/s/404299/
+demarre : « Car Engine Start.wav », tberger2168, https://freesound.org/s/405322/
+interieur : « SFX_Car_Engine_Inside_Idle.wav », GiocoSound, https://freesound.org/s/401550/
+regime : « SFX_Car_Engine_Inside_RPMMed.wav », GiocoSound, https://freesound.org/s/401547/
+passe : « Car by slow Civic and Volvo DonFX.wav », Donmann, https://freesound.org/s/237338/
+passe : « Car by slow DonFX.wav », Donmann, https://freesound.org/s/237337/
+passe : « Car by slow HOnda Civic DonFX.wav », Donmann, https://freesound.org/s/237336/
+passe : « CAR PASS, Volkswagen Golf,  Medium speed, left to right, on gritty country road.wav », Uganda, https://freesound.org/s/39120/
+crash : « Crash.wav », Eponn, https://freesound.org/s/420356/
+crash : « CrashVAR2MS5.wav », stomachache, https://freesound.org/s/152689/
+crash : « Queens_Loop_120bpm.wav », newagesoup, https://freesound.org/s/399085/
+klaxon : « Car Horn », Audy_Leonard, https://freesound.org/s/431841/
+klaxon : « Nissan Altima car horn honk (raw) », ChrisReierson, https://freesound.org/s/433578/
+klaxL : « Car_horn_long.wav », Adam_N, https://freesound.org/s/164627/
+sonnette : « bicycle-bell_03.wav », newagesoup, https://freesound.org/s/383594/
+sonnette : « Bicycle_Bell_from_BikeKitchen_Augsburg_08.wav », geraldfiebig, https://freesound.org/s/323128/
+sonnette : « bike_bell.wav », ChemiCatz, https://freesound.org/s/267900/
+velo : « Bike wheel, coasting, medium speed.wav », SpliceSound, https://freesound.org/s/218300/
+criquets : « Crickets.wav », michaeljblake, https://freesound.org/s/220281/
+vent : « Viento noche.wav », josecruz98, https://freesound.org/s/393004/
+hibou : « owl.wav », Anthousai, https://freesound.org/s/398734/
+hibou : « SCOPS OWL - 1 », SamuelGremaud, https://freesound.org/s/429185/
+chienL : « Dog Barking in deep woods.mp3 », Bansemer, https://freesound.org/s/35296/
+chienL : « Dogs Barking.wav », Mrthenoronha, https://freesound.org/s/420451/
+aboie : « one bark of a poodle dog », fabiopx, https://freesound.org/s/170015/
+aboie : « Dog Shih Tzu Bark Single 07.wav », Glitchedtones, https://freesound.org/s/372526/
+aboie : « Dog Shih Tzu Bark Single 06.wav », Glitchedtones, https://freesound.org/s/372527/
+aboie : « Barking 3.wav », Mrthenoronha, https://freesound.org/s/420448/
+chat : « meow_cat.wav », sagetyrtle, https://freesound.org/s/97892/
+chat : « Cat Meow1.wav », steffcaffrey, https://freesound.org/s/262312/
+chat : « Cat Meow2.wav », steffcaffrey, https://freesound.org/s/262313/
+plouf : « water splash 1 », swordofkings128, https://freesound.org/s/398038/
+plouf : « water splash 2 », swordofkings128, https://freesound.org/s/398039/
+plouf : « jump-into-water.flac », yurkobb, https://freesound.org/s/280219/
+plouf : « Big Splash.wav », Bird_man, https://freesound.org/s/316744/
+eclab : « small splash », ssierra1202, https://freesound.org/s/391948/
+eclab : « water splash 4.wav », lwdickens, https://freesound.org/s/269009/
+eclab : « water splash 5.wav », lwdickens, https://freesound.org/s/269008/
+eclab : « water splash 3.wav », lwdickens, https://freesound.org/s/269010/
+chute : « Body fall_04.wav », Adam_N, https://freesound.org/s/346692/
+chute : « Body fall_03.wav », Adam_N, https://freesound.org/s/346693/
+chute : « Body fall_02.wav », Adam_N, https://freesound.org/s/346694/
+chute : « Body fall_01.wav », Adam_N, https://freesound.org/s/346695/
+chute : « BodyFall.wav », 000600, https://freesound.org/s/187136/
+sourd : « Thump.wav », Macif, https://freesound.org/s/207824/
+sourd : « thump (on carpet) », animationIsaac, https://freesound.org/s/133282/
+sourd : « thud_me.wav », opriema, https://freesound.org/s/400188/
+sourd : « Thump; close.wav », TylerAM, https://freesound.org/s/389665/
+coup : « Fist Hitting Hand », Timmeh515, https://freesound.org/s/413292/
+coup : « Hit 1 », ihitokage, https://freesound.org/s/395361/
+coup : « Small_Slap_001.wav », jamesabels, https://freesound.org/s/166963/
+bois : « two knocks.wav », sethlind, https://freesound.org/s/265003/
+bois : « wood knocking », Sejebel, https://freesound.org/s/395282/
+bois : « FrontDoor18.wav », jasinski, https://freesound.org/s/113131/
+casse : « Shattering Glass.wav », krnash, https://freesound.org/s/389804/
+casse : « Bottle Smash », Roxis_Boy, https://freesound.org/s/401619/
+casse : « glass-shattering_02.ogg », C_Rogers, https://freesound.org/s/203374/
+casse : « glass-shattering_04.ogg », C_Rogers, https://freesound.org/s/203372/
+clap : « Clap 02.wav », totalcult, https://freesound.org/s/388543/
+clap : « Clap 03.wav », totalcult, https://freesound.org/s/388544/
+clap : « High Five.m4a », chancelombardo, https://freesound.org/s/412157/
+clap : « Clap.wav », mendihola, https://freesound.org/s/417594/
+souffle : « Woosh 7 », ihitokage, https://freesound.org/s/395342/
+souffle : « Woosh 6 », ihitokage, https://freesound.org/s/395341/
+souffle : « Woosh 4 », ihitokage, https://freesound.org/s/395339/
+souffle : « Woosh 9 », ihitokage, https://freesound.org/s/395353/
+souffle : « Woosh 8 », ihitokage, https://freesound.org/s/395352/
+souffle : « Simple Swoosh_04.wav », s-cheremisinov, https://freesound.org/s/402238/
+souffle : « Simple Swoosh_27.wav », s-cheremisinov, https://freesound.org/s/402204/
+gaz : « open_bottle_gas_1.wav », joseph.larralde, https://freesound.org/s/405425/
+gaz : « open_bottle_gas_2.wav », joseph.larralde, https://freesound.org/s/405432/
+gaz : « open_bottle_gas_3.wav », joseph.larralde, https://freesound.org/s/405431/
+gaz : « Air Hiss », josepharaoh99, https://freesound.org/s/367125/
+boum : « explosion11.wav », V-ktor, https://freesound.org/s/435414/
+boum : « explosion05.wav », V-ktor, https://freesound.org/s/434430/
+boum : « explosion03.wav », V-ktor, https://freesound.org/s/434424/
+boum : « explosion02.wav », V-ktor, https://freesound.org/s/434425/
+tonnerre : « Distant Thunder isolated.wav », dr19, https://freesound.org/s/414064/
+tonnerre : « thunder - thunder roll 02.wav », Anthousai, https://freesound.org/s/399326/
+foule : « restaurant.wav », cognito perceptu, https://freesound.org/s/174229/
+rire : « Male Laughter.wav », Eneasz, https://freesound.org/s/119459/
+rire : « Human_Male_Laughing_1.wav », SilentStrikeZ, https://freesound.org/s/389640/
+rire : « ShortChuckle2.wav », ehohnke, https://freesound.org/s/242235/
+rire : « ShortSoftChuckle1.wav », ehohnke, https://freesound.org/s/242241/
+rire : « LongChuckle1.wav », ehohnke, https://freesound.org/s/242232/
+rot : « Burp 8 », tehteho, https://freesound.org/s/399761/
+rot : « Burp 6 », tehteho, https://freesound.org/s/399763/
+rot : « Burp 3 », giddster, https://freesound.org/s/387961/
+rot : « Human_Burp.wav », lzmraul, https://freesound.org/s/389463/
+caisse : « cash register 1.wav », ToddBradley, https://freesound.org/s/32903/
+caisse : « cash register.wav », monotraum, https://freesound.org/s/387992/
+mouton : « Sheep Baa », emilyws, https://freesound.org/s/414541/
+mouton : « Sheep bleating », zaem, https://freesound.org/s/362283/
+mouton : « sheep calling her baby lambs.WAV », EduFigg, https://freesound.org/s/266687/
+aube : « Birds Chirping.wav », Lizardhood, https://freesound.org/s/427040/
+feu : « Single Firework.wav », morganpurkis, https://freesound.org/s/394174/
+feu : « single firework.wav », johnnyguitar01, https://freesound.org/s/422079/
+feu : « firework_single.wav », zihengc, https://freesound.org/s/335983/
+feu : « Firework Explosion 1 », fridobeck, https://freesound.org/s/212678/
+porte : « door close.wav », ryancacophony, https://freesound.org/s/201990/
+porte : « FrontDoor6.wav », jasinski, https://freesound.org/s/113136/
+porte : « freezer door opening and closing.wav », sethlind, https://freesound.org/s/265000/
+coulisse : « Door Open Near.wav », suspensiondigital, https://freesound.org/s/389698/
+coulisse : « 20170101 Slide Glass Door 02 », kijjaz, https://freesound.org/s/378866/
+cles : « key_drop.wav », Kyanite_, https://freesound.org/s/432913/
+cles : « keys_catched.wav », vibe_crc, https://freesound.org/s/51437/
+cles : « Car Keys Rattling », ertoeihf, https://freesound.org/s/402298/
+photo : « Camera shutter sound.wav », TOMPARSONS, https://freesound.org/s/425245/
+photo : « Nikon D800 single shot a.wav », hmilleo, https://freesound.org/s/404846/
+hache : « Wood - Chopping 4 », ldezem, https://freesound.org/s/386222/
+hache : « Wood - Chopping 1 », ldezem, https://freesound.org/s/386223/
+hache : « SplittingWood.wav », MHockett, https://freesound.org/s/249158/
+bris : « Crack of branch 3.wav », Adam_N, https://freesound.org/s/164472/
+bris : « Crack_of_branch.wav », Adam_N, https://freesound.org/s/144890/
+bris : « Wood Crack 1 », corkscr3w, https://freesound.org/s/183453/
+bris : « Wood Crack 4 », corkscr3w, https://freesound.org/s/183451/
+chaise : « Wooden chair, slide scrape on wood floor.wav », SpliceSound, https://freesound.org/s/188204/
+chaise : « Sitting down in chair.aif », carroll27, https://freesound.org/s/151892/
+chaise : « CHAIR,_WOODEN_SQUEAKS2.wav », rightpurdy, https://freesound.org/s/159645/
+pressoir : « KitchenEquipment_BlenderLoop_Mono_16bit.wav », barraacka, https://freesound.org/s/340833/
+croque : « very noisey apple eating 1 », swordofkings128, https://freesound.org/s/400504/
+croque : « eating chips.wav », guichegancas, https://freesound.org/s/392340/
+helico : « Helicopter Loop.flac », qubodup, https://freesound.org/s/187678/
+allume : « Match strike 01 », scalywhale, https://freesound.org/s/423809/
+allume : « Match strike 03 », scalywhale, https://freesound.org/s/423811/
+allume : « Match - Lighting short », ldezem, https://freesound.org/s/386200/
+bulles : « water bubbles », Sejebel, https://freesound.org/s/395280/
+sirene : « SIREN BLIPS.wav », chripei, https://freesound.org/s/393665/
+piece : « Clad Quarter 6 », greenvwbeetle, https://freesound.org/s/423337/
+piece : « Clad Quarter 1 », greenvwbeetle, https://freesound.org/s/423334/
+piece : « Natural Metal Coin Sound 1.wav », shnur_, https://freesound.org/s/400115/
+applau : « Applause 4.WAV », Sandermotions, https://freesound.org/s/277019/
+applau : « Crowd Cheer », FoolBoyMedia, https://freesound.org/s/397434/
+metal : « Leg vise - Clang », ldezem, https://freesound.org/s/386196/
+metal : « Pan impact 9.wav », Adam_N, https://freesound.org/s/164581/
+metal : « metal clips and climbing gear handling ext rattling strap dummy victim to gurney for air lift rescue.flac », kyles, https://freesound.org/s/405043/
+froisse : « ClothingEquip.mp3 », SoundEffEcks, https://freesound.org/s/396429/
+froisse : « Tearing Cotton Cloth.wav », krnash, https://freesound.org/s/389805/
+froisse : « Crumpling Leaves », Hjkloom11, https://freesound.org/s/411070/
+moto : « XSR700 tickover loop.wav », richwise, https://freesound.org/s/432304/
+moteurF : « Car Acceleration Inside Car.wav », alexftw123, https://freesound.org/s/152661/
+moteurF : « drive_away_FORD_TRANSIT_AMBULANCE.wav », gladkiy, https://freesound.org/s/332386/
+clic : « Click », michorvath, https://freesound.org/s/414763/
+clic : « click.wav », Reitanna, https://freesound.org/s/242866/
+clic : « Mobile Phone Button Click iPhone », benniknop, https://freesound.org/s/317851/
+bouchon : « Cork pop.wav », mfearnley, https://freesound.org/s/434143/
+bouchon : « Squeaky cork pull », Kinoton, https://freesound.org/s/347353/
