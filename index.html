@@ -5,7 +5,7 @@
 <title>La Terrasse</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><link rel="manifest" href="appli.webmanifest"><meta name="theme-color" content="#0b1230">
+<link rel="icon" href="icone.png" sizes="180x180"><link rel="icon" href="appli-512.png" sizes="512x512"><link rel="apple-touch-icon" href="appli-512.png"><link rel="manifest" href="appli.webmanifest"><meta name="theme-color" content="#0b1230">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;700;900&family=Shrikhand&display=swap">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%}
@@ -29,7 +29,7 @@ button{font:900 20px "Nunito Sans",sans-serif;border:0;border-radius:12px;backgr
 <p id="m" role="status"></p><div id="g" hidden></div></main>
 <script>
 (()=>{const $=i=>document.getElementById(i),K='laterrasse.cle',N=1000000,dit=t=>$('m').textContent=t;let fini=0,occ=0,data=null;
-const jeu=()=>data||(data=fetch('jeu.bin?v=3e30d62c0f').then(r=>{if(!r.ok)throw Error('reseau');return r.arrayBuffer()}).catch(e=>{data=null;throw Error('reseau')}));
+const jeu=()=>data||(data=fetch('jeu.bin?v=1677e062bc').then(r=>{if(!r.ok)throw Error('reseau');return r.arrayBuffer()}).catch(e=>{data=null;throw Error('reseau')}));
 const ouvre=async(brut)=>{const d=new Uint8Array(await jeu()),k=await crypto.subtle.importKey('raw',brut,'AES-GCM',false,['decrypt']);
  const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(16,28)},k,d.subarray(28));
  const h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
