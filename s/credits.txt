@@ -172,3 +172,4 @@ clic : « click.wav », Reitanna, https://freesound.org/s/242866/
 clic : « Mobile Phone Button Click iPhone », benniknop, https://freesound.org/s/317851/
 bouchon : « Cork pop.wav », mfearnley, https://freesound.org/s/434143/
 bouchon : « Squeaky cork pull », Kinoton, https://freesound.org/s/347353/
+braise : « fire-crackling.wav », jmehlferber, https://freesound.org/s/370938/
