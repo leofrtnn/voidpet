@@ -29,7 +29,7 @@ button{font:900 20px "Nunito Sans",sans-serif;border:0;border-radius:12px;backgr
 <p id="m" role="status"></p><div id="g" hidden></div></main>
 <script>
 (()=>{const $=i=>document.getElementById(i),K='laterrasse.cle',N=1000000,dit=t=>$('m').textContent=t;let fini=0,occ=0,data=null;
-const jeu=()=>data||(data=fetch('jeu.bin?v=c66b875674').then(r=>{if(!r.ok)throw Error('reseau');return r.arrayBuffer()}).catch(e=>{data=null;throw Error('reseau')}));
+const jeu=()=>data||(data=fetch('jeu.bin?v=deb268b344').then(r=>{if(!r.ok)throw Error('reseau');return r.arrayBuffer()}).catch(e=>{data=null;throw Error('reseau')}));
 const ouvre=async(brut)=>{const d=new Uint8Array(await jeu()),k=await crypto.subtle.importKey('raw',brut,'AES-GCM',false,['decrypt']);
  const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(16,28)},k,d.subarray(28));
  const h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
