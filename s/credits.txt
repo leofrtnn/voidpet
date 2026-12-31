@@ -124,10 +124,6 @@ mouton : « Sheep Baa », emilyws, https://freesound.org/s/414541/
 mouton : « Sheep bleating », zaem, https://freesound.org/s/362283/
 mouton : « sheep calling her baby lambs.WAV », EduFigg, https://freesound.org/s/266687/
 aube : « Birds Chirping.wav », Lizardhood, https://freesound.org/s/427040/
-feu : « Single Firework.wav », morganpurkis, https://freesound.org/s/394174/
-feu : « single firework.wav », johnnyguitar01, https://freesound.org/s/422079/
-feu : « firework_single.wav », zihengc, https://freesound.org/s/335983/
-feu : « Firework Explosion 1 », fridobeck, https://freesound.org/s/212678/
 porte : « door close.wav », ryancacophony, https://freesound.org/s/201990/
 porte : « FrontDoor6.wav », jasinski, https://freesound.org/s/113136/
 porte : « freezer door opening and closing.wav », sethlind, https://freesound.org/s/265000/
