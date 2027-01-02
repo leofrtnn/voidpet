@@ -173,3 +173,27 @@ clic : « Mobile Phone Button Click iPhone », benniknop, https://freesound.org/
 bouchon : « Cork pop.wav », mfearnley, https://freesound.org/s/434143/
 bouchon : « Squeaky cork pull », Kinoton, https://freesound.org/s/347353/
 braise : « fire-crackling.wav », jmehlferber, https://freesound.org/s/370938/
+hpas : « Footsteps_Forest_2.wav », KieranKeegan, https://freesound.org/s/422739/
+hpas : « Footsteps_Forest_4.wav », KieranKeegan, https://freesound.org/s/422745/
+hpas : « Footsteps in Forest.wav », PapercutterJohn, https://freesound.org/s/320512/
+hpas : « Crumpling Leaves », Hjkloom11, https://freesound.org/s/411070/
+hsouf : « hard breath.wav », rezidentevil, https://freesound.org/s/396048/
+hsouf : « Scared Breathing 2.flac », TheCurlyOne, https://freesound.org/s/434548/
+hbran : « Crack_of_branch.wav », Adam_N, https://freesound.org/s/144890/
+hbran : « Crack_of_branch_2.wav », Adam_N, https://freesound.org/s/144945/
+hbran : « Stick Snap 1.wav », worthahep88, https://freesound.org/s/319231/
+hbran : « single small branch snapping, close up, high frequency, H6.wav », Bini_trns, https://freesound.org/s/354102/
+hbran : « rip of a rotten bough slowly, close up, cracking, H6.wav », Bini_trns, https://freesound.org/s/354098/
+hgrave : « Explosion drop.mp3 », Dasgoat, https://freesound.org/s/361592/
+hgrave : « Short Increasing Rumble », epicdude959, https://freesound.org/s/431390/
+hpap : « tear3.bi.wav », yotamorimoto, https://freesound.org/s/397449/
+hrate : « Scary old rusty gate squeaking », ihitokage, https://freesound.org/s/394673/
+hrate : « Crumpling Leaves », Hjkloom11, https://freesound.org/s/411070/
+hcri : « Scary scream 3.wav », Ryding, https://freesound.org/s/110141/
+hcri : « Scary old rusty gate squeaking », ihitokage, https://freesound.org/s/394673/
+hcri : « Explosion drop.mp3 », Dasgoat, https://freesound.org/s/361592/
+hchu : « Four_Voices_Whispering_2.wav », geoneo0, https://freesound.org/s/193811/
+hfond : « Scary old rusty gate squeaking », ihitokage, https://freesound.org/s/394673/
+hfond : « Eerie Wind », BenjaminNelan, https://freesound.org/s/410369/
+hvent : « wind_howling_01.wav », Fasolt, https://freesound.org/s/113173/
+hvent : « WindWhistleReverb2.wav », ciaranm758, https://freesound.org/s/422863/
